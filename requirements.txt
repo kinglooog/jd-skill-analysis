@@ -1,0 +1,17 @@
+pandas
+polars
+pyarrow
+pydantic
+jsonschema
+scikit-learn
+matplotlib
+plotly
+pyvis
+streamlit
+openai
+sentence-transformers
+chromadb
+modelscope
+kagglehub
+pyyaml
+tqdm

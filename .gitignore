@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 本地大文件：不提交，README 写明如何下载
+data/raw/
+data/processed/
+data/vectorstore/
+models/
+runtime/
+logs/
+*.gguf
+*.part
+*.safetensors
+*.bin
+
+# 密钥与本地配置
+.env
+
+# 系统
+.DS_Store
+Thumbs.db
