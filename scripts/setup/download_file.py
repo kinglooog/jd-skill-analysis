@@ -22,7 +22,8 @@ def human(n: float) -> str:
     return f"{n:.1f}TB"
 
 
-def download(url: str, dest: str, expected_size: int | None = None) -> None:
+def download(url: str, dest: str, expected_size: int | None = None, direct: bool = False) -> None:
+    """direct=True 时显式绕过系统代理（Windows 上 urllib 默认会读注册表里的系统代理）。"""
     os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
     tmp = dest + ".part"
     existing = os.path.getsize(tmp) if os.path.exists(tmp) else 0
@@ -31,7 +32,8 @@ def download(url: str, dest: str, expected_size: int | None = None) -> None:
         headers["Range"] = f"bytes={existing}-"
 
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({})) if direct else urllib.request.build_opener()
+    with opener.open(req, timeout=60) as resp:
         # Range 响应的 Content-Range 形如 "bytes 704-774/774"，最后一段就是完整大小
         total = resp.headers.get("Content-Range", "").split("/")[-1] if existing else resp.headers.get("Content-Length")
         total = int(total) if total and total.isdigit() else None

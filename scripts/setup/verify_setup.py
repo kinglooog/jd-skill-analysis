@@ -110,9 +110,14 @@ def check_llm():
     port = int(CFG["llm"]["port"])
     log_path = os.path.join(ROOT, "logs", "llama_server_verify.log")
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
+    # 没有 cudart 包（cublas/cudart/cudnn DLL）时 CUDA 后端起不来，退回 CPU 模式做功能验证
+    runtime_dir = os.path.dirname(server)
+    has_cuda = any(f.lower().startswith(("cublas", "cudart", "cudnn")) for f in os.listdir(runtime_dir))
+    ngl = str(CFG["llm"]["n_gpu_layers"]) if has_cuda else "0"
+    print(f"llama-server mode: {'GPU' if has_cuda else 'CPU（未找到 CUDA 运行库 cudart 包）'}  ngl={ngl}")
     log = open(log_path, "w", encoding="utf-8")
     proc = subprocess.Popen(
-        [server, "-m", gguf, "-ngl", str(CFG["llm"]["n_gpu_layers"]), "-c", "1024", "-np", "1", "--jinja", "-fa", "on",
+        [server, "-m", gguf, "-ngl", ngl, "-c", "1024", "-np", "1", "--jinja", "-fa", "on",
          "--host", CFG["llm"]["host"], "--port", str(port)],
         stdout=log, stderr=subprocess.STDOUT,
     )
@@ -168,7 +173,7 @@ def check_llm():
         if parsed.role_family != "Data Analyst" or parsed.min_experience_years != 3:
             fail("llm 抽取字段不符合预期")
             return False
-        ok("llama-server + JSON Schema 约束解码可用")
+        ok("llama-server + JSON Schema 约束解码可用" + ("" if has_cuda else "（CPU 模式）"))
         return True
     finally:
         proc.terminate()
