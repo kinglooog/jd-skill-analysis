@@ -84,7 +84,7 @@ _RAW = {
         "MLOps": ("ml ops", "model deployment", "model serving"),
         "MLflow": (),
         "Feature Engineering": ("feature engineering", "feature extraction"),
-        "Recommender Systems": ("recommendation systems", "recommender system", "recommendations"),
+        "Recommender Systems": ("recommendation systems", "recommender system", "recommendation engine"),
         "Forecasting": ("time series forecasting", "time series", "forecasting"),
         "Reinforcement Learning": ("rl",),
         "A/B Testing": ("ab testing", "a/b test", "experimentation", "experiment design"),
@@ -112,7 +112,7 @@ _RAW = {
         "Django": (),
         "Flask": (),
         "FastAPI": ("fast api",),
-        "Spring Boot": ("spring", "spring boot", "java spring"),
+        "Spring Boot": ("spring boot", "springboot", "java spring"),
         "Node.js": ("nodejs", "node"),
         "React": ("reactjs", "react.js", "react native"),
         "Angular": (),
@@ -170,8 +170,8 @@ _RAW = {
         "Sales": ("business development", "sales", "b2b sales"),
         "Risk Management": ("risk", "fraud detection", "fraud", "compliance", "aml"),
         "Trading": ("quantitative trading", "quant", "fixed income", "derivatives"),
-        "Cybersecurity": ("security", "information security", "infosec", "penetration testing", "soc"),
-        "Networking": ("network engineering", "cisco", "tcp/ip", "networking"),
+        "Cybersecurity": ("cyber security", "information security", "infosec", "penetration testing", "security engineer", "security analyst"),
+        "Network Engineering": ("network engineer", "network engineering", "network administration", "cisco", "tcp/ip"),
         "Blockchain": ("web3", "smart contracts", "solidity", "ethereum"),
         "Software Testing": ("qa", "quality assurance", "manual testing", "test cases"),
         "Test Automation": ("selenium", "automated testing", "cypress", "playwright", "unit testing"),
@@ -209,9 +209,21 @@ def normalize_skill(text: str) -> str | None:
     return None
 
 
-# 这些词太常见（英文普通词 / 常见于库名后缀），基线匹配时要求大小写一致
-# 例如 "go to market" 不命中 Go，"Vue.js" 里的 ".js" 不命中 JavaScript
-CASE_SENSITIVE_ALIASES = {"r", "go", "js"}
+# 这些词在英文里也是普通词，必须按"技术写法"精确匹配（区分大小写）：
+#   Spark / Airflow / React / Rust / ML / Hive / Snowflake / Flask / Angular / Unity  → 首字母大写才算
+#   R / Go / JS                                                                   → 全大写才算
+# 这样 "spark plug"、"5 ml"、"react quickly"、"go to market"、"Vue.js" 都不会误命中。
+TITLE_CASE_ALIASES = {"rust", "spark", "airflow", "hive", "snowflake", "flask", "react", "angular", "unity", "go"}
+UPPER_CASE_ALIASES = {"r", "js", "ml"}
+
+
+def _alias_form(alias: str) -> tuple[str, bool]:
+    """返回 (用于匹配的字符串, 是否区分大小写)。"""
+    if alias in UPPER_CASE_ALIASES:
+        return alias.upper(), True
+    if alias in TITLE_CASE_ALIASES:
+        return alias.capitalize(), True
+    return alias, False
 
 
 def _remove_covered(candidates: list[str], text: str) -> list[str]:
@@ -241,9 +253,9 @@ def candidate_skills(text: str, cap: int = 20) -> list[str]:
     first_pos: dict[str, int] = {}
     low = text.lower()
     for alias, canonical in ALIASES.items():
-        pattern = r"(?<![a-zA-Z0-9])" + re.escape(alias) + r"(?![a-zA-Z0-9])"
-        hay = text if alias in CASE_SENSITIVE_ALIASES else low
-        m = re.search(pattern, hay)
+        form, case_sensitive = _alias_form(alias)
+        pattern = r"(?<![a-zA-Z0-9])" + re.escape(form) + r"(?![a-zA-Z0-9])"
+        m = re.search(pattern, text if case_sensitive else low)
         if m:
             pos = m.start()
             if canonical not in first_pos or pos < first_pos[canonical]:
@@ -260,9 +272,9 @@ def keyword_hits(text: str) -> set[str]:
     low = text.lower()
     hits: set[str] = set()
     for alias, canonical in ALIASES.items():
-        pattern = r"(?<![a-zA-Z0-9])" + re.escape(alias) + r"(?![a-zA-Z0-9])"
-        hay = text if alias in CASE_SENSITIVE_ALIASES else low
-        if re.search(pattern, hay):
+        form, case_sensitive = _alias_form(alias)
+        pattern = r"(?<![a-zA-Z0-9])" + re.escape(form) + r"(?![a-zA-Z0-9])"
+        if re.search(pattern, text if case_sensitive else low):
             hits.add(canonical)
     return hits
 

@@ -28,6 +28,15 @@ def check_faithfulness(skills: list[str], evidence: dict[str, str], text: str) -
     return {"unsupported_skills": unsupported, "skills_without_quote": no_quote}
 
 
+def evidence_to_dict(evidence) -> dict[str, str]:
+    """模型输出 evidence 为 [{skill, quote}]，转成 {skill: quote}（后面的覆盖前面的）。"""
+    out: dict[str, str] = {}
+    for item in evidence or []:
+        if isinstance(item, dict) and item.get("skill"):
+            out[str(item["skill"])] = str(item.get("quote") or "")
+    return out
+
+
 def finalize_record(record: dict, job: dict) -> dict:
     """把 LLM 原始记录变成可分析记录。"""
     out = {
@@ -49,12 +58,13 @@ def finalize_record(record: dict, job: dict) -> dict:
             skills.append(canon)
         elif not canon:
             other.append(s)
-    faith = check_faithfulness(skills, data.get("evidence") or {}, job.get("description") or "")
+    ev = evidence_to_dict(data.get("evidence"))
+    faith = check_faithfulness(skills, ev, job.get("description") or "")
     out.update(
         role_family=data.get("role_family"), seniority=data.get("seniority"), education=data.get("education"),
         min_experience_years=data.get("min_experience_years"), salary_min=data.get("salary_min"), salary_max=data.get("salary_max"),
         salary_period=data.get("salary_period"), city=data.get("city"), remote=data.get("remote"),
-        skills=skills, other_skills=other, evidence=data.get("evidence") or {},
+        skills=skills, other_skills=other, evidence=ev,
         unsupported_skills=faith["unsupported_skills"], skills_without_quote=faith["skills_without_quote"],
     )
     # 与数据集字段的一致性（有则比）

@@ -1,0 +1,7 @@
+﻿step,input_rows,removed_rows,removed_ratio
+drop_null_desc,123849,7,0.0001
+drop_short_desc,123842,620,0.005
+drop_bad_encoding,123222,6,0.0
+drop_exact_dup,123216,12645,0.1026
+normalize_text,110571,0,0.0
+normalize_title,110571,0,0.0

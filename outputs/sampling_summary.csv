@@ -1,0 +1,9 @@
+﻿role_family,population_rows,sample_rows,sample_weight,population_share,sample_share
+Other,75817,3685,20.574,0.6857,0.3685
+Marketing / Sales / Finance,16851,819,20.575,0.1524,0.0819
+Software Engineering,8638,2000,4.319,0.0781,0.2
+Data Analytics / BI,3668,2000,1.834,0.0332,0.2
+Product / Project,3349,163,20.546,0.0303,0.0163
+Design,962,47,20.468,0.0087,0.0047
+Data Engineering,650,650,1.0,0.0059,0.065
+Data Science / ML,636,636,1.0,0.0058,0.0636

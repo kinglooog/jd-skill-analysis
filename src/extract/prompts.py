@@ -7,7 +7,7 @@ SYSTEM_PROMPT = (
     "- Use ONLY information explicitly stated in the text. If something is not stated, use null.\n"
     "- `skills` must contain only names from the allowed skill list. Put clearly stated technical skills "
     "that are not in the list into `other_skills`.\n"
-    "- For every skill in `skills`, put a short quote (<= 12 words) from the text that proves it into `evidence`.\n"
+    "- For each skill in `skills`, add one item to `evidence`: {\"skill\": <skill>, \"quote\": <short quote from the text>}.\n"
     "- `min_experience_years` is the minimum years required (e.g. '3+ years' -> 3).\n"
     "- `city` is the city only (no state, no country), e.g. 'New York'.\n"
     "- Return JSON only."
@@ -36,7 +36,8 @@ FEW_SHOT_USER = (
 FEW_SHOT_ASSISTANT = (
     '{{"role_family": "Data Analytics / BI", "seniority": null, "skills": ["SQL", "Tableau"], "other_skills": [], '
     '"education": "bachelor", "min_experience_years": 2, "salary_min": null, "salary_max": null, "salary_period": null, '
-    '"city": "Boston", "remote": "hybrid", "evidence": {{"SQL": "write SQL queries", "Tableau": "build dashboards in Tableau"}}}}'
+    '"city": "Boston", "remote": "hybrid", '
+    '"evidence": [{{"skill": "SQL", "quote": "write SQL queries"}}, {{"skill": "Tableau", "quote": "build dashboards in Tableau"}}]}}}}'
 )
 
 

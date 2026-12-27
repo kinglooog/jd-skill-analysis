@@ -19,7 +19,7 @@ NONE_SENTINEL = "__none__"
 
 class ExtractClient:
     def __init__(self, base_url: str, *, thinking: bool = False, few_shot: bool = True,
-                 use_schema: bool = True, skills_mode: str = "candidates", max_skills: int = 12,
+                 use_schema: bool = True, skills_mode: str = "candidates", max_skills: int = 10,
                  max_tokens: int = 200, max_retries: int = 3, timeout: float = 300.0):
         self.client = OpenAI(base_url=base_url.rstrip("/") + "/v1", api_key="EMPTY", timeout=timeout, max_retries=0)
         self.thinking = thinking
@@ -68,6 +68,8 @@ class ExtractClient:
                     obj = json.loads(raw)
                     if isinstance(obj.get("skills"), list):
                         obj["skills"] = [s for s in obj["skills"] if s != NONE_SENTINEL]
+                    if isinstance(obj.get("evidence"), list):
+                        obj["evidence"] = [e for e in obj["evidence"] if isinstance(e, dict) and e.get("skill") != NONE_SENTINEL]
                     record["data"] = Extraction.model_validate(obj).model_dump()
                     record["ok"], record["error"] = True, None
                     break
