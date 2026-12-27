@@ -50,10 +50,20 @@ class Extraction(BaseModel):
     )
 
 
-def extraction_schema() -> dict:
-    """给 llama-server 的 response_format.json_schema.schema 用。"""
+def extraction_schema(skill_enum: list[str] | None = None, max_skills: int = 12) -> dict:
+    """给 llama-server 的 response_format.json_schema.schema 用。
+
+    skill_enum: 技能枚举。传候选技能列表时，语法会强制模型只能从候选里选（受限选择，小模型更稳）；
+    不传则用完整词典（开放列举，仅作消融对照）。max_skills 由语法强制，防止模型无限枚举。
+    """
     schema = Extraction.model_json_schema()
     schema.pop("title", None)
+    skills = schema["properties"]["skills"]
+    skills["items"]["enum"] = list(skill_enum) if skill_enum else list(SKILL_NAMES)
+    skills["maxItems"] = max_skills
+    schema["properties"]["other_skills"]["maxItems"] = 8
+    schema["properties"]["other_skills"]["items"]["maxLength"] = 30
+    schema["properties"]["evidence"]["additionalProperties"]["maxLength"] = 120
     return schema
 
 

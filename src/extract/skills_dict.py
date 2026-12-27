@@ -4,6 +4,7 @@
 别名用于：关键词基线、后处理归一、忠实性检查时在原文中找依据。
 """
 from dataclasses import dataclass, field
+import re
 
 
 @dataclass(frozen=True)
@@ -208,8 +209,48 @@ def normalize_skill(text: str) -> str | None:
     return None
 
 
-# 这些词太常见（英文普通词），基线匹配时要求大小写一致，避免 "go to market" 命中 Go
-CASE_SENSITIVE_ALIASES = {"r", "go"}
+# 这些词太常见（英文普通词 / 常见于库名后缀），基线匹配时要求大小写一致
+# 例如 "go to market" 不命中 Go，"Vue.js" 里的 ".js" 不命中 JavaScript
+CASE_SENSITIVE_ALIASES = {"r", "go", "js"}
+
+
+def _remove_covered(candidates: list[str], text: str) -> list[str]:
+    """去掉"只出现在更长技能名内部"的候选，例如只提到了 Azure Data Factory 时不再单独算 Azure。"""
+    low = text.lower()
+    keep = []
+    for s in candidates:
+        covered = False
+        s_positions = [m.start() for m in re.finditer(re.escape(s.lower()), low)]
+        for t in candidates:
+            if t == s or s.lower() not in t.lower():
+                continue
+            t_spans = [(m.start(), m.start() + len(t)) for m in re.finditer(re.escape(t.lower()), low)]
+            if t_spans and all(any(a <= ps < b for a, b in t_spans) for ps in s_positions):
+                covered = True
+                break
+        if not covered:
+            keep.append(s)
+    return keep
+
+
+def candidate_skills(text: str, cap: int = 20) -> list[str]:
+    """关键词候选：按在原文中首次出现的位置排序，返回规范技能名（去重，最多 cap 个）。
+
+    用途：给 LLM 一个很小的候选集，让它做"受限选择"而不是"开放列举"。
+    """
+    first_pos: dict[str, int] = {}
+    low = text.lower()
+    for alias, canonical in ALIASES.items():
+        pattern = r"(?<![a-zA-Z0-9])" + re.escape(alias) + r"(?![a-zA-Z0-9])"
+        hay = text if alias in CASE_SENSITIVE_ALIASES else low
+        m = re.search(pattern, hay)
+        if m:
+            pos = m.start()
+            if canonical not in first_pos or pos < first_pos[canonical]:
+                first_pos[canonical] = pos
+    ordered = sorted(first_pos, key=lambda s: first_pos[s])
+    ordered = _remove_covered(ordered, text)
+    return ordered[:cap]
 
 
 def keyword_hits(text: str) -> set[str]:
