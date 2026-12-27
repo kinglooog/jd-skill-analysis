@@ -1,7 +1,7 @@
-"""环境验收：一键检查 GPU、Embedding、Chroma、llama-server（JSON Schema 约束输出）。
+"""环境验收：一键检查 torch、Embedding、Chroma、llama-server（JSON Schema 约束输出）。
 
 用法：
-    python scripts/setup/verify_setup.py [--skip-llm]
+    python scripts/setup/verify_setup.py [--skip-llm] [--require-cuda]
 
 全部通过会打印 [ALL OK]。
 """
@@ -27,49 +27,75 @@ def fail(msg):
     print(f"[FAIL] {msg}", flush=True)
 
 
+def pick_device():
+    import torch
+
+    dev = CFG["embedding"]["device"]
+    if dev == "auto":
+        return "cuda" if torch.cuda.is_available() else "cpu"
+    return dev
+
+
 def check_torch():
     import torch
 
-    print(f"torch {torch.__version__}  cuda_available={torch.cuda.is_available()}")
-    if not torch.cuda.is_available():
-        fail("torch CUDA 不可用（可能装成了 CPU 版）")
+    cuda = torch.cuda.is_available()
+    print(f"torch {torch.__version__}  cuda_available={cuda}")
+    if "--require-cuda" in sys.argv and not cuda:
+        fail("要求 CUDA 版 torch，但当前不可用")
         return False
-    ok(f"GPU: {torch.cuda.get_device_name(0)}")
+    if cuda:
+        ok(f"GPU: {torch.cuda.get_device_name(0)}")
+    else:
+        ok("torch（CPU 版）可用；embedding 将在 CPU 上运行")
     return True
 
 
-def check_embedding():
-    from sentence_transformers import SentenceTransformer
+_EMBED_MODEL = None
 
-    path = os.path.join(ROOT, CFG["embedding"]["model"])
-    if not os.path.exists(os.path.join(path, "model.safetensors")):
-        fail(f"embedding 模型不存在: {path}")
-        return False
-    model = SentenceTransformer(path, device=CFG["embedding"]["device"])
+
+def embed_model():
+    global _EMBED_MODEL
+    if _EMBED_MODEL is None:
+        from sentence_transformers import SentenceTransformer
+
+        path = os.path.join(ROOT, CFG["embedding"]["model"])
+        if not os.path.exists(os.path.join(path, "model.safetensors")):
+            raise FileNotFoundError(f"embedding 模型不存在: {path}")
+        _EMBED_MODEL = SentenceTransformer(path, device=pick_device())
+    return _EMBED_MODEL
+
+
+def check_embedding():
+    model = embed_model()
     vecs = model.encode(["data analyst with SQL and Tableau", "senior data engineer, Spark, Airflow", "banana bread recipe"])
-    sims = model.similarity(vecs[0], vecs[1:]).tolist()
+    sims = model.similarity(vecs[0], vecs[1:]).flatten().tolist()
     print(f"embedding dim={vecs.shape[1]}  sim(analyst,engineer)={sims[0]:.3f}  sim(analyst,banana)={sims[1]:.3f}")
     if not (sims[0] > sims[1]):
         fail("embedding 相似度不合理")
         return False
-    ok("bge-small-en-v1.5 可用（GPU）")
+    ok(f"bge-small-en-v1.5 可用（device={pick_device()}）")
     return True
 
 
 def check_chroma():
     import chromadb
 
-    with tempfile.TemporaryDirectory() as tmp:
+    model = embed_model()
+    docs = ["SQL and Tableau analyst job", "Spark and Airflow data engineer job", "banana bread"]
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:  # Windows 下 Chroma 仍占用文件句柄
         client = chromadb.PersistentClient(path=tmp)
-        col = client.get_or_create_collection("verify", metadata={"hnsw:space": "cosine"})
-        col.add(ids=["1", "2", "3"], documents=["SQL and Tableau analyst job", "Spark and Airflow data engineer job", "banana bread"], metadatas=[{"city": "NYC"}, {"city": "SF"}, {"city": "LA"}])
-        res = col.query(query_texts=["data analyst SQL"], n_results=2, where={"city": "NYC"})
+        # embedding_function=None：向量由我们自己算，避免 Chroma 联网下载默认模型
+        col = client.get_or_create_collection("verify", metadata={"hnsw:space": "cosine"}, embedding_function=None)
+        col.add(ids=["1", "2", "3"], embeddings=model.encode(docs).tolist(),
+                documents=docs, metadatas=[{"city": "NYC"}, {"city": "SF"}, {"city": "LA"}])
+        res = col.query(query_embeddings=model.encode(["data analyst SQL"]).tolist(), n_results=2, where={"city": "NYC"})
         top = res["ids"][0][0]
         print("chroma top:", top, "dist:", round(res["distances"][0][0], 3))
         if top != "1":
             fail("chroma 检索结果不符合预期")
             return False
-    ok(f"chromadb {chromadb.__version__} 可用（持久化 + 元数据过滤）")
+    ok(f"chromadb {chromadb.__version__} 可用（持久化 + 元数据过滤 + 自定义向量）")
     return True
 
 
@@ -106,7 +132,7 @@ def check_llm():
             return False
 
         from openai import OpenAI
-        from pydantic import BaseModel, Field, ValidationError
+        from pydantic import BaseModel, ValidationError
 
         class Extraction(BaseModel):
             role_family: str

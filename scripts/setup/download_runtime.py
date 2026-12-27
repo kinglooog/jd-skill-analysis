@@ -19,13 +19,16 @@ from download_file import download  # noqa: E402
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RUNTIME = os.path.join(ROOT, "runtime", "llama.cpp")
 DL_DIR = os.path.join(ROOT, "runtime", "_downloads")
-API = "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/{tag}"
+DL = "https://github.com/ggml-org/llama.cpp/releases/download/{tag}/{name}"
 
 
-def get_release(tag: str):
-    req = urllib.request.Request(API.format(tag=tag), headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)
+def asset_urls(tag: str, cuda: str) -> dict[str, str]:
+    """直接拼接发布文件的下载链接，不调用 GitHub API（匿名/代理出口 IP 容易触发 403 限流）。"""
+    names = {
+        "main": f"llama-{tag}-bin-win-cuda-{cuda}-x64.zip",
+        "cudart": f"cudart-llama-bin-win-cuda-{cuda}-x64.zip",
+    }
+    return {k: DL.format(tag=tag, name=n) for k, n in names.items()}
 
 
 def main():
@@ -33,21 +36,15 @@ def main():
     tag = args[args.index("--tag") + 1] if "--tag" in args else "b13733"
     cuda = args[args.index("--cuda") + 1] if "--cuda" in args else "12.4"
 
-    rel = get_release(tag)
-    assets = {a["name"]: a for a in rel.get("assets", [])}
-    main_name = f"llama-{tag}-bin-win-cuda-{cuda}-x64.zip"
-    cudart_name = f"cudart-llama-bin-win-cuda-{cuda}-x64.zip"
-    for name in (main_name, cudart_name):
-        if name not in assets:
-            raise SystemExit(f"asset not found: {name}\navailable: " + "\n  ".join(sorted(assets)))
-
+    urls = asset_urls(tag, cuda)
     os.makedirs(DL_DIR, exist_ok=True)
-    for name in (main_name, cudart_name):
-        a = assets[name]
-        dest = os.path.join(DL_DIR, name)
-        if not os.path.exists(dest):
-            download(a["browser_download_url"], dest, a["size"])
-        print(f"[extract] {name}", flush=True)
+    for name in urls.values():
+        dest = os.path.join(DL_DIR, name.split("/")[-1])
+        if os.path.exists(dest):
+            print(f"[skip] {os.path.basename(dest)} already exists", flush=True)
+        else:
+            download(name, dest)  # 未完成则从 .part 续传
+        print(f"[extract] {os.path.basename(dest)}", flush=True)
         with zipfile.ZipFile(dest) as zf:
             zf.extractall(RUNTIME)
 

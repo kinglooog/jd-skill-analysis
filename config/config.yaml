@@ -24,7 +24,7 @@ llm:
 
 embedding:
   model: models/bge-small-en-v1.5
-  device: cuda
+  device: auto         # auto: 有 CUDA 用 CUDA，否则 CPU（当前装的是 CPU 版 torch，1 万条约几分钟）
   batch_size: 128
 
 data:

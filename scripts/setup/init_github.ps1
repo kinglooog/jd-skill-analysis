@@ -33,7 +33,7 @@ if ($staged.Count -gt 0) {
 }
 
 # 仓库不存在时 gh 会报错，用退出码判断而不是让它中断脚本
-& $gh repo view "$login/$Repo" --json name 2>&1 | Out-Null
+& $gh api "repos/$login/$Repo" --jq .full_name 2>&1 | Out-Null
 $existing = ($LASTEXITCODE -eq 0)
 if (-not $existing) {
     & $gh repo create $Repo --public --source . --remote origin --push `
