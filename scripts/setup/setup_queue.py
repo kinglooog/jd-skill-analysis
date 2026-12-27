@@ -72,10 +72,17 @@ def step_runtime(proxy):
     attempts = [proxy, proxy, None] if proxy else [None, None]
     for i, p in enumerate(attempts, 1):
         if run(f'"{PY}" "{os.path.join(ROOT, "scripts", "setup", "download_runtime.py")}"', with_proxy(p)) == 0 and os.path.exists(SERVER):
-            log("llama.cpp 运行时就绪")
-            return True
-        log(f"运行时下载第 {i} 次失败，15 秒后重试（已下载部分会续传）")
+            log("llama.cpp 主程序就绪")
+            break
+        log(f"主程序下载第 {i} 次失败，15 秒后重试（已下载部分会续传）")
         time.sleep(15)
+    else:
+        return False
+    # CUDA 运行库从 NVIDIA CDN 直连（不走代理）
+    if run(f'"{PY}" "{os.path.join(ROOT, "scripts", "setup", "download_cuda_runtime.py")}"', with_proxy(None)) == 0:
+        log("CUDA 运行库 DLL 就绪")
+        return True
+    log("CUDA 运行库下载失败（llama-server 可退回 CPU 模式）")
     return False
 
 

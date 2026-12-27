@@ -25,17 +25,25 @@
 python -m venv .venv
 .venv\Scripts\activate
 
-# 2. 安装依赖（torch 需 CUDA 版）
-pip install torch --index-url https://download.pytorch.org/whl/cu128
-pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+# 2. 安装依赖（torch 用 CPU 版即可：只做 embedding，省掉 2.6GB 的 CUDA 版下载）
+pip install torch -i https://mirrors.aliyun.com/pypi/simple/
+pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
 
-# 3. 下载模型（魔搭）与 llama.cpp 运行时（GitHub）
+# 3. 下载模型（魔搭，国内直连）
 python scripts\setup\download_models.py
-python scripts\setup\download_runtime.py
 
-# 4. 环境验收
+# 4. 下载 llama.cpp 主程序（GitHub）与 CUDA 运行库（NVIDIA CDN 直连，不走代理）
+python scripts\setup\download_runtime.py
+python scripts\setup\download_cuda_runtime.py
+
+# 5. 环境验收（GPU/CPU 模式自动检测）
 python scripts\setup\verify_setup.py
+
+# 6.（可选）抽取吞吐压测
+python scripts\setup\bench_llm.py --n 48 --np 8 --concurrency 8
 ```
+
+网络不通时可用串行队列：`python scripts\setup\setup_queue.py`（模型 → 主程序 → CUDA DLL → 依赖，支持断点续传）。
 
 ## 数据
 

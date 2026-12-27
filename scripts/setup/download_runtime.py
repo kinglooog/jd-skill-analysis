@@ -1,8 +1,8 @@
 """下载并解压 llama.cpp Windows CUDA 预编译运行时到 runtime/llama.cpp/。
 
-包含两个包（必须同一版本）：
-  - llama-<tag>-bin-win-cuda-<ver>-x64.zip   主程序
-  - cudart-llama-bin-win-cuda-<ver>-x64.zip  NVIDIA CUDA 运行库
+- 主程序：llama-<tag>-bin-win-cuda-<ver>-x64.zip（GitHub Releases，需能访问 GitHub 的网络）
+- CUDA 运行库 DLL（cublas / cublasLt / cudart）**不在这里下**：
+  GitHub 上的 cudart 包经常下不动，改用 download_cuda_runtime.py 从 NVIDIA 官方 CDN 直连获取。
 
 用法：
     python download_runtime.py [--tag b13733] [--cuda 12.4]
@@ -26,7 +26,6 @@ def asset_urls(tag: str, cuda: str) -> dict[str, str]:
     """直接拼接发布文件的下载链接，不调用 GitHub API（匿名/代理出口 IP 容易触发 403 限流）。"""
     names = {
         "main": f"llama-{tag}-bin-win-cuda-{cuda}-x64.zip",
-        "cudart": f"cudart-llama-bin-win-cuda-{cuda}-x64.zip",
     }
     return {k: DL.format(tag=tag, name=n) for k, n in names.items()}
 

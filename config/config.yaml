@@ -14,7 +14,7 @@ llm:
   host: 127.0.0.1
   port: 8080
   n_gpu_layers: 99
-  ctx_size: 2048          # 每个并行槽位的上下文；总 KV = ctx_size * n_parallel
+  ctx_size: 2048          # 每个并行槽位的上下文；启动 llama-server 时传 -c = ctx_size * n_parallel（-c 是总上下文，会被槽位平分）
   n_parallel: 8           # llama-server 槽位数
   client_concurrency: 8   # 客户端并发请求数
   thinking: false         # 抽取任务必须关闭思考

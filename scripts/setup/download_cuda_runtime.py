@@ -47,7 +47,7 @@ def main():
         url = BASE + entry["relative_path"]
         dest = os.path.join(DL_DIR, url.split("/")[-1])
         if not os.path.exists(dest):
-            download(url, dest, entry["size"], direct=True)
+            download(url, dest, int(entry["size"]), direct=True)
         actual = sha256(dest)
         if actual != entry["sha256"]:
             os.remove(dest)

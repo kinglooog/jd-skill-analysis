@@ -27,13 +27,26 @@ def download(url: str, dest: str, expected_size: int | None = None, direct: bool
     os.makedirs(os.path.dirname(os.path.abspath(dest)), exist_ok=True)
     tmp = dest + ".part"
     existing = os.path.getsize(tmp) if os.path.exists(tmp) else 0
+    # 断点文件已经完整：直接转正，避免再发 Range 请求触发 416
+    if existing and expected_size and existing == int(expected_size):
+        os.replace(tmp, dest)
+        print(f"[done] {dest}  {human(existing)} (resumed file already complete)", flush=True)
+        return
     headers = {"User-Agent": "Mozilla/5.0"}
     if existing:
         headers["Range"] = f"bytes={existing}-"
 
     req = urllib.request.Request(url, headers=headers)
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({})) if direct else urllib.request.build_opener()
-    with opener.open(req, timeout=60) as resp:
+    try:
+        resp = opener.open(req, timeout=60)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 416 and existing:
+            os.replace(tmp, dest)
+            print(f"[done] {dest}  {human(existing)} (server returned 416, file complete)", flush=True)
+            return
+        raise
+    with resp:
         # Range 响应的 Content-Range 形如 "bytes 704-774/774"，最后一段就是完整大小
         total = resp.headers.get("Content-Range", "").split("/")[-1] if existing else resp.headers.get("Content-Length")
         total = int(total) if total and total.isdigit() else None
