@@ -7,6 +7,8 @@ SYSTEM_PROMPT = (
     "- Use ONLY information explicitly stated in the text. If something is not stated, use null.\n"
     "- `skills` must contain only names from the allowed skill list. Put clearly stated technical skills "
     "that are not in the list into `other_skills`.\n"
+    "- List ALL explicitly stated skills, including soft skills such as Communication, Leadership, Problem Solving, "
+    "Project Management and Agile, when the posting lists them as requirements or responsibilities.\n"
     "- For each skill in `skills`, add one item to `evidence`: {\"skill\": <skill>, \"quote\": <short quote from the text>}.\n"
     "- `min_experience_years` is the minimum years required (e.g. '3+ years' -> 3).\n"
     "- `city` is the city only (no state, no country), e.g. 'New York'.\n"
@@ -22,8 +24,9 @@ USER_TEMPLATE = (
 )
 SKILLS_HEADING_FULL = "Allowed skills (choose from this list)"
 SKILLS_HEADING_CANDIDATES = (
-    "Skills that appear in the text. Select ONLY those that are required or used in the job; "
-    "do not add any others, do not list all of them"
+    "Skills that appear in the text. Select EVERY skill that the posting requires or mentions in its "
+    "responsibilities or qualifications, including soft skills such as Communication, Leadership and "
+    "Problem Solving. Do not add any skill that is not in this list"
 )
 
 # few-shot 示例：一条短 JD 与正确输出

@@ -37,7 +37,7 @@ class Extraction(BaseModel):
 
     role_family: RoleFamily = Field(description="Job family of the posting")
     seniority: Seniority | None = Field(None, description="Seniority level if stated")
-    skills: list[SkillName] = Field(max_length=10, description="Skills explicitly required or used in the job")
+    skills: list[SkillName] = Field(max_length=15, description="Skills explicitly required or used in the job")
     other_skills: list[ShortStr] = Field(
         default_factory=list, max_length=8,
         description="Technical skills clearly stated but not in the candidate list (empty if none)",
@@ -55,7 +55,7 @@ class Extraction(BaseModel):
     )
 
 
-def extraction_schema(skill_enum: list[str] | None = None, max_skills: int = 10) -> dict:
+def extraction_schema(skill_enum: list[str] | None = None, max_skills: int = 15) -> dict:
     """给 llama-server 的 response_format.json_schema.schema 用。
 
     skill_enum: 技能枚举。传候选技能列表时，语法会强制模型只能从候选里选（受限选择，小模型更稳）；

@@ -19,7 +19,7 @@ NONE_SENTINEL = "__none__"
 
 class ExtractClient:
     def __init__(self, base_url: str, *, thinking: bool = False, few_shot: bool = True,
-                 use_schema: bool = True, skills_mode: str = "candidates", max_skills: int = 10,
+                 use_schema: bool = True, skills_mode: str = "candidates", max_skills: int = 15,
                  max_tokens: int = 200, max_retries: int = 3, timeout: float = 300.0):
         self.client = OpenAI(base_url=base_url.rstrip("/") + "/v1", api_key="EMPTY", timeout=timeout, max_retries=0)
         self.thinking = thinking
@@ -32,7 +32,7 @@ class ExtractClient:
 
     def _extra_body(self, job: dict) -> tuple[dict, list[str]]:
         """按这条 JD 动态生成 schema（候选模式）；返回 extra_body 与候选列表。"""
-        candidates = candidate_skills(job.get("description") or "") if self.skills_mode == "candidates" else []
+        candidates = candidate_skills(job.get("description") or "", cap=30) if self.skills_mode == "candidates" else []
         body: dict = {"chat_template_kwargs": {"enable_thinking": self.thinking}}
         if self.use_schema:
             enum = candidates or [NONE_SENTINEL]

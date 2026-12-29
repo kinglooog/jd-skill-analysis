@@ -101,6 +101,7 @@ def main():
     ap.add_argument("--thinking", action="store_true", help="开启思考模式（消融用）")
     ap.add_argument("--skills-mode", choices=["candidates", "full"], default="candidates",
                     help="candidates=关键词候选+受限选择（默认）；full=完整词典开放列举（消融对照）")
+    ap.add_argument("--max-skills", type=int, default=int(cfg["llm"].get("max_skills", 15)), help="每条最多抽取的技能数")
     ap.add_argument("--cpu", action="store_true")
     args = ap.parse_args()
 
@@ -121,7 +122,7 @@ def main():
         server = LlamaServer(cfg, n_parallel=args.np, use_gpu=False if args.cpu else None)
         with server as base_url, VramSampler() as vram:
             client = ExtractClient(base_url, thinking=args.thinking, few_shot=args.few_shot, use_schema=not args.no_schema,
-                                   skills_mode=args.skills_mode, max_tokens=int(cfg["llm"]["max_tokens"]),
+                                   skills_mode=args.skills_mode, max_skills=args.max_skills, max_tokens=int(cfg["llm"]["max_tokens"]),
                                    max_retries=int(cfg["llm"]["max_retries"]))
             with open(out_path, "a", encoding="utf-8") as fh, ThreadPoolExecutor(max_workers=args.concurrency) as ex:
                 futs = {ex.submit(client.extract, job): job for job in todo}
@@ -176,6 +177,7 @@ def main():
     if vram_samples:
         print(f"显存峰值: {max(vram_samples)} MiB")
     cost_path = abspath(args.cost)
+    os.makedirs(os.path.dirname(cost_path), exist_ok=True)
     df.drop(columns=["evidence"], errors="ignore").to_csv(cost_path, index=False, encoding="utf-8-sig")
     if args.parquet_out:
         df.to_parquet(abspath(args.parquet_out), index=False)

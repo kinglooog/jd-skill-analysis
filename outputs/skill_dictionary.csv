@@ -1,0 +1,155 @@
+﻿category,skill,aliases
+语言,Python,python3; py
+语言,Java,
+语言,JavaScript,javascript; js; node.js; nodejs
+语言,TypeScript,
+语言,C++,cpp; c plus plus
+语言,C#,c sharp; csharp; .net core; dotnet
+语言,Go,golang
+语言,Rust,
+语言,Scala,
+语言,R,r language
+语言,MATLAB,
+语言,Swift,
+语言,Kotlin,
+语言,Bash,bash; shell; shell scripting; powershell
+语言,SQL,structured query language; t-sql; tsql; pl/sql
+语言,PHP,
+语言,Ruby,ruby on rails; rails
+语言,VBA,visual basic for applications; macros
+数据与大数据,Spark,apache spark; pyspark; spark sql; databricks spark
+数据与大数据,Hadoop,hdfs; mapreduce
+数据与大数据,Hive,
+数据与大数据,Kafka,apache kafka; kinesis
+数据与大数据,Flink,apache flink; stream processing
+数据与大数据,Airflow,apache airflow; dag
+数据与大数据,dbt,data build tool; dbt cloud
+数据与大数据,Snowflake,
+数据与大数据,Databricks,
+数据与大数据,Redshift,amazon redshift
+数据与大数据,BigQuery,google bigquery; big query
+数据与大数据,Azure Synapse,synapse; azure data warehouse; fabric
+数据与大数据,Elasticsearch,elastic; elk; kibana; logstash
+数据与大数据,Redis,
+数据与大数据,MongoDB,mongo; nosql; document database
+数据与大数据,PostgreSQL,postgres; psql; postgre
+数据与大数据,MySQL,
+数据与大数据,Oracle,oracle database; oracle db
+数据与大数据,SQL Server,mssql; microsoft sql server; t-sql
+数据与大数据,Cassandra,
+数据与大数据,DynamoDB,amazon dynamodb; dynamo
+数据与大数据,Delta Lake,delta
+数据与大数据,Iceberg,apache iceberg
+数据与大数据,Trino,presto
+数据与大数据,Azure Data Factory,adf
+数据与大数据,AWS Glue,glue
+数据与大数据,ETL,etl pipelines; data pipelines; data pipeline; elt
+数据与大数据,Data Modeling,data model; dimensional modeling; data modeling
+数据与大数据,Data Warehousing,data warehouse; dwh; data warehousing
+数据与大数据,Data Lake,data lakehouse; lakehouse; data lake
+机器学习与AI,Machine Learning,ml; machine learning models
+机器学习与AI,Deep Learning,neural networks; deep neural networks; dl
+机器学习与AI,PyTorch,
+机器学习与AI,TensorFlow,tf; keras
+机器学习与AI,scikit-learn,sklearn; scikit learn
+机器学习与AI,XGBoost,xgboost; gradient boosting
+机器学习与AI,LightGBM,
+机器学习与AI,NLP,natural language processing; text analytics
+机器学习与AI,Computer Vision,cv; image processing; object detection
+机器学习与AI,LLM,large language model; large language models; llms; gpt; chatgpt; generative ai; genai
+机器学习与AI,RAG,retrieval augmented generation; retrieval-augmented generation
+机器学习与AI,LangChain,langchain; llamaindex; llama index
+机器学习与AI,Hugging Face,huggingface; transformers library
+机器学习与AI,MLOps,ml ops; model deployment; model serving
+机器学习与AI,MLflow,
+机器学习与AI,Feature Engineering,feature engineering; feature extraction
+机器学习与AI,Recommender Systems,recommendation systems; recommender system; recommendation engine
+机器学习与AI,Forecasting,time series forecasting; time series; forecasting
+机器学习与AI,Reinforcement Learning,rl
+机器学习与AI,A/B Testing,ab testing; a/b test; experimentation; experiment design
+机器学习与AI,Statistics,statistical analysis; statistical modeling; hypothesis testing
+云与运维,AWS,amazon web services; ec2; s3; aws
+云与运维,Azure,microsoft azure; azure cloud
+云与运维,GCP,google cloud platform; google cloud; gcp; bigquery gcp
+云与运维,Docker,containers; containerization
+云与运维,Kubernetes,k8s; eks; aks; gke
+云与运维,Terraform,infrastructure as code; iac
+云与运维,Linux,linux administration; ubuntu; bash linux
+云与运维,Git,github; gitlab; version control
+云与运维,CI/CD,cicd; continuous integration; continuous deployment; ci cd
+云与运维,Jenkins,
+云与运维,GitHub Actions,github actions; gha
+云与运维,Azure DevOps,azure devops; ado
+云与运维,Ansible,
+云与运维,Microservices,microservice; micro-services
+云与运维,REST API,rest api; rest apis; restful api; restful services; api development
+云与运维,GraphQL,
+云与运维,gRPC,
+云与运维,Serverless,serverless computing; aws lambda
+云与运维,Django,
+云与运维,Flask,
+云与运维,FastAPI,fast api
+云与运维,Spring Boot,spring boot; springboot; java spring
+云与运维,Node.js,nodejs; node
+云与运维,React,reactjs; react.js; react native
+云与运维,Angular,
+云与运维,Vue.js,vue; vuejs
+云与运维,Next.js,nextjs
+云与运维,.NET,dotnet; .net core; asp.net; aspnet
+云与运维,Flutter,
+云与运维,Android,android development; android sdk
+云与运维,iOS,ios development; swift ios; xcode
+云与运维,Unity,unity3d
+云与运维,HTML/CSS,html; css; html5; css3; responsive design
+分析与BI,Tableau,
+分析与BI,Power BI,powerbi; pbi; powerbi desktop
+分析与BI,Looker,lookml
+分析与BI,Qlik,qlikview; qliksense; qlik sense
+分析与BI,Excel,microsoft excel; excel formulas; advanced excel; spreadsheet
+分析与BI,Google Sheets,sheets; google sheet
+分析与BI,Data Visualization,data viz; dataviz; dashboarding; dashboard development; dashboards
+分析与BI,Pandas,
+分析与BI,NumPy,numpy
+分析与BI,Jupyter,jupyter notebook; notebooks
+分析与BI,Matplotlib,
+分析与BI,Seaborn,
+分析与BI,Plotly,
+分析与BI,SAS,
+分析与BI,SPSS,
+分析与BI,Alteryx,
+分析与BI,Google Analytics,ga4; google analytics 4; adobe analytics
+分析与BI,Customer Data Platform,segment.com; twilio segment; cdp
+分析与BI,Web Analytics,web analytics; digital analytics
+分析与BI,Data Mining,data mining
+产品与设计,Product Management,product manager; pm; product owner; product strategy
+产品与设计,Project Management,project manager; program management; project management
+产品与设计,Agile,agile methodology; agile development; scrum; kanban
+产品与设计,Jira,confluence; jira confluence
+产品与设计,Figma,sketch; adobe xd; figma design
+产品与设计,UX Research,user research; usability testing; user interviews
+产品与设计,UX/UI Design,ux design; ui design; user experience design; user interface design; interaction design
+产品与设计,Wireframing,wireframes; prototyping; prototype; mockups
+产品与设计,Design Systems,design system; component library
+领域与职能,Finance,financial analysis; financial modeling; valuation; fp&a
+领域与职能,Accounting,accountant; bookkeeping; audit
+领域与职能,Healthcare,healthcare; clinical; pharma; biotech; medical
+领域与职能,Marketing,digital marketing; growth marketing; content marketing; brand marketing
+领域与职能,SEO,search engine optimization; sem; search engine marketing
+领域与职能,Social Media,social media marketing; social media management
+领域与职能,CRM,salesforce; hubspot; customer relationship management; crm systems
+领域与职能,Customer Success,customer success; account management; customer support
+领域与职能,Sales,business development; sales; b2b sales
+领域与职能,Risk Management,risk; fraud detection; fraud; compliance; aml
+领域与职能,Trading,quantitative trading; quant; fixed income; derivatives
+领域与职能,Cybersecurity,cyber security; information security; infosec; penetration testing; security engineer; security analyst
+领域与职能,Network Engineering,network engineer; network engineering; network administration; cisco; tcp/ip
+领域与职能,Blockchain,web3; smart contracts; solidity; ethereum
+领域与职能,Software Testing,qa; quality assurance; manual testing; test cases
+领域与职能,Test Automation,selenium; automated testing; cypress; playwright; unit testing
+领域与职能,SAP,erp; sap; oracle erp
+领域与职能,Supply Chain,logistics; procurement; inventory management
+领域与职能,Bioinformatics,genomics; biostatistics; computational biology
+领域与职能,Communication,written communication; verbal communication; presentation skills; stakeholder communication
+领域与职能,Leadership,team leadership; people management; mentoring; managing teams
+领域与职能,Problem Solving,critical thinking; analytical thinking; troubleshooting
+领域与职能,Stakeholder Management,stakeholder management; cross-functional collaboration; business partnering
