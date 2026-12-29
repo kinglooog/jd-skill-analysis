@@ -20,6 +20,8 @@ def load_extracted(cfg: dict, path: str | None = None) -> pd.DataFrame:
     df["skills_list"] = df["skills"].fillna("").map(lambda s: [x.strip() for x in str(s).split(";") if x.strip()])
     df["salary"] = pd.to_numeric(df.get("normalized_salary"), errors="coerce")
     df["city_clean"] = df["city_raw"].fillna("").astype(str).str.strip()
+    bad_city = df["city_clean"].str.lower().isin({"united states", "us", "usa", "u.s.", "remote", "anywhere", "n/a", "nationwide"})
+    df.loc[bad_city, "city_clean"] = ""
     return df
 
 

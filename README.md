@@ -57,16 +57,29 @@ python scripts\setup\bench_llm.py --n 48 --np 8 --concurrency 8
 # 小样本端到端冒烟（隔离目录 data/processed/smoke500、outputs/smoke500，约 9 分钟）
 python scripts\run_pipeline.py --sample 500
 
-# 全量：清洗 → 分层抽样 1 万 → 向量去重 → LLM 抽取（GPU 约 2–3 小时，可断点续跑）
+# 全量：清洗 → 分层抽样 1 万 → 向量去重 → LLM 抽取 → 分析（抽取 GPU 约 2 小时，可断点续跑）
 python scripts\run_pipeline.py --stage clean
 python scripts\run_pipeline.py --stage sample
 python scripts\run_pipeline.py --stage dedupe
 python scripts\run_pipeline.py --stage extract
+python scripts\run_pipeline.py --stage analyze
+
+# 评测：生成标注模板 / 导入 gold / 报告 / 消融
+python scripts\run_eval.py --make-template
+python scripts\run_eval.py --import-annotated outputs\annotation_ai_draft.csv
+python scripts\run_eval.py --report
+python scripts\run_eval.py --ablations
+
+# 看板 + 个性化查询（含 RAG 建议按钮，浏览器打开 http://localhost:8501）
+streamlit run app\dashboard.py
+
+# RAG 建议评测（50 个模拟画像 + 有/无上下文消融）
+python scripts\run_rag_eval.py
 ```
 
-各阶段也可单独通过 `python -m src.ingest.run_ingest`、`python -m src.embed.run_embed`、`python -m src.extract.run_extract` 调用。
+各阶段也可单独通过 `python -m src.ingest.run_ingest`、`python -m src.embed.run_embed`、`python -m src.extract.run_extract`、`python -m src.analyze.run_analyze` 调用。
 
-评测、分析与看板命令将在对应模块完成后补充。
+> 说明：`data/eval/gold.jsonl`（200 条）为 **AI 辅助初标** 的 gold 集（由大模型按统一规则初标，见 `outputs/annotation_ai_draft.csv` 与 `notes` 列）；报告中已如实说明 AI 使用情况。
 
 ## 目录结构
 

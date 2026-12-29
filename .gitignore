@@ -30,3 +30,5 @@ Thumbs.db
 data/dev/
 data/backup/
 outputs/ablation/
+outputs/ablation_*_cost.csv
+outputs/eval_missing*

@@ -1,0 +1,151 @@
+﻿city,rank,skill,share,jd_count
+New York,1,Communication,0.4435,149
+New York,2,Python,0.244,82
+New York,3,Risk Management,0.2381,80
+New York,4,Healthcare,0.2202,74
+New York,5,Leadership,0.2202,74
+New York,6,Excel,0.1756,59
+New York,7,SQL,0.1726,58
+New York,8,Finance,0.1696,57
+New York,9,Marketing,0.1577,53
+New York,10,Sales,0.1488,50
+Chicago,1,Communication,0.4783,77
+Chicago,2,Leadership,0.2671,43
+Chicago,3,SQL,0.2422,39
+Chicago,4,Python,0.236,38
+Chicago,5,Risk Management,0.1925,31
+Chicago,6,Healthcare,0.1863,30
+Chicago,7,Problem Solving,0.1739,28
+Chicago,8,Excel,0.1553,25
+Chicago,9,Sales,0.1491,24
+Chicago,10,AWS,0.1242,20
+Austin,1,Communication,0.4268,67
+Austin,2,Python,0.2229,35
+Austin,3,Healthcare,0.2038,32
+Austin,4,Leadership,0.1975,31
+Austin,5,SQL,0.1975,31
+Austin,6,Risk Management,0.1592,25
+Austin,7,Sales,0.1465,23
+Austin,8,AWS,0.1338,21
+Austin,9,Excel,0.1274,20
+Austin,10,Agile,0.121,19
+Dallas,1,Communication,0.5315,76
+Dallas,2,Leadership,0.2308,33
+Dallas,3,Python,0.1958,28
+Dallas,4,SQL,0.1678,24
+Dallas,5,Risk Management,0.1608,23
+Dallas,6,Excel,0.1538,22
+Dallas,7,Problem Solving,0.1538,22
+Dallas,8,Healthcare,0.1538,22
+Dallas,9,Java,0.1259,18
+Dallas,10,Azure,0.1189,17
+Atlanta,1,Communication,0.4029,56
+Atlanta,2,Leadership,0.2518,35
+Atlanta,3,SQL,0.2446,34
+Atlanta,4,Risk Management,0.1871,26
+Atlanta,5,Problem Solving,0.1799,25
+Atlanta,6,Sales,0.1799,25
+Atlanta,7,Python,0.1655,23
+Atlanta,8,Healthcare,0.1655,23
+Atlanta,9,Agile,0.1583,22
+Atlanta,10,Excel,0.1439,20
+Houston,1,Communication,0.4375,56
+Houston,2,Risk Management,0.2266,29
+Houston,3,Healthcare,0.2109,27
+Houston,4,Leadership,0.2109,27
+Houston,5,Excel,0.2031,26
+Houston,6,Sales,0.2031,26
+Houston,7,Finance,0.1641,21
+Houston,8,SQL,0.1094,14
+Houston,9,Project Management,0.1094,14
+Houston,10,Accounting,0.1016,13
+Charlotte,1,Communication,0.4194,52
+Charlotte,2,Risk Management,0.2823,35
+Charlotte,3,SQL,0.2177,27
+Charlotte,4,Agile,0.1935,24
+Charlotte,5,Leadership,0.1855,23
+Charlotte,6,Healthcare,0.1613,20
+Charlotte,7,Excel,0.1613,20
+Charlotte,8,Problem Solving,0.1532,19
+Charlotte,9,Sales,0.1371,17
+Charlotte,10,Python,0.1048,13
+Washington,1,Communication,0.4095,43
+Washington,2,Leadership,0.1905,20
+Washington,3,Healthcare,0.181,19
+Washington,4,Problem Solving,0.1714,18
+Washington,5,Risk Management,0.1524,16
+Washington,6,Sales,0.1429,15
+Washington,7,Machine Learning,0.1429,15
+Washington,8,Excel,0.1333,14
+Washington,9,Statistics,0.1238,13
+Washington,10,Python,0.1238,13
+Los Angeles,1,Communication,0.5312,51
+Los Angeles,2,Healthcare,0.2708,26
+Los Angeles,3,Leadership,0.1979,19
+Los Angeles,4,Risk Management,0.1875,18
+Los Angeles,5,Python,0.1562,15
+Los Angeles,6,Sales,0.1458,14
+Los Angeles,7,Problem Solving,0.1354,13
+Los Angeles,8,SQL,0.1354,13
+Los Angeles,9,Project Management,0.125,12
+Los Angeles,10,Excel,0.1042,10
+Seattle,1,Communication,0.3789,36
+Seattle,2,Python,0.3368,32
+Seattle,3,Leadership,0.2737,26
+Seattle,4,AWS,0.2526,24
+Seattle,5,SQL,0.2526,24
+Seattle,6,Healthcare,0.2105,20
+Seattle,7,Risk Management,0.1895,18
+Seattle,8,Machine Learning,0.1895,18
+Seattle,9,ETL,0.1684,16
+Seattle,10,Java,0.1368,13
+Boston,1,Communication,0.4624,43
+Boston,2,SQL,0.2903,27
+Boston,3,Healthcare,0.2581,24
+Boston,4,Python,0.2366,22
+Boston,5,Risk Management,0.2258,21
+Boston,6,Agile,0.2043,19
+Boston,7,Leadership,0.2043,19
+Boston,8,AWS,0.172,16
+Boston,9,Sales,0.1613,15
+Boston,10,Problem Solving,0.1613,15
+New York City Metropolitan Area,1,Communication,0.4111,37
+New York City Metropolitan Area,2,Python,0.2889,26
+New York City Metropolitan Area,3,SQL,0.2444,22
+New York City Metropolitan Area,4,Leadership,0.2111,19
+New York City Metropolitan Area,5,Risk Management,0.1889,17
+New York City Metropolitan Area,6,Healthcare,0.1667,15
+New York City Metropolitan Area,7,Excel,0.1333,12
+New York City Metropolitan Area,8,Sales,0.1333,12
+New York City Metropolitan Area,9,Marketing,0.1222,11
+New York City Metropolitan Area,10,Agile,0.1,9
+San Francisco,1,Communication,0.4157,37
+San Francisco,2,Healthcare,0.3034,27
+San Francisco,3,Leadership,0.2472,22
+San Francisco,4,Sales,0.236,21
+San Francisco,5,Machine Learning,0.2022,18
+San Francisco,6,Python,0.2022,18
+San Francisco,7,Risk Management,0.1798,16
+San Francisco,8,SQL,0.1798,16
+San Francisco,9,Problem Solving,0.1573,14
+San Francisco,10,Marketing,0.1461,13
+Phoenix,1,Communication,0.407,35
+Phoenix,2,Leadership,0.314,27
+Phoenix,3,Problem Solving,0.2907,25
+Phoenix,4,Risk Management,0.2791,24
+Phoenix,5,Agile,0.2326,20
+Phoenix,6,Healthcare,0.1628,14
+Phoenix,7,Excel,0.1628,14
+Phoenix,8,Python,0.1512,13
+Phoenix,9,SQL,0.1279,11
+Phoenix,10,Sales,0.1163,10
+San Diego,1,Communication,0.3902,32
+San Diego,2,Healthcare,0.2439,20
+San Diego,3,Leadership,0.2439,20
+San Diego,4,Python,0.1951,16
+San Diego,5,Agile,0.1585,13
+San Diego,6,Risk Management,0.1463,12
+San Diego,7,Excel,0.122,10
+San Diego,8,Machine Learning,0.1098,9
+San Diego,9,SQL,0.1098,9
+San Diego,10,Sales,0.1098,9

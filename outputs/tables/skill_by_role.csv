@@ -1,0 +1,121 @@
+﻿role_family,rank,skill,share,jd_count,group_n
+Data Analytics / BI,1,Communication,0.4752,921,1938
+Data Analytics / BI,2,Excel,0.2905,563,1938
+Data Analytics / BI,3,Risk Management,0.2663,516,1938
+Data Analytics / BI,4,SQL,0.2265,439,1938
+Data Analytics / BI,5,Healthcare,0.2121,411,1938
+Data Analytics / BI,6,Leadership,0.1987,385,1938
+Data Analytics / BI,7,Problem Solving,0.1801,349,1938
+Data Analytics / BI,8,Finance,0.1708,331,1938
+Data Analytics / BI,9,Project Management,0.1398,271,1938
+Data Analytics / BI,10,Data Visualization,0.1342,260,1938
+Data Analytics / BI,11,Accounting,0.1259,244,1938
+Data Analytics / BI,12,Agile,0.1213,235,1938
+Data Analytics / BI,13,Power BI,0.1053,204,1938
+Data Analytics / BI,14,Supply Chain,0.1011,196,1938
+Data Analytics / BI,15,Python,0.1001,194,1938
+Data Engineering,1,SQL,0.5993,368,614
+Data Engineering,2,ETL,0.5521,339,614
+Data Engineering,3,Python,0.5358,329,614
+Data Engineering,4,AWS,0.3941,242,614
+Data Engineering,5,Communication,0.3355,206,614
+Data Engineering,6,Azure,0.329,202,614
+Data Engineering,7,Data Warehousing,0.3013,185,614
+Data Engineering,8,Spark,0.2866,176,614
+Data Engineering,9,Snowflake,0.2638,162,614
+Data Engineering,10,Data Modeling,0.2508,154,614
+Data Engineering,11,Agile,0.1971,121,614
+Data Engineering,12,Databricks,0.1873,115,614
+Data Engineering,13,Java,0.1792,110,614
+Data Engineering,14,Machine Learning,0.1661,102,614
+Data Engineering,15,Leadership,0.158,97,614
+Data Science / ML,1,Machine Learning,0.733,420,573
+Data Science / ML,2,Python,0.6248,358,573
+Data Science / ML,3,Communication,0.3525,202,573
+Data Science / ML,4,Statistics,0.3403,195,573
+Data Science / ML,5,LLM,0.288,165,573
+Data Science / ML,6,Deep Learning,0.2531,145,573
+Data Science / ML,7,R,0.2461,141,573
+Data Science / ML,8,SQL,0.2408,138,573
+Data Science / ML,9,NLP,0.2373,136,573
+Data Science / ML,10,Leadership,0.2251,129,573
+Data Science / ML,11,PyTorch,0.2164,124,573
+Data Science / ML,12,TensorFlow,0.1972,113,573
+Data Science / ML,13,AWS,0.1728,99,573
+Data Science / ML,14,Healthcare,0.1536,88,573
+Data Science / ML,15,Azure,0.1466,84,573
+Design,1,Communication,0.617,29,47
+Design,2,Marketing,0.2766,13,47
+Design,3,Leadership,0.234,11,47
+Design,4,Wireframing,0.2128,10,47
+Design,5,Project Management,0.2128,10,47
+Design,6,UX/UI Design,0.2128,10,47
+Design,7,UX Research,0.1915,9,47
+Design,8,Social Media,0.1702,8,47
+Design,9,Sales,0.1489,7,47
+Design,10,Figma,0.1277,6,47
+Design,11,Problem Solving,0.1277,6,47
+Design,12,Agile,0.1064,5,47
+Design,13,Healthcare,0.1064,5,47
+Design,14,Risk Management,0.1064,5,47
+Design,15,Design Systems,0.1064,5,47
+Marketing / Sales / Finance,1,Sales,0.6216,496,798
+Marketing / Sales / Finance,2,Communication,0.5075,405,798
+Marketing / Sales / Finance,3,Marketing,0.3308,264,798
+Marketing / Sales / Finance,4,Leadership,0.2769,221,798
+Marketing / Sales / Finance,5,Risk Management,0.2431,194,798
+Marketing / Sales / Finance,6,Healthcare,0.2368,189,798
+Marketing / Sales / Finance,7,Accounting,0.2243,179,798
+Marketing / Sales / Finance,8,Finance,0.1917,153,798
+Marketing / Sales / Finance,9,Excel,0.183,146,798
+Marketing / Sales / Finance,10,CRM,0.1679,134,798
+Marketing / Sales / Finance,11,Problem Solving,0.0865,69,798
+Marketing / Sales / Finance,12,Customer Success,0.0852,68,798
+Marketing / Sales / Finance,13,Forecasting,0.0789,63,798
+Marketing / Sales / Finance,14,Project Management,0.0714,57,798
+Marketing / Sales / Finance,15,Social Media,0.0702,56,798
+Other,1,Communication,0.4229,1510,3571
+Other,2,Healthcare,0.4175,1491,3571
+Other,3,Risk Management,0.245,875,3571
+Other,4,Leadership,0.2305,823,3571
+Other,5,Sales,0.1571,561,3571
+Other,6,Excel,0.1215,434,3571
+Other,7,Problem Solving,0.1182,422,3571
+Other,8,Marketing,0.0689,246,3571
+Other,9,Supply Chain,0.0675,241,3571
+Other,10,Accounting,0.0666,238,3571
+Other,11,Project Management,0.0624,223,3571
+Other,12,Product Management,0.0515,184,3571
+Other,13,Finance,0.0473,169,3571
+Other,14,Software Testing,0.0325,116,3571
+Other,15,CRM,0.0263,94,3571
+Product / Project,1,Project Management,0.6975,113,162
+Product / Project,2,Communication,0.5679,92,162
+Product / Project,3,Leadership,0.4444,72,162
+Product / Project,4,Risk Management,0.321,52,162
+Product / Project,5,Product Management,0.2778,45,162
+Product / Project,6,Agile,0.216,35,162
+Product / Project,7,Sales,0.1852,30,162
+Product / Project,8,Healthcare,0.179,29,162
+Product / Project,9,Excel,0.1728,28,162
+Product / Project,10,Marketing,0.1605,26,162
+Product / Project,11,Supply Chain,0.1173,19,162
+Product / Project,12,Problem Solving,0.1049,17,162
+Product / Project,13,Software Testing,0.0864,14,162
+Product / Project,14,Jira,0.0802,13,162
+Product / Project,15,Stakeholder Management,0.0617,10,162
+Software Engineering,1,Communication,0.4025,784,1948
+Software Engineering,2,Problem Solving,0.2094,408,1948
+Software Engineering,3,Agile,0.1869,364,1948
+Software Engineering,4,Leadership,0.1858,362,1948
+Software Engineering,5,Python,0.1843,359,1948
+Software Engineering,6,Risk Management,0.172,335,1948
+Software Engineering,7,Healthcare,0.1632,318,1948
+Software Engineering,8,Java,0.1602,312,1948
+Software Engineering,9,AWS,0.152,296,1948
+Software Engineering,10,SQL,0.1463,285,1948
+Software Engineering,11,JavaScript,0.1345,262,1948
+Software Engineering,12,Git,0.1217,237,1948
+Software Engineering,13,Azure,0.1176,229,1948
+Software Engineering,14,CI/CD,0.1129,220,1948
+Software Engineering,15,Software Testing,0.0975,190,1948

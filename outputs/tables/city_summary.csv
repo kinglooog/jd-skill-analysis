@@ -1,0 +1,31 @@
+﻿city,job_n,salary_n,salary_coverage,median_salary
+New York,336,175,0.521,130000.0
+Chicago,161,42,0.261,119800.0
+Austin,157,44,0.28,114010.0
+Dallas,143,23,0.161,131600.0
+Atlanta,139,29,0.209,110000.0
+Houston,128,36,0.281,97614.0
+Charlotte,124,28,0.226,130000.0
+Washington,105,36,0.343,105509.0
+Los Angeles,96,44,0.458,112500.0
+Seattle,95,50,0.526,141538.0
+Boston,93,19,0.204,156500.0
+New York City Metropolitan Area,90,42,0.467,132500.0
+San Francisco,89,39,0.438,157622.0
+Phoenix,86,25,0.291,95000.0
+San Diego,82,41,0.5,125000.0
+Philadelphia,66,13,0.197,84240.0
+Tampa,65,25,0.385,102500.0
+San Jose,64,35,0.547,165450.0
+Columbus,64,15,0.234,100000.0
+Denver,64,37,0.578,115000.0
+Plano,57,6,0.105,125990.0
+McLean,56,11,0.196,148559.0
+Richmond,56,9,0.161,110000.0
+San Antonio,55,13,0.236,80000.0
+Pittsburgh,51,10,0.196,119600.0
+Minneapolis,50,15,0.3,86940.0
+California,50,19,0.38,111748.0
+Indianapolis,49,15,0.306,76960.0
+Jersey City,44,14,0.318,138840.0
+St Louis,42,11,0.262,86320.0

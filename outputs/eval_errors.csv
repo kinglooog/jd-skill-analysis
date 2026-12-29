@@ -1,0 +1,191 @@
+﻿job_id,status,field_errors,missed_skills,extra_skills
+3863616352,ok,role_family: pred=Data Analytics / BI gold=Product / Project,,Risk Management
+3884438451,ok,,Leadership,Risk Management
+3884442418,ok,role_family: pred=Data Analytics / BI gold=Other,,
+3884444072,ok,,,Leadership
+3884806653,ok,role_family: pred=Data Analytics / BI gold=Other,Project Management;Risk Management,GCP;Healthcare
+3884992257,ok,,,Computer Vision;Leadership;Risk Management;Software Testing
+3885107883,ok,,SQL Server,Finance;Healthcare;SQL
+3886213590,ok,min_experience_years: pred=1 gold=4,,Microservices
+3886214539,ok,role_family: pred=Data Analytics / BI gold=Other; remote: pred=hybrid gold=onsite,Problem Solving,
+3887469700,ok,role_family: pred=Product / Project gold=Other,Communication,Go
+3887473383,ok,min_experience_years: pred=6 gold=8,React,Trading
+3887480528,ok,,Data Warehousing;Jira;Product Management,Project Management
+3887576015,ok,role_family: pred=Data Analytics / BI gold=Product / Project,,
+3887837935,ok,role_family: pred=Data Analytics / BI gold=Other,,Leadership
+3887838630,ok,role_family: pred=Data Analytics / BI gold=Other,,Leadership
+3887856908,ok,role_family: pred=Data Science / ML gold=Product / Project,Problem Solving,
+3887905198,ok,role_family: pred=Data Analytics / BI gold=Other,Communication,Risk Management
+3889109139,ok,role_family: pred=Data Analytics / BI gold=Product / Project,,Healthcare
+3889132025,ok,role_family: pred=Data Analytics / BI gold=Data Engineering,Leadership,Node.js
+3889173782,ok,role_family: pred=Data Analytics / BI gold=Other,,
+3889243061,ok,role_family: pred=Data Analytics / BI gold=Other,,Software Testing
+3889255985,ok,role_family: pred=Data Analytics / BI gold=Other; city: pred=New York City gold=New York,,
+3889417016,ok,,Data Modeling,
+3889419848,ok,"role_family: pred=Data Analytics / BI gold=Software Engineering; city: pred=Queens County, NY gold=New York",,Azure;Healthcare;SQL
+3889498218,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,Forecasting;Problem Solving,
+3889750258,ok,role_family: pred=Data Analytics / BI gold=Other,,
+3889768823,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,,Healthcare
+3890894284,ok,education: pred=bachelor gold=phd; role_family: pred=Data Analytics / BI gold=Other; city: pred=Pleasanton gold=Emeryville,,Product Management
+3891074580,ok,role_family: pred=Software Engineering gold=Product / Project,Project Management,Risk Management;Supply Chain;Wireframing
+3891076752,ok,role_family: pred=Software Engineering gold=Other,Communication;Healthcare,
+3891077180,ok,role_family: pred=Data Analytics / BI gold=Other,,
+3891252132,ok,role_family: pred=Data Analytics / BI gold=Other,Communication,Excel;Finance;Healthcare;Sales
+3893246261,ok,role_family: pred=Data Analytics / BI gold=Data Science / ML,Agile;Communication;LLM;PyTorch;TensorFlow;scikit-learn,Product Management
+3894204625,ok,,,Finance
+3894278840,ok,role_family: pred=Data Analytics / BI gold=Data Engineering; min_experience_years: pred=12 gold=5,Data Warehousing;Leadership,
+3894290552,ok,role_family: pred=Data Analytics / BI gold=Data Engineering,,
+3894401715,ok,,CRM;Figma;Problem Solving,
+3894544541,ok,role_family: pred=Data Analytics / BI gold=Other,Accounting,
+3894563105,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,Communication;Problem Solving,Leadership;Risk Management
+3894616657,ok,role_family: pred=Data Analytics / BI gold=Data Science / ML,Kubernetes;Rust;Statistics,
+3894890947,ok,city: pred=New York City Metropolitan Area gold=New York,Problem Solving,Marketing;Software Testing
+3894904489,ok,role_family: pred=Data Analytics / BI gold=Other,,Delta Lake;Risk Management
+3894920792,ok,,Problem Solving,
+3894957331,ok,min_experience_years: pred=5 gold=12,,
+3894960621,ok,role_family: pred=Data Analytics / BI gold=Other,,Accounting
+3894983709,ok,role_family: pred=Software Engineering gold=Marketing / Sales / Finance; min_experience_years: pred=5 gold=2,,Excel;Healthcare;Marketing
+3894999381,ok,,Problem Solving,
+3895200264,ok,role_family: pred=Marketing / Sales / Finance gold=Other,,Communication
+3895274477,ok,role_family: pred=Data Analytics / BI gold=Other,Supply Chain,
+3895274524,ok,role_family: pred=Marketing / Sales / Finance gold=Other; min_experience_years: pred=None gold=0,,Wireframing
+3895538874,ok,role_family: pred=Software Engineering gold=Data Science / ML,Forecasting;Hadoop;Kafka;MLOps;MongoDB;MySQL;Oracle;PostgreSQL;SQL Server;Spark,Agile;Microservices;Supply Chain;Wireframing
+3895570609,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,,Risk Management
+3898166042,ok,,ETL;Project Management,
+3898166723,ok,role_family: pred=Data Engineering gold=Other,,
+3898172323,ok,role_family: pred=Data Analytics / BI gold=Other,,Communication
+3898175632,ok,role_family: pred=Data Analytics / BI gold=Other,Problem Solving,Figma;Risk Management;Software Testing
+3898177250,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,Problem Solving,Leadership;Sales
+3899533507,ok,,Azure Data Factory;Leadership;Problem Solving,
+3899535797,ok,role_family: pred=Data Analytics / BI gold=Other,,Healthcare
+3900084008,ok,,ETL,
+3900958911,ok,role_family: pred=Software Engineering gold=Marketing / Sales / Finance,,Leadership
+3900962547,ok,role_family: pred=Product / Project gold=Other,Statistics,Leadership;Sales
+3900982545,ok,role_family: pred=Data Analytics / BI gold=Other,Communication;Leadership,
+3901161902,ok,,AWS;Data Modeling;Kubernetes;PostgreSQL,
+3901353405,ok,,Airflow;BigQuery;Kafka;Python;SQL,
+3901353778,ok,role_family: pred=Data Analytics / BI gold=Other,Problem Solving,
+3901354159,ok,,Problem Solving,
+3901355437,ok,role_family: pred=Data Analytics / BI gold=Other,Problem Solving,Risk Management
+3901360897,ok,role_family: pred=Product / Project gold=Other; min_experience_years: pred=None gold=2,,
+3901364175,ok,,Accounting,
+3901373873,ok,,Problem Solving,
+3901392216,ok,role_family: pred=Data Analytics / BI gold=Data Science / ML,Leadership;Problem Solving,
+3901628316,ok,,,Healthcare
+3901691723,ok,,Databricks;Hadoop;Hive;Leadership;Qlik;R;SAS;SQL Server;Scala,
+3901697436,ok,role_family: pred=Data Analytics / BI gold=Other,,Risk Management
+3901803271,ok,education: pred=bachelor gold=master; role_family: pred=Data Analytics / BI gold=Data Science / ML,Computer Vision,
+3901806168,ok,role_family: pred=Data Analytics / BI gold=Other; min_experience_years: pred=2 gold=7,Leadership;Network Engineering;Problem Solving,Azure Synapse;Go
+3901941404,ok,,Leadership,Risk Management
+3901945569,ok,,Finance,Leadership;Statistics;Supply Chain
+3901946717,ok,min_experience_years: pred=3 gold=8,,
+3901951043,ok,role_family: pred=Marketing / Sales / Finance gold=Other,Problem Solving,
+3901951745,ok,role_family: pred=Data Analytics / BI gold=Other,,Risk Management
+3901955559,ok,role_family: pred=Data Analytics / BI gold=Other,,Healthcare;Product Management;Risk Management
+3901960301,ok,min_experience_years: pred=3 gold=5,Cybersecurity;Problem Solving,Healthcare
+3901967104,ok,role_family: pred=Software Engineering gold=Marketing / Sales / Finance,Leadership,
+3902350525,ok,,Problem Solving,
+3902356381,ok,role_family: pred=Data Analytics / BI gold=Data Science / ML,REST API;scikit-learn,
+3902364089,ok,role_family: pred=Software Engineering gold=Other,Communication;Leadership,Google Sheets;Healthcare;Risk Management
+3902737384,ok,role_family: pred=Software Engineering gold=Marketing / Sales / Finance,,Product Management;Risk Management
+3902742741,ok,role_family: pred=Software Engineering gold=Other,Bash,Accounting;Risk Management
+3902750099,ok,role_family: pred=Data Analytics / BI gold=Other; city: pred=St. Peters gold=St Peters; min_experience_years: pred=None gold=0,,Healthcare
+3902755429,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,,Accounting
+3902761023,ok,role_family: pred=Data Analytics / BI gold=Other; min_experience_years: pred=6 gold=2,,
+3902809798,ok,role_family: pred=Data Analytics / BI gold=Other,,Accounting;Finance
+3902831792,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance; city: pred=New York City Metropolitan Area gold=New York,,Communication;Marketing
+3902866321,ok,role_family: pred=Data Analytics / BI gold=Other; remote: pred=hybrid gold=remote,,Excel;Leadership
+3902917116,ok,role_family: pred=Software Engineering gold=Other,Project Management,
+3902939870,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,Problem Solving;Project Management,Risk Management
+3903426702,ok,role_family: pred=Software Engineering gold=Other,Supply Chain,Communication;Customer Success;Sales
+3903456138,ok,role_family: pred=Software Engineering gold=Other,,
+3903457561,ok,role_family: pred=Data Analytics / BI gold=Other,,
+3903466320,ok,role_family: pred=Data Analytics / BI gold=Other; min_experience_years: pred=3 gold=10,Problem Solving;Project Management,Accounting;Customer Success;Risk Management
+3903470335,ok,role_family: pred=Data Analytics / BI gold=Other,Leadership,Supply Chain
+3903470796,ok,role_family: pred=Data Analytics / BI gold=Other,,Delta Lake
+3903471515,ok,education: pred=associate gold=high_school; role_family: pred=Product / Project gold=Other,,Product Management
+3903807539,ok,role_family: pred=Software Engineering gold=Product / Project; city: pred=Miami gold=Doral,,Risk Management;Software Testing
+3903810493,ok,education: pred=bachelor gold=phd; role_family: pred=Data Analytics / BI gold=Other,,Excel;SEO
+3903811335,ok,,Docker;SQL,
+3903812816,ok,,.NET,
+3903820985,ok,role_family: pred=Data Analytics / BI gold=Other; remote: pred=hybrid gold=onsite,Network Engineering,
+3903825867,ok,remote: pred=hybrid gold=remote,,
+3903841805,ok,education: pred=associate gold=high_school; role_family: pred=Data Analytics / BI gold=Other,,
+3903845859,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,,Marketing
+3903872794,ok,role_family: pred=Data Analytics / BI gold=Other,Problem Solving,Healthcare;Software Testing
+3903874262,ok,remote: pred=hybrid gold=remote,Problem Solving,
+3904004893,ok,role_family: pred=Data Analytics / BI gold=Other,Problem Solving,
+3904055429,ok,role_family: pred=Data Analytics / BI gold=Other,,
+3904361808,ok,role_family: pred=Data Analytics / BI gold=Other,,Leadership;Risk Management
+3904362319,ok,role_family: pred=Data Analytics / BI gold=Software Engineering,,Healthcare
+3904362448,ok,role_family: pred=Software Engineering gold=Other,,
+3904365847,ok,,,Marketing;Social Media
+3904366111,ok,role_family: pred=Data Analytics / BI gold=Other,,Sales
+3904370148,ok,,,Leadership
+3904380977,ok,role_family: pred=Data Analytics / BI gold=Other,Problem Solving,Finance;Risk Management
+3904382855,ok,role_family: pred=Data Analytics / BI gold=Other,Communication;Problem Solving,Healthcare
+3904385887,ok,role_family: pred=Data Analytics / BI gold=Other,,
+3904386681,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,,Healthcare;Risk Management
+3904386966,ok,role_family: pred=Software Engineering gold=Marketing / Sales / Finance; min_experience_years: pred=None gold=1,,Finance
+3904396215,ok,education: pred=bachelor gold=master; role_family: pred=Product / Project gold=Other; remote: pred=hybrid gold=remote,Leadership,Product Management
+3904396592,ok,remote: pred=onsite gold=hybrid,REST API,
+3904411640,ok,education: pred=None gold=bachelor; role_family: pred=Data Analytics / BI gold=Other,,Healthcare;Sales
+3904414724,ok,,,Agile
+3904423299,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,Accounting,
+3904507999,ok,role_family: pred=Data Analytics / BI gold=Other,Communication;Stakeholder Management,Accounting;Risk Management
+3904568250,ok,,Data Mining;Data Warehousing;DynamoDB;Python,Leadership
+3904578176,ok,city: pred=Greater Chicago Area gold=Chicago,Leadership,
+3904703593,ok,,Problem Solving,Risk Management
+3904703731,ok,role_family: pred=Data Analytics / BI gold=Other,,Leadership
+3904711772,ok,,,Swift
+3904714536,ok,role_family: pred=Data Analytics / BI gold=Other,Problem Solving,
+3904722394,ok,role_family: pred=Data Analytics / BI gold=Data Engineering,AWS;Healthcare;SQL Server;Test Automation,
+3904725193,ok,role_family: pred=Product / Project gold=Other,,
+3904922639,ok,role_family: pred=Software Engineering gold=Marketing / Sales / Finance,Sales,
+3904928148,ok,education: pred=bachelor gold=master; role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,Problem Solving,Sales;Supply Chain
+3904939796,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance; city: pred=Greater Chicago Area gold=Chicago; remote: pred=hybrid gold=onsite,,
+3904949283,ok,,Flask;Git,
+3904950455,ok,,Problem Solving,ETL;Risk Management
+3904958488,ok,role_family: pred=Data Analytics / BI gold=Other,Communication,
+3904984601,ok,role_family: pred=Data Analytics / BI gold=Other,,Product Management
+3904988925,ok,role_family: pred=Data Analytics / BI gold=Data Engineering,Data Modeling;Problem Solving,
+3904989245,ok,,,Leadership;Sales
+3904993649,ok,role_family: pred=Product / Project gold=Marketing / Sales / Finance,,
+3905211810,ok,"role_family: pred=Data Analytics / BI gold=Data Science / ML; city: pred=Los Angeles County, CA gold=Los Angeles",GCP;Kafka;Problem Solving;scikit-learn,
+3905243140,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,Finance;Forecasting;VBA,
+3905252022,ok,role_family: pred=Data Analytics / BI gold=Data Engineering,Data Modeling,
+3905266233,ok,role_family: pred=Software Engineering gold=Marketing / Sales / Finance,,Risk Management;Software Testing
+3905292347,ok,,ETL,
+3905292874,ok,role_family: pred=Software Engineering gold=Other,,R;Risk Management;Wireframing
+3905296638,ok,role_family: pred=Data Analytics / BI gold=Other,Problem Solving,Accounting;Software Testing
+3905329676,ok,min_experience_years: pred=5 gold=7,Node.js,Wireframing
+3905330095,ok,role_family: pred=Design gold=Other,,
+3905332935,ok,role_family: pred=Product / Project gold=Other,,Google Sheets
+3905335497,ok,role_family: pred=Product / Project gold=Other,,Leadership
+3905336500,ok,role_family: pred=Data Analytics / BI gold=Other,,Healthcare
+3905352123,ok,,,Healthcare
+3905370752,ok,role_family: pred=Marketing / Sales / Finance gold=Other,Leadership,Software Testing
+3905371907,ok,,AWS;Azure;Communication;Databricks;Hadoop;MongoDB;Problem Solving;Risk Management;Spark,
+3905654103,ok,role_family: pred=Data Analytics / BI gold=Data Science / ML,Data Visualization;Deep Learning;Forecasting;Java;Leadership;Problem Solving,Wireframing
+3905664005,ok,,,Machine Learning;Marketing;Risk Management
+3905690215,ok,,Problem Solving;Software Testing,Healthcare
+3905693232,ok,role_family: pred=Data Analytics / BI gold=Other; remote: pred=hybrid gold=onsite,Problem Solving,
+3905809440,ok,role_family: pred=Data Analytics / BI gold=Other,Wireframing,
+3905819300,ok,,Kubernetes,Docker
+3905850851,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,,
+3905856569,ok,,Communication;Cybersecurity;Leadership;Problem Solving,
+3905858219,ok,min_experience_years: pred=6 gold=20,Leadership;REST API,Healthcare
+3905860986,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance; min_experience_years: pred=None gold=1,Communication;Leadership,
+3905879751,ok,role_family: pred=Data Analytics / BI gold=Other; remote: pred=hybrid gold=onsite,Communication;Problem Solving;Sales,Healthcare
+3905881608,ok,role_family: pred=Data Analytics / BI gold=Data Engineering,,
+3906080268,ok,role_family: pred=Data Analytics / BI gold=Other,Leadership,Healthcare;Risk Management
+3906098246,ok,role_family: pred=Software Engineering gold=Marketing / Sales / Finance,Cybersecurity,Finance
+3906225992,ok,role_family: pred=Data Analytics / BI gold=Other,,Accounting;Customer Success;Healthcare;Sales
+3906246916,ok,role_family: pred=Data Analytics / BI gold=Other,,
+3906249604,ok,role_family: pred=Marketing / Sales / Finance gold=Other,Finance;Problem Solving,
+3906250437,ok,education: pred=None gold=bachelor; role_family: pred=Data Analytics / BI gold=Data Science / ML; city: pred=Greater Cleveland gold=Solon,Data Visualization;MLOps;MongoDB;MySQL;Recommender Systems;SQL Server,Wireframing
+3906250613,ok,role_family: pred=Data Analytics / BI gold=Other,Test Automation,
+3906252452,ok,role_family: pred=Data Analytics / BI gold=Other,Leadership,
+3906254118,ok,,,Leadership
+3906255137,ok,,AWS;MongoDB,
+3906258414,ok,role_family: pred=Data Analytics / BI gold=Marketing / Sales / Finance,Communication;Problem Solving,
