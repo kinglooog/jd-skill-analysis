@@ -1,7 +1,7 @@
-"""一键流水线：clean → sample → dedupe → extract。
+"""一键流水线：clean → sample → dedupe → extract → analyze。
 
 用法：
-    python scripts/run_pipeline.py                     # 全量：清洗 → 抽样 1 万 → 去重 → 抽取
+    python scripts/run_pipeline.py                     # 全量：清洗 → 抽样 1 万 → 去重 → 抽取 → 分析
     python scripts/run_pipeline.py --stage clean       # 单步
     python scripts/run_pipeline.py --sample 500        # 小样本端到端冒烟（隔离目录，不覆盖主结果）
     python scripts/run_pipeline.py --stage extract --resume
@@ -18,7 +18,7 @@
 `--sample N` 会把上面所有路径改到 data/processed/smoke{N}/、data/vectorstore_smoke{N}/、outputs/smoke{N}/，
 并把抽样改为等比例分层，用于快速验证；不会覆盖全量结果。
 
-说明：analyze / RAG 阶段在 M8/M9 实现后接入。
+说明：RAG 评测等阶段在 M9 实现后接入。
 """
 import argparse
 import copy
@@ -122,9 +122,25 @@ def stage_extract(cfg: dict, resume: bool = False) -> None:
         raise SystemExit(f"抽取阶段失败（退出码 {code}）")
 
 
+def stage_analyze(cfg: dict) -> None:
+    proc_dir = abspath(cfg["paths"]["processed"])
+    input_path = os.path.join(proc_dir, "jobs_extracted.parquet")
+    if not os.path.exists(input_path):
+        raise SystemExit(f"缺少 {input_path}，请先运行 --stage extract")
+    cmd = [
+        sys.executable, "-m", "src.analyze.run_analyze",
+        "--input", input_path,
+        "--outputs-dir", cfg["paths"]["outputs"],
+    ]
+    log.info("[analyze] %s", " ".join(cmd[1:]))
+    code = subprocess.run(cmd, cwd=ROOT).returncode
+    if code != 0:
+        raise SystemExit(f"分析阶段失败（退出码 {code}）")
+
+
 def main():
-    ap = argparse.ArgumentParser(description="一键流水线：clean → sample → dedupe → extract")
-    ap.add_argument("--stage", choices=["all", "clean", "sample", "dedupe", "extract"], default="all")
+    ap = argparse.ArgumentParser(description="一键流水线：clean → sample → dedupe → extract → analyze")
+    ap.add_argument("--stage", choices=["all", "clean", "sample", "dedupe", "extract", "analyze"], default="all")
     ap.add_argument("--sample", type=int, default=0, help="小样本条数（隔离目录冒烟测试，如 500）")
     ap.add_argument("--skip-existing", action="store_true", help="已有输出则跳过 clean/sample/dedupe")
     ap.add_argument("--resume", action="store_true", help="抽取阶段断点续跑（默认缓存已开启）")
@@ -136,7 +152,7 @@ def main():
         log.info("小样本模式：N=%d，输出目录 %s", args.sample, cfg["paths"]["outputs"])
     ensure_dirs(cfg)
     t0 = time.time()
-    stages = ["clean", "sample", "dedupe", "extract"] if args.stage == "all" else [args.stage]
+    stages = ["clean", "sample", "dedupe", "extract", "analyze"] if args.stage == "all" else [args.stage]
     for st in stages:
         ts = time.time()
         log.info("===== 阶段 %s 开始 =====", st)
@@ -160,6 +176,12 @@ def main():
                 stage_dedupe(cfg)
         elif st == "extract":
             stage_extract(cfg, resume=args.resume)
+        elif st == "analyze":
+            target = os.path.join(abspath(cfg["paths"]["outputs"]), "tables", "skill_top.csv")
+            if args.skip_existing and os.path.exists(target):
+                log.info("[analyze] 已存在，跳过")
+            else:
+                stage_analyze(cfg)
         log.info("===== 阶段 %s 完成（%.1f 秒）=====", st, time.time() - ts)
     log.info("流水线完成，总耗时 %.1f 分钟", (time.time() - t0) / 60)
 
