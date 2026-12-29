@@ -1,0 +1,2 @@
+﻿rows,clusters,duplicates,dup_ratio,clusters_size_ge2,max_cluster_size,threshold
+10000,9644,356,0.0356,250,10,0.95

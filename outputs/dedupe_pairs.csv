@@ -1,0 +1,532 @@
+﻿job_id_a,job_id_b,similarity,title_a,title_b
+3881984061,3902788625,0.9704,M365 Power-Platform or SharePoint Online Developer,M365 Power-Platform SharePoint Online Developer
+3884430616,3887103333,0.991,Data Management Analyst,Data Analyst
+3884436903,3898170724,0.9715,Driver - CDL (B),Residential Driver CDL B
+3884437439,3891264635,0.9733,Service Technician,Service Technician
+3884437439,3891265472,0.9781,Service Technician,Service Technician
+3884437919,3884440801,0.9878,Vetco Veterinary Assistant P/T,Vetco Veterinary Assistant
+3884440505,3884844682,0.9548,Senior ETL Data Engineer - Reinsurance - Remote, Senior ETL Data Engineer (100% Remote)
+3884444391,3901950208,0.9621,Package Handler - Part Time (Warehouse like),Package Handler - Part Time (Warehouse like)
+3884811145,3902830585,0.9544,Sales and Operations Management Trainee,Sales and Operations Management Trainee
+3884818921,3884824082,0.9809,NLP/data science/Data Analysis(Intern apr 30),Data Science/NLP intern ( Apr 30)
+3884818921,3885109955,0.9541,NLP/data science/Data Analysis(Intern apr 30),Data Analyst/Data Science/NLP (Intern apr 30) DIN01
+3884818921,3885115226,0.9646,NLP/data science/Data Analysis(Intern apr 30),NLP/data science/Data Analysis(Intern apr 30) DIN01
+3884820711,3885109951,0.9656,Data Science intern ( Apr 30),NLP intern / Data Science intern ( Apr 30) DIN01
+3884820711,3890892437,0.9664,Data Science intern ( Apr 30),NLP intern / Data Science intern ( Apr 30) DIN16
+3884820711,3891070842,0.9644,Data Science intern ( Apr 30),NLP intern / Data Science intern ( Apr 30) DIN17
+3884820711,3891273393,0.9643,Data Science intern ( Apr 30),NLP intern / Data Science intern ( Apr 30) DIN18
+3884820711,3901348105,0.9697,Data Science intern ( Apr 30),Data Science intern (30 May) DIN47
+3884820711,3901388680,0.9751,Data Science intern ( Apr 30),Data Science intern (30 May) DIN48
+3884820711,3901937493,0.9768,Data Science intern ( Apr 30),Data Science intern (30 May) DIN49
+3884834562,3900947511,0.9567,Activities Assistant,Activities Assistant
+3884837341,3886448969,1.0,Receptionist,Receptionist
+3884837341,3886450798,1.0,Receptionist,Receptionist
+3884837341,3886460785,1.0,Receptionist,Receptionist
+3884837341,3891278475,1.0,Receptionist,Receptionist
+3884837341,3891284800,1.0,Receptionist,Receptionist
+3884839655,3884840680,0.9739,Registration Associate – Samaritan Hospital - FT Nights,Registration Associate – Samaritan Hospital - FT Rotating Sh
+3884844682,3886883057,0.9891, Senior ETL Data Engineer (100% Remote),Senior ETL Data Engineer
+3884848102,3884855863,0.9766,Senior Developer (React Native Developer ),Senior React Native Developer
+3884912832,3900079345,0.9669,Auto Glass Installation Technician Trainee,Auto Glass Installation Technician Trainee
+3884912832,3903429193,0.9728,Auto Glass Installation Technician Trainee,Auto Glass Installation Technician Trainee
+3884988778,3903850106,0.9691,Pest Control Technician,Pest Control Technician
+3885103422,3889435776,1.0,Flight Paramedic,Flight Paramedic
+3885104443,3889729486,1.0,LICENSED PRACTICAL NURSE - LPN - QUAIL HAVEN,LICENSED PRACTICAL NURSE - LPN - QUAIL HAVEN
+3885104443,3889748484,0.9883,LICENSED PRACTICAL NURSE - LPN - QUAIL HAVEN,LICENSED PRACTICAL NURSE (LPN) - QUAIL HAVEN
+3885105422,3905659594,0.9759,LICENSED PRACTICAL NURSE - LIBERTY COMMONS OF COLUMBUS COUNT,LICENSED PRACTICAL NURSE - LIBERTY COMMONS NURSING AND REHAB
+3885107185,3888029031,0.9651,MEDICATION AIDE,MEDICATION AIDE - LIBERTY COMMONS
+3885109951,3890892437,0.9923,NLP intern / Data Science intern ( Apr 30) DIN01,NLP intern / Data Science intern ( Apr 30) DIN16
+3885109951,3891070842,0.9923,NLP intern / Data Science intern ( Apr 30) DIN01,NLP intern / Data Science intern ( Apr 30) DIN17
+3885109951,3891273393,0.9931,NLP intern / Data Science intern ( Apr 30) DIN01,NLP intern / Data Science intern ( Apr 30) DIN18
+3885109955,3885115226,0.9878,Data Analyst/Data Science/NLP (Intern apr 30) DIN01,NLP/data science/Data Analysis(Intern apr 30) DIN01
+3885807632,3885811432,0.991,Junior data scientist/software programmer,Junior data scientist/java programmer
+3885807632,3885811482,0.991,Junior data scientist/software programmer,Junior data scientist/ java programmer
+3885807632,3885812023,0.9942,Junior data scientist/software programmer,Junior data scientist/software developer
+3885807632,3885812100,0.9862,Junior data scientist/software programmer,junior java programmer/data scientist
+3885811432,3885811482,1.0,Junior data scientist/java programmer,Junior data scientist/ java programmer
+3885811432,3885812100,0.9976,Junior data scientist/java programmer,junior java programmer/data scientist
+3885811482,3885812100,0.9976,Junior data scientist/ java programmer,junior java programmer/data scientist
+3885853856,3905389892,0.9737,Housekeeper,Housekeeper / Room Attendant  
+3885860225,3905375104,0.9955,US Retirement Plan Analyst,US Retirement Plan Analyst
+3885862581,3894622158,0.9822,"Retail Sales Specialist - $18.00 per hour, plus commission a","Retail Sales Specialist - Part-Time - $18.00 per hour, plus "
+3886448969,3886450798,1.0,Receptionist,Receptionist
+3886448969,3886460785,1.0,Receptionist,Receptionist
+3886448969,3891278475,1.0,Receptionist,Receptionist
+3886448969,3891284800,1.0,Receptionist,Receptionist
+3886450798,3886460785,1.0,Receptionist,Receptionist
+3886450798,3891278475,1.0,Receptionist,Receptionist
+3886450798,3891284800,1.0,Receptionist,Receptionist
+3886459975,3900962162,0.9603,"Physical Therapist - Mobile Outpatient, Paid Daily","Physical Therapist - Mobile Outpatient, Paid Daily"
+3886460785,3891278475,1.0,Receptionist,Receptionist
+3886460785,3891284800,1.0,Receptionist,Receptionist
+3886464677,3886469211,0.9925,Physical Therapist Assistant (PTA),Physical Therapist Assistant (PTA)
+3886467569,3904725135,0.9932,Retail Store Tailor,Retail Store Tailor
+3886830826,3891257314,0.9813,Data Scientist,Data Scientist
+3886838586,3886840507,0.9561,FT Center Store Associate,PT Center Store Associate
+3886838586,3886840539,0.9521,FT Center Store Associate,PT Center Store Associate
+3886840507,3886840539,0.9971,PT Center Store Associate,PT Center Store Associate
+3886845029,3902325191,0.9812,PT Quality Assurance Associate,PT Quality Assurance Associate
+3886863559,3886863577,1.0,Occupational Therapy Assistant (COTA),Occupational Therapy Assistant (COTA)
+3887104313,3902344130,0.9832,"Senior Data Engineer (Azure, Python, SQL)","Enterprise Data Engineer (Azure, Python, SQL)"
+3887469700,3887853866,0.9582,Support Lead Part Time,PT SUPPORT LEAD
+3887475009,3895211873,0.9814,Merchandise Manager,Merchandise Manager Full Time
+3887488641,3887494117,0.991,CDL A Local Delivery Truck Driver,CDL A Local Delivery Truck Driver
+3887496048,3905254703,0.9689,Sales Executive,Sales Executive
+3887595493,3887596418,0.9946,Summer 2024 Audio AI Intern,Summer 2023 Audio AI Intern
+3887596617,3904092967,0.9591,Data Engineering Analyst,Data Engineering Analyst
+3887712965,3895544415,0.9897,Lead ICFR Analyst,Lead ICFR Analyst
+3887835950,3887835972,0.992,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835950,3887837909,0.9832,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835950,3887838630,0.9704,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835950,3887838635,0.9934,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835950,3887839188,0.9646,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835950,3887840149,0.9832,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835950,3895517250,0.9979,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835972,3887837909,0.9856,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835972,3887838630,0.9709,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835972,3887838635,0.9952,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835972,3887839188,0.9645,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835972,3887840149,0.9856,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887835972,3895517250,0.9934,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887837909,3887838630,0.9641,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887837909,3887838635,0.9874,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887837909,3887839188,0.9599,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887837909,3887840149,1.0,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887837909,3895517250,0.9845,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887838630,3887838635,0.9741,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887838630,3887839188,0.9844,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887838630,3887840149,0.9641,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887838630,3895517250,0.9729,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887838635,3887839188,0.9697,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887838635,3887840149,0.9874,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887838635,3895517250,0.9939,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887839188,3887840149,0.9599,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887839188,3895517250,0.9645,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887840149,3895517250,0.9845,Registered Nurse - RN - LTAC,Registered Nurse - RN - LTAC
+3887860423,3895513821,1.0,Front End Entry Level,Front End Entry Level
+3887860423,3895517328,0.9621,Front End Entry Level,Front End Entry Level
+3887860423,3905363370,0.9557,Front End Entry Level,Front End Entry Level
+3887888115,3904949701,0.9589,Customer Service Representative,Customer Service Representative
+3887888115,3904954222,0.9597,Customer Service Representative,Customer Service Representative
+3887889796,3887890771,1.0,Senior Lead Independent Testing Officer - Customer Remediati,Senior Lead Independent Testing Officer - Customer Remediati
+3887889796,3887892620,1.0,Senior Lead Independent Testing Officer - Customer Remediati,Senior Lead Independent Testing Officer - Customer Remediati
+3887890223,3905372620,0.9758,Local Delivery Driver - CDL A,Delivery Driver - CDL A
+3887890771,3887892620,1.0,Senior Lead Independent Testing Officer - Customer Remediati,Senior Lead Independent Testing Officer - Customer Remediati
+3887895938,3888000675,1.0,Part Time - Fulfillment Associate - Flexible,Part Time - Fulfillment Associate - Flexible
+3887895967,3888000703,0.9907,Sales Floor Dept Supervisor - Flooring-Décor,Sales Floor Dept Supervisor - Paint
+3887913857,3887919340,0.9726,Assistant Manager,Assistant Store Manager
+3887913857,3902761131,1.0,Assistant Manager,Assistant Manager
+3887919340,3902761131,0.9726,Assistant Store Manager,Assistant Manager
+3888000703,3888953904,0.9843,Sales Floor Dept Supervisor - Paint,Sales Floor Dept Supervisor - Hardware-Tools
+3888015553,3888020300,0.9813,Optometrist - Sam's,Optometrist - Sam's Optical
+3888015553,3888020348,0.9707,Optometrist - Sam's,(USA) Optometrist - Sam's
+3888015553,3888021002,0.9707,Optometrist - Sam's,(USA) Optometrist - Sam's
+3888020300,3888020348,0.9761,Optometrist - Sam's Optical,(USA) Optometrist - Sam's
+3888020300,3888021002,0.9761,Optometrist - Sam's Optical,(USA) Optometrist - Sam's
+3888020348,3888021002,1.0,(USA) Optometrist - Sam's,(USA) Optometrist - Sam's
+3888024777,3889754891,1.0,IT Business Analyst - ServiceNow,IT Business Analyst - ServiceNow
+3888028076,3889748085,1.0,HOME CARE REGISTERED NURSE,HOME CARE REGISTERED NURSE
+3888030028,3889732537,0.9981,CERTIFIED NURSING ASSISTANT - MARY GRAN,CERTIFIED NURSING ASSISTANT - MARY GRAN
+3888030028,3889732625,0.9908,CERTIFIED NURSING ASSISTANT - MARY GRAN,CERTIFIED NURSING ASSISTANT - MARY GRAN
+3888030028,3889750258,1.0,CERTIFIED NURSING ASSISTANT - MARY GRAN,CERTIFIED NURSING ASSISTANT - MARY GRAN
+3888036113,3894956520,1.0,Shipment Analyst,Shipment Analyst
+3888402077,3902914468,0.9653,Ab Initio Developer,Ab Initio Developer
+3888478543,3888485748,1.0,Accountant,Accountant
+3888480132,3902755478,0.9958,Retail Sales Associate Part Time,Retail Sales Associate Part Time
+3888480132,3902759017,0.9958,Retail Sales Associate Part Time,Retail Sales Associate Part Time
+3888936538,3888939038,0.9797,Controls Engineer,Controls Engineer
+3888965960,3888968631,0.986,MarTech – Expert Solutions Architect – Customer Data Platfor,MarTech – Solutions Architect – Customer Data Platforms
+3888995270,3889445735,0.9986,"Research Scientist, Foundation Model, Video Generation","Research Scientist, Foundation Model, Video Generation"
+3889104302,3889483219,1.0,"Staff Product Manager, Reporting Platform","Staff Product Manager, Reporting Platform"
+3889112744,3889114474,0.9986,"Travel - Med Surg - Nurse Job - $2,105/wk - $2,295/wk","Travel - Med Surg - Nurse Job - $1,958/wk - $2,162/wk"
+3889241208,3889241236,1.0,Medical Assistant - Mobile Health Unit,Medical Assistant - Mobile Health Unit
+3889414951,3904947286,0.9831,Data Analyst Supporting the FBI with Security Clearance,Data Analyst Supporting the FBI with Security Clearance
+3889423588,3901638354,0.9978,"Physical Therapy Assistant - PTA - Middleburg, FL","Physical Therapy Assistant - PTA - Middleburg, FL"
+3889712768,3905815753,0.9992,Data Science Manager,Data Science Manager
+3889712768,3905817370,0.9889,Data Science Manager,Data Science Manager
+3889729486,3889748484,0.9884,LICENSED PRACTICAL NURSE - LPN - QUAIL HAVEN,LICENSED PRACTICAL NURSE (LPN) - QUAIL HAVEN
+3889732537,3889732625,0.9905,CERTIFIED NURSING ASSISTANT - MARY GRAN,CERTIFIED NURSING ASSISTANT - MARY GRAN
+3889732537,3889750258,0.9981,CERTIFIED NURSING ASSISTANT - MARY GRAN,CERTIFIED NURSING ASSISTANT - MARY GRAN
+3889732625,3889750258,0.9908,CERTIFIED NURSING ASSISTANT - MARY GRAN,CERTIFIED NURSING ASSISTANT - MARY GRAN
+3889756859,3889760312,0.9785,Senior Staff Software Engineer,Senior Staff Software Engineer
+3890891513,3894872984,0.993,"Analyst, Supply Chain,","Analyst, Supply Chain"
+3890891860,3890895367,0.9884,Data Architect- AWS cloud,AWS Data Architect
+3890891860,3891064993,0.9546,Data Architect- AWS cloud,Manager Data Engineering- AWS cloud
+3890891860,3891069596,0.9546,Data Architect- AWS cloud,Manager Data Engineering- AWS Cloud
+3890891860,3891070562,0.9883,Data Architect- AWS cloud,Data Engineering Architect- AWS Cloud
+3890892437,3891070842,0.9932,NLP intern / Data Science intern ( Apr 30) DIN16,NLP intern / Data Science intern ( Apr 30) DIN17
+3890892437,3891273393,0.9925,NLP intern / Data Science intern ( Apr 30) DIN16,NLP intern / Data Science intern ( Apr 30) DIN18
+3890892502,3891063859,0.9655,"Manager, AWS Data Engineer",Manager Data Engineering- AWS
+3890892502,3891064993,0.962,"Manager, AWS Data Engineer",Manager Data Engineering- AWS cloud
+3890892502,3891069596,0.962,"Manager, AWS Data Engineer",Manager Data Engineering- AWS Cloud
+3890892502,3891072143,0.9613,"Manager, AWS Data Engineer",Manager Data Engineering- AWS cloud
+3890892502,3891074173,0.9613,"Manager, AWS Data Engineer",Manager Data Engineering- AWS Cloud
+3890892502,3891075029,0.9613,"Manager, AWS Data Engineer",Manager Data Engineering- AWS cloud
+3890895123,3891070831,0.9978,Data Science Intern DIN17,Data Science intern -DIN17
+3890895123,3891075442,0.9609,Data Science Intern DIN17,Data Science Intern DIN18
+3890895123,3891275011,0.9597,Data Science Intern DIN17,Data Science intern -DIN18
+3890895123,3891278079,0.9531,Data Science Intern DIN17,Data Science Intern DIN19
+3890895367,3891070562,0.9911,AWS Data Architect,Data Engineering Architect- AWS Cloud
+3891003141,3891800645,0.9818,Machine Learning Engineer,Computer Vision/ Machine Learning Engineer
+3891011139,3891298676,0.9996,Lead Data Scientist,Lead Data Scientist
+3891059046,3904577395,0.9649,Trading Application Developer/ C# Dot Net Developer,Trading Application Exp. C# .Net Developer
+3891063859,3891064993,0.9949,Manager Data Engineering- AWS,Manager Data Engineering- AWS cloud
+3891063859,3891069596,0.9949,Manager Data Engineering- AWS,Manager Data Engineering- AWS Cloud
+3891063859,3891070562,0.9631,Manager Data Engineering- AWS,Data Engineering Architect- AWS Cloud
+3891063859,3891072143,0.9865,Manager Data Engineering- AWS,Manager Data Engineering- AWS cloud
+3891063859,3891074173,0.9865,Manager Data Engineering- AWS,Manager Data Engineering- AWS Cloud
+3891063859,3891075029,0.9865,Manager Data Engineering- AWS,Manager Data Engineering- AWS cloud
+3891064993,3891069596,1.0,Manager Data Engineering- AWS cloud,Manager Data Engineering- AWS Cloud
+3891064993,3891070562,0.9601,Manager Data Engineering- AWS cloud,Data Engineering Architect- AWS Cloud
+3891064993,3891072143,0.9895,Manager Data Engineering- AWS cloud,Manager Data Engineering- AWS cloud
+3891064993,3891074173,0.9895,Manager Data Engineering- AWS cloud,Manager Data Engineering- AWS Cloud
+3891064993,3891075029,0.9895,Manager Data Engineering- AWS cloud,Manager Data Engineering- AWS cloud
+3891069596,3891070562,0.9601,Manager Data Engineering- AWS Cloud,Data Engineering Architect- AWS Cloud
+3891069596,3891072143,0.9895,Manager Data Engineering- AWS Cloud,Manager Data Engineering- AWS cloud
+3891069596,3891074173,0.9895,Manager Data Engineering- AWS Cloud,Manager Data Engineering- AWS Cloud
+3891069596,3891075029,0.9895,Manager Data Engineering- AWS Cloud,Manager Data Engineering- AWS cloud
+3891070831,3891075442,0.9591,Data Science intern -DIN17,Data Science Intern DIN18
+3891070831,3891275011,0.962,Data Science intern -DIN17,Data Science intern -DIN18
+3891070831,3891278079,0.9513,Data Science intern -DIN17,Data Science Intern DIN19
+3891070842,3891273393,0.9935,NLP intern / Data Science intern ( Apr 30) DIN17,NLP intern / Data Science intern ( Apr 30) DIN18
+3891072143,3891074173,1.0,Manager Data Engineering- AWS cloud,Manager Data Engineering- AWS Cloud
+3891072143,3891075029,1.0,Manager Data Engineering- AWS cloud,Manager Data Engineering- AWS cloud
+3891074173,3891075029,1.0,Manager Data Engineering- AWS Cloud,Manager Data Engineering- AWS cloud
+3891074385,3902769245,0.9768,Senior Associate Data Engineer - Azure Cloud,"Senior Associate, Data Engineering - Azure Cloud"
+3891075442,3891275011,0.9978,Data Science Intern DIN18,Data Science intern -DIN18
+3891075442,3891278079,0.9691,Data Science Intern DIN18,Data Science Intern DIN19
+3891250568,3901939275,0.9893,Customer Service Representative Fueler/Washer,Customer Service Representative Fueler/Washer
+3891257314,3904091391,0.9506,Data Scientist,Data Scientist
+3891264635,3891265472,0.9904,Service Technician,Service Technician
+3891264690,3900985167,0.9859,Nurse - LPN - LTC,Nurse - LPN
+3891267091,3901947003,0.9994,CNC Machinist - 2nd Shift,CNC Machinist - 2nd Shift
+3891275011,3891278079,0.9676,Data Science intern -DIN18,Data Science Intern DIN19
+3891278475,3891284800,1.0,Receptionist,Receptionist
+3891297952,3891803508,0.9817,Data Platform Senior Software Engineer,Data Platform Software Engineer
+3891840018,3906246916,0.987,Board Certified Behavior Analyst (BCBA),Board Certified Behavior Analyst (BCBA)
+3891840018,3906248545,0.9534,Board Certified Behavior Analyst (BCBA),Board Certified Behavior Analyst (BCBA)
+3894209726,3894276248,0.9618,Senior Medical Writer - Medical Communications,Senior Medical Writer (Medical Communications)
+3894250209,3903481978,0.9989,Data  Entry  clerk  .,DATA ENTRY  CLERK
+3894250209,3903496324,0.9989,Data  Entry  clerk  .,DATA  ENTRY CLERK
+3894250209,3904574131,0.9957,Data  Entry  clerk  .,data entry
+3894250209,3905331317,0.9907,Data  Entry  clerk  .,DATA  ENTRY.
+3894417070,3905214221,0.9713,Azure Synapse Data Engineer,Azure Synapse Data Engineer
+3894541969,3905801894,0.9982,Senior Lead Engineer - Generative AI Infrastructure (Remote-,Senior Lead Engineer - Generative AI Infrastructure (Remote-
+3894541969,3905805334,0.9515,Senior Lead Engineer - Generative AI Infrastructure (Remote-,Lead Engineer - Generative AI Product Engineering (Remote El
+3894543913,3894545507,0.9806,"Senior Manager, Generative AI Product Engineering - People L","Senior Manager, Generative AI Product Engineering - People L"
+3894580810,3901684810,0.9918,Applied Researcher - Machine Learning,Applied Researcher - Machine Learning
+3894610758,3904076546,0.9655,Sales Representative,Sales Representative
+3894618756,3894622046,1.0,"Technology Analyst (on-site Stamford, CT or Greenwood Villag","Technology Analyst (on-site Stamford, CT or Greenwood Villag"
+3894870693,3904389814,1.0,Maintenance Porter - Driving,Maintenance Porter - Driving
+3894957331,3902344465,0.9569,Senior Azure Data Engineer,Senior Azure Cloud Data Engineer
+3894984328,3901944374,0.9548,Power BI Architect,Power BI Architect
+3895513821,3895517328,0.9621,Front End Entry Level,Front End Entry Level
+3895513821,3905363370,0.9557,Front End Entry Level,Front End Entry Level
+3895517328,3905363370,0.9987,Front End Entry Level,Front End Entry Level
+3895563234,3906230641,1.0,Sales Associate Sunglass Hut,Sales Associate Sunglass Hut
+3895584708,3895587299,0.9921,"Machine Learning Engineer, E-Commerce","Machine Learning Engineer, E-Commerce"
+3895584708,3895587302,0.9866,"Machine Learning Engineer, E-Commerce","Machine Learning Engineer, Search - E-Commerce"
+3895584708,3895595256,0.9902,"Machine Learning Engineer, E-Commerce","Machine Learning Engineer, Recommendation - E-Commerce"
+3895587299,3895587302,0.9929,"Machine Learning Engineer, E-Commerce","Machine Learning Engineer, Search - E-Commerce"
+3895587299,3895595256,0.995,"Machine Learning Engineer, E-Commerce","Machine Learning Engineer, Recommendation - E-Commerce"
+3895587302,3895595256,0.9914,"Machine Learning Engineer, Search - E-Commerce","Machine Learning Engineer, Recommendation - E-Commerce"
+3895593874,3901699072,0.9518,CERTIFIED NURSING ASSISTANT - LIBERTY COMMONS OF LEE COUNTY,CERTIFIED NURSING ASSISTANT - LIBERTY COMMONS OF COLUMBUS CO
+3895594915,3895597578,1.0,Salesperson,Salesperson
+3895594915,3895598368,1.0,Salesperson,Salesperson
+3895594915,3905325943,1.0,Salesperson,Salesperson
+3895594915,3906251435,1.0,Salesperson,Salesperson
+3895594916,3895596736,0.9673,Store Driver,Store Driver
+3895594916,3895597603,0.9708,Store Driver,Store Driver
+3895594916,3895598363,0.9673,Store Driver,Store Driver
+3895594916,3895800219,0.9673,Store Driver,Store Driver
+3895594916,3895800220,0.9673,Store Driver,Store Driver
+3895596736,3895597603,0.9722,Store Driver,Store Driver
+3895596736,3895598363,1.0,Store Driver,Store Driver
+3895596736,3895800219,1.0,Store Driver,Store Driver
+3895596736,3895800220,1.0,Store Driver,Store Driver
+3895597578,3895598368,1.0,Salesperson,Salesperson
+3895597578,3905325943,1.0,Salesperson,Salesperson
+3895597578,3906251435,1.0,Salesperson,Salesperson
+3895597603,3895598363,0.9722,Store Driver,Store Driver
+3895597603,3895800219,0.9722,Store Driver,Store Driver
+3895597603,3895800220,0.9722,Store Driver,Store Driver
+3895598363,3895800219,1.0,Store Driver,Store Driver
+3895598363,3895800220,1.0,Store Driver,Store Driver
+3895598368,3905325943,1.0,Salesperson,Salesperson
+3895598368,3906251435,1.0,Salesperson,Salesperson
+3895800219,3895800220,1.0,Store Driver,Store Driver
+3895806411,3895808190,0.9874,Management and Program Analyst,Management and Program Analyst
+3895810282,3905207112,0.9932,Registered Nurse,Registered Nurse
+3895810282,3905338025,0.991,Registered Nurse,Registered Nurse
+3895827947,3895830502,0.9594,Part-time Data Science Mentor,Part-time Data Engineering Mentor
+3898157763,3901352839,0.9694,Kubernetes DevOps Engineer,Kubernetes DevOps Engineer (Only W2)
+3898157998,3898167157,0.9572,Data Analyst,Business Data Analyst
+3898158341,3898162076,1.0,Data Engineer with OCR Expertise in Life Sciences,Data Engineer with OCR Expertise in Life Sciences
+3898160892,3902809268,0.9534,Data Scientist,Data Scientist (6+ years) (Fulltime)
+3898166810,3901683022,0.9661,Data Engineer -W2,Data Engineer - W2
+3898170726,3898177170,0.9753,Jaspersoft Developer,Jaspersoft Developer
+3898173764,3901950208,0.9585,Package Handler - Part Time (Warehouse like),Package Handler - Part Time (Warehouse like)
+3898175575,3901356181,0.9632,Package Handler - Part Time (Warehouse like),Package Handler - Part Time (Warehouse like)
+3898175575,3901356185,0.9535,Package Handler - Part Time (Warehouse like),Package Handler - Part Time (Warehouse like)
+3898175575,3901950208,0.96,Package Handler - Part Time (Warehouse like),Package Handler - Part Time (Warehouse like)
+3898176391,3898177352,0.9887,Data Scientist / Statistician Intern Summer 2024 (Bachelor's,Data Scientist / Statistician Intern Summer 2024 (MS/PhD)
+3899522999,3902354879,0.9948,ENTRY LEVEL MANAGEMENT,ENTRY LEVEL MANAGEMENT
+3899525657,3899526549,0.9544,Storage Engineer,Senior Storage Engineer
+3899533047,3902879459,1.0,Business             Analyst,Business                    Analyst
+3899533507,3900946422,0.9736,Senior Data Engineer,Senior Data Engineer
+3899534237,3901356181,0.9509,Package Handler (Warehouse like),Package Handler - Part Time (Warehouse like)
+3899534237,3901356185,0.9539,Package Handler (Warehouse like),Package Handler - Part Time (Warehouse like)
+3899534237,3901950208,0.9636,Package Handler (Warehouse like),Package Handler - Part Time (Warehouse like)
+3900079345,3903429193,0.9976,Auto Glass Installation Technician Trainee,Auto Glass Installation Technician Trainee
+3900079459,3900080336,1.0,Transmission Engineer,Transmission Engineer
+3900090184,3903813749,0.9518,Medical Assistant,Medical Assistant- Beverly
+3900938879,3901948398,0.9726,Lead AI Security Engineer,Associate AI Security Engineer
+3900957138,3901348500,0.9859,Logistics Engineer,Logistics Engineer
+3900962322,3902357277,0.978, Guidewire Business Analyst,Guidewire Business Analyst
+3900977318,3904414724,0.9589,OKTA Engineer,Okta Identity Engineer
+3901166848,3901803271,0.999,Computer Vision/ Machine Learning Engineer ,Computer Vision/ Machine Learning Engineer 
+3901176510,3904506023,0.9592,Multifamily Development Analyst,Multifamily Development Analyst
+3901342772,3901389662,0.9878,Data Science intern -DIN51,Data Science intern -DIN52
+3901342772,3901393464,0.9544,Data Science intern -DIN51,Data Science Intern DIN46
+3901342772,3901941167,0.981,Data Science intern -DIN51,Data Science intern -DIN53
+3901342772,3902301469,0.9523,Data Science intern -DIN51,Data Science Intern DIN48
+3901343672,3904965626,0.9915,Senior Software Engineer - Data Platforms,Senior Software Engineer - Data Platforms (US)
+3901343713,3901346517,0.9703,Maximo analyst,Senior Functional Maximo Analyst
+3901343713,3903448901,0.9641,Maximo analyst,Maximo Analyst
+3901348105,3901388680,0.9854,Data Science intern (30 May) DIN47,Data Science intern (30 May) DIN48
+3901348105,3901937493,0.9888,Data Science intern (30 May) DIN47,Data Science intern (30 May) DIN49
+3901348299,3901352166,0.9994,Remote Search Analyst United States,Remote Search Analyst United States
+3901349965,3901390524,1.0,Data Analyst,Data Analyst
+3901354159,3901938680,0.9781,.NET Devops Engineer,"DevOps Engineer, .NET Core"
+3901356181,3901356185,0.9531,Package Handler - Part Time (Warehouse like),Package Handler - Part Time (Warehouse like)
+3901356181,3901950208,0.9554,Package Handler - Part Time (Warehouse like),Package Handler - Part Time (Warehouse like)
+3901356185,3901950208,0.9531,Package Handler - Part Time (Warehouse like),Package Handler - Part Time (Warehouse like)
+3901356441,3904941645,0.9994,Lead Project Control Analyst,Lead Project Control Analyst
+3901356969,3901360661,1.0,IT Portfolio Management Analyst II,IT Portfolio Management Analyst II
+3901358178,3904942754,0.9548,SAP FICA,SAP FICA with Utilities- Functional
+3901360897,3901952931,0.9923,Physical Therapy Assistant,Physical Therapy Assistant
+3901365653,3903426888,1.0,Interventional Radiology Nurse RN,Interventional Radiology Nurse RN
+3901373592,3901938824,0.9794,Power Platform Developer,Solutions Developer/ Power Platform Developer
+3901374682,3905248248,0.986,Data Quality Engineer - Spark/PySpark/Databricks,Data Quality Engineer - Spark/PySpark/Databricks - Looking W
+3901375663,3903478450,0.958,Deal Desk Analyst,Deal Desk Analyst
+3901378615,3901379461,0.9527,Lead Software Engineer,Lead Software Engineer
+3901387926,3902827399,0.9631,Business Analyst,Business Analyst
+3901387926,3903489680,0.9693,Business Analyst,Business Analyst
+3901388680,3901937493,0.9902,Data Science intern (30 May) DIN48,Data Science intern (30 May) DIN49
+3901388872,3904405192,0.9703,Supply Chain Analyst,Supply Chain Analyst
+3901389662,3901393464,0.9547,Data Science intern -DIN52,Data Science Intern DIN46
+3901389662,3901941167,0.979,Data Science intern -DIN52,Data Science intern -DIN53
+3901390340,3904931697,0.9985,PLC Programmer,PLC Programmer
+3901393464,3901939220,0.9706,Data Science Intern DIN46,Data Science Intern DIN47
+3901393464,3902301469,0.984,Data Science Intern DIN46,Data Science Intern DIN48
+3901394057,3901935948,0.9535,Data Scientist/Data Analyst,Data Analyst
+3901615813,3905842316,0.9846,Senior Research Scientist/Lab Director,Senior Research Scientist/Lab Director
+3901644537,3901649045,0.994,Assistant Department Manager (Tile),Assistant Department Manager (Tile)
+3901649045,3905358929,0.9513,Assistant Department Manager (Tile),Pro Assistant Department Manager
+3901668923,3901674445,0.9554,"Patient Care Assistant/Video Monitor Technician, Evenings/Ni","Patient Care Assistant/Video Monitor Technician, Part Time"
+3901669995,3902920353,0.9984,Estee Lauder Beauty Advisor - Part Time,Estee Lauder Beauty Advisor - Part Time
+3901684833,3901684834,0.9693,CAE Engineer L2,CAE Engineer L2
+3901911787,3904043130,0.9984,Procurement Senior Analyst,Procurement Senior Analyst
+3901936309,3901936368,1.0,Senior Process Development Engineer,Senior Process Development Engineer
+3901936395,3904983682,0.9983,IAM Lead Architect.,IAM Lead Architect
+3901938687,3901939667,0.9874,Snowflake Developer,Snowflake Developer
+3901939220,3902301469,0.9721,Data Science Intern DIN47,Data Science Intern DIN48
+3901945175,3901946006,1.0,Trade Remedies Analyst,Trade Remedies Analyst
+3901950683,3902844857,0.9786,Data Scientist,Health Data Scientist
+3901955961,3905300200,0.9691,Snowflake / AWS Integration Architect - only local to Chicag,Snowflake / AWS Integration Architect
+3901957958,3901957959,0.9757,Field Technician,Field Technician
+3901960301,3901966399,0.9577,Network Systems Engineer,Network Systems Engineer
+3901979272,3904405789,0.9613,Administrative Assistant to Exciting AI Music Focused Start-,Part-Time Administrative Assistant to Exciting AI Music Focu
+3901980659,3903447247,0.9569,Senior  Oracle SCM Analyst,Senior Oracle SCM Analyst
+3902308566,3905684907,0.969,Entry-level Information Technology (IT) Role,Entry-level Information Technology (IT) Role
+3902309401,3905693729,0.9692,Global Trade Shared Services Analyst- Remote West Coast Hour,Global Trade Shared Services Analyst- Remote West Coast Hour
+3902319784,3902320712,1.0,Shift Supervisor Trainee,Shift Supervisor Trainee
+3902345945,3906248436,0.953,Embedded Software Engineer,Embedded Software Engineer
+3902353819,3904412760,0.9658,Experienced Protective Relaying Engineer,Experienced Protective Relaying Engineer
+3902360063,3906077065,0.9505,Geospatial Cloud Engineer,Geospatial Software Engineer
+3902731955,3902732950,0.999,Senior Reporting Analyst,Senior Reporting Analyst
+3902731955,3902735669,1.0,Senior Reporting Analyst,Senior Reporting Analyst
+3902732950,3902735669,0.999,Senior Reporting Analyst,Senior Reporting Analyst
+3902736534,3902736536,1.0,"Senior Business Analyst, Technology Service Management","Senior Business Analyst, Technology Service Management"
+3902740687,3902746025,0.9618,Sr. Field Service Engineer.,Sr. Field Service Engineer
+3902747435,3903836268,0.9637,Licensed Practical Nurse (LPN),Licensed Practical Nurse (Full-Time Nights)
+3902751961,3902757317,0.9569,Readiness Analyst 2,Readiness Analyst 1
+3902753718,3903848004,0.9979,Physical Therapist Assistant - SNF,Physical Therapist Assistant - SNF
+3902754884,3902760111,0.9633,"Cybersecurity Test Engineer, Mid","Cybersecurity Test Engineer, Mid"
+3902755478,3902759017,1.0,Retail Sales Associate Part Time,Retail Sales Associate Part Time
+3902755616,3903848167,0.9551,ETL Engineer,"ETL Engineer, Mid"
+3902756457,3902758185,1.0,Seasonal Sales Associate,Seasonal Sales Associate
+3902756457,3904075685,1.0,Seasonal Sales Associate,Seasonal Sales Associate
+3902758185,3904075685,1.0,Seasonal Sales Associate,Seasonal Sales Associate
+3902759058,3903846556,0.9739,Engineering Manager - Data Engineering,Engineering Manager - Data Engineering
+3902759377,3902761110,0.9971,Team Member,Team Member
+3902759377,3902952125,0.9963,Team Member,Team Member
+3902759377,3903899777,0.9572,Team Member,Overnight Team Member
+3902759377,3904364206,0.9976,Team Member,Team Member
+3902759377,3905298784,0.984,Team Member,Team Member
+3902759377,3905301375,0.9976,Team Member,Team Member
+3902759377,3905883248,0.9955,Team Member,Team Member
+3902759377,3906222993,0.9987,Team Member,Team Member
+3902761110,3902952125,0.9967,Team Member,Team Member
+3902761110,3903899777,0.958,Team Member,Overnight Team Member
+3902761110,3904364206,0.9973,Team Member,Team Member
+3902761110,3905298784,0.9871,Team Member,Team Member
+3902761110,3905301375,0.9973,Team Member,Team Member
+3902761110,3905883248,0.9959,Team Member,Team Member
+3902761110,3906222993,0.9977,Team Member,Team Member
+3902762457,3902765097,1.0,Business Intelligence Engineer,Business Intelligence Engineer
+3902782722,3904574894,1.0,Senior Data Engineer,Senior Data Engineer
+3902788349,3902789256,0.9744,Business Analyst,Business Analyst
+3902827399,3903489680,0.9565,Business Analyst,Business Analyst
+3902829423,3902829524,0.9674,Speech Language Pathologist,Speech Language Pathologist
+3902829816,3905211266,0.9521,Data Architect/Databricks Architect,Databricks Architect 
+3902831409,3902834168,0.9806,"Intern, Data Science and Analytics (Cloud Infrastructure)","Intern, Data Science and Analytics (DE)"
+3902863902,3902868153,0.9984,Security Analyst 1,Security Analyst 1
+3902868154,3902869130,0.9668,Security Analyst 1,Security Analyst 1
+3902919704,3902920315,0.9543,Analyst FP&A @ Global Music Entertainment Firm,Analyst FP&A & Strategy @ Multi-Media Music Entertainment Fi
+3902952125,3903899777,0.9572,Team Member,Overnight Team Member
+3902952125,3904364206,0.9969,Team Member,Team Member
+3902952125,3905298784,0.9921,Team Member,Team Member
+3902952125,3905301375,0.9969,Team Member,Team Member
+3902952125,3905883248,0.9962,Team Member,Team Member
+3902952125,3906222993,0.9966,Team Member,Team Member
+3903430131,3903813458,0.9627,Peoplesoft FSCM Business Analyst,PeopleSoft FSCM - Business Analyst
+3903436229,3904700840,0.9887,Restaurant Manager,Restaurant Manager
+3903444937,3903461058,0.9863,Linux Infrastructure Engineer,Linux Engineer
+3903455403,3903459097,0.9638,Cyber Infrastructure Engineer,Sr. Cyber Infrastructure Engineer
+3903481978,3903496324,1.0,DATA ENTRY  CLERK,DATA  ENTRY CLERK
+3903481978,3904574131,0.9963,DATA ENTRY  CLERK,data entry
+3903481978,3905331317,0.9883,DATA ENTRY  CLERK,DATA  ENTRY.
+3903486239,3904992872,0.9642,GCP Data Architect- Onsite,GCP DATA ARCHITECT
+3903496324,3904574131,0.9963,DATA  ENTRY CLERK,data entry
+3903496324,3905331317,0.9883,DATA  ENTRY CLERK,DATA  ENTRY.
+3903807727,3903808138,1.0,Lead MLOps Engineer,Lead MLOps Engineer
+3903820664,3905303008,0.9724,Provider Network Reimbursement Analyst,Provider Network Reimbursement Analyst
+3903824579,3903827021,1.0,Senior Business Analyst - Data and Analytics | Fidelity Digi,Senior Business Analyst - Data and Analytics | Fidelity Digi
+3903824647,3903828001,0.9988,"Senior Manager, Data Analytics and Insights","Senior Manager, Data Analytics and Insights"
+3903825424,3904060731,0.9533,AI Prompt Creator,AI Prompt Creator
+3903825424,3905873954,0.9808,AI Prompt Creator,AI Prompt Creator
+3903825744,3903827312,1.0,Data Engineering Director,Data Engineering Director
+3903828302,3903830118,1.0,Cybersecurity Data Engineer,Cybersecurity Data Engineer
+3903834826,3905857149,0.9893,Sr Engineer – IT Infrastructure,Sr Engineer – IT Infrastructure
+3903838986,3903839897,0.9558,Field Service Engineer 3,Field Service Engineer 4
+3903840996,3903843372,0.9608,Senior Software Engineer,Senior Software Engineer
+3903841745,3905376169,0.9997,"Post Doctoral Research Associate - Machine Learning, AI, and","Post Doctoral Research Associate - Machine Learning, AI, and"
+3903842339,3903846050,0.991,Data Scientist (CYBERSECURITY) - Technology Transformation S,Data Scientist (CYBERSECURITY) - Technology Transformation S
+3903846324,3903846326,1.0,"Data Engineer, Mid","Data Engineer, Mid"
+3903874918,3903879657,0.9885,"Vice President, LLM/Generative AI Architect","Vice President, LLM/Generative AI Architect"
+3903874918,3903880527,1.0,"Vice President, LLM/Generative AI Architect","Vice President, LLM/Generative AI Architect"
+3903874918,3903881379,1.0,"Vice President, LLM/Generative AI Architect","Vice President, LLM/Generative AI Architect"
+3903875936,3903876857,0.9998,Data Engineer- AWS (Python/ Airflow/ RDS),Data Engineer- AWS (Python/ Airflow/ RDS)
+3903875936,3903878662,0.9998,Data Engineer- AWS (Python/ Airflow/ RDS),Data Engineer- AWS (Python/ Airflow/ RDS)
+3903875936,3903879654,0.9998,Data Engineer- AWS (Python/ Airflow/ RDS),Data Engineer- AWS (Python/ Airflow/ RDS)
+3903876857,3903878662,1.0,Data Engineer- AWS (Python/ Airflow/ RDS),Data Engineer- AWS (Python/ Airflow/ RDS)
+3903876857,3903879654,1.0,Data Engineer- AWS (Python/ Airflow/ RDS),Data Engineer- AWS (Python/ Airflow/ RDS)
+3903878662,3903879654,1.0,Data Engineer- AWS (Python/ Airflow/ RDS),Data Engineer- AWS (Python/ Airflow/ RDS)
+3903878684,3903879663,0.9956,Python- Data Analytics -Senior Software Engineer,Python- Data Analytics -Senior Software Engineer
+3903879657,3903880527,0.9885,"Vice President, LLM/Generative AI Architect","Vice President, LLM/Generative AI Architect"
+3903879657,3903881379,0.9885,"Vice President, LLM/Generative AI Architect","Vice President, LLM/Generative AI Architect"
+3903879813,3903880675,0.9961,Mental Health Associate I,Mental Health Associate I
+3903880527,3903881379,1.0,"Vice President, LLM/Generative AI Architect","Vice President, LLM/Generative AI Architect"
+3903899777,3904364206,0.9596,Overnight Team Member,Team Member
+3903899777,3905301375,0.9596,Overnight Team Member,Team Member
+3903899777,3905883248,0.9574,Overnight Team Member,Team Member
+3903899777,3906222993,0.9592,Overnight Team Member,Team Member
+3904053878,3904054454,1.0,Cashier,Cashier
+3904053878,3904055429,1.0,Cashier,Cashier
+3904054454,3904055429,1.0,Cashier,Cashier
+3904060717,3904062217,1.0,Build & Solutions Analyst (HYBRID),Build & Solutions Analyst (HYBRID)
+3904060936,3904061915,1.0,Lead Machine Learning Engineer,Lead Machine Learning Engineer
+3904062218,3904063209,0.999,IAM Business Systems Analyst - Hiring ASAP!,IAM Business Systems Analyst - Hiring ASAP!
+3904069831,3904071300,0.9989,"Manager, International Tax","Manager, International Tax"
+3904083826,3904087117,1.0,"Language Data Scientist, Artificial General Intelligence (AG","Language Data Scientist, Artificial General Intelligence (AG"
+3904362546,3904362637,0.9577,Account Specialist II,Account Specialist I
+3904364181,3904949292,0.9704,Test Automation Engineer,Test Automation Engineer
+3904364206,3905298784,0.9869,Team Member,Team Member
+3904364206,3905301375,1.0,Team Member,Team Member
+3904364206,3905883248,0.9961,Team Member,Team Member
+3904364206,3906222993,0.9978,Team Member,Team Member
+3904382855,3906249363,0.9996,Associate Governmental Program Analyst,Associate Governmental Program Analyst
+3904382877,3904396152,1.0,Business Analyst Intern,Business Analyst Intern
+3904386681,3904387657,0.9629,"Fundamental Equities - Associate / Vice President, Research ","Fundamental Equities - Vice President, Equity Quant Research"
+3904386835,3904951326,0.9609,Senior Cloud Solutions Lead (Management Consulting),Senior Cloud Solutions Lead (Management Consulting)
+3904386966,3906249250,0.9816,Sales Executive,Sales Executive  
+3904388579,3905335497,0.9915,Patient Care Technician,Patient Care Technician
+3904388579,3906253669,0.9668,Patient Care Technician,Patient Care Technician
+3904390300,3905394508,1.0,Business Analyst,Business Analyst
+3904393423,3904393424,0.9723,Business Systems Analyst-HRIS Workday,Business Systems Analyst-Workday
+3904393557,3906256264,0.9669,Customer Service Representative,Customer Service Representative
+3904395197,3904933805,0.9604,"Privacy Engineer, Customer Identity",Privacy Engineer
+3904396085,3904933805,0.9736,Privacy Engineer,Privacy Engineer
+3904406916,3904406917,0.9751,Deep Learning Research Engineer,AI Engineer - Deep Learning
+3904424969,3905298038,0.9955,Threat Hunting Analyst /Information Technology Specialist 3 ,Threat Hunting Analyst /Information Technology Specialist 3 
+3904509818,3904510185,0.9504,Java Developer,Java Developer
+3904574131,3905331317,0.991,data entry,DATA  ENTRY.
+3904575777,3905804358,0.9535,Senior Lead Engineer - Generative AI Product Engineering,Senior Engineer - Generative AI Product Engineering (Remote 
+3904575777,3905805334,0.972,Senior Lead Engineer - Generative AI Product Engineering,Lead Engineer - Generative AI Product Engineering (Remote El
+3904702786,3904705661,0.9987,Principal Systems Services and Support Analyst,Principal Systems Services and Support Analyst
+3904724760,3904724761,1.0,Cybersecurity Incident Response Analyst,Cybersecurity Incident Response Analyst
+3904920810,3904925251,0.9729,Assistant Manager,AN-Assistant Manager-A00027
+3904949701,3904954222,0.9918,Customer Service Representative,Customer Service Representative
+3904949701,3905302268,0.9584,Customer Service Representative,"Customer Service Representative, Evenings"
+3904949701,3905879751,0.9583,Customer Service Representative,"Customer Service Representative, Full or Part Time"
+3904950329,3905885162,0.9757,Copy of Machinist/Programmer,Machinist/Programmer
+3904954222,3905302268,0.9594,Customer Service Representative,"Customer Service Representative, Evenings"
+3904954222,3905879751,0.9606,Customer Service Representative,"Customer Service Representative, Full or Part Time"
+3905207112,3905338025,0.9946,Registered Nurse,Registered Nurse
+3905242005,3905247574,0.9714,Packaging Engineer,Packaging Engineer
+3905250416,3905250431,0.9557,Part Time Sales Associate- CALVIN KLEIN - IDrive,Part Time/Temporary Sales Associate- CALVIN KLEIN
+3905250416,3905253217,0.9518,Part Time Sales Associate- CALVIN KLEIN - IDrive,Part Time Temporary Sales Associate - (CALVIN KLEIN)
+3905250431,3905253217,0.9874,Part Time/Temporary Sales Associate- CALVIN KLEIN,Part Time Temporary Sales Associate - (CALVIN KLEIN)
+3905256350,3905327739,0.999,Systems Engineer/ Professional Services Engineer,Systems Engineer/ Professional Services Engineer
+3905288943,3905371623,0.9904,Product Engineer I,Product Engineer I
+3905293922,3905301049,0.9624,"Senior Software Engineer (AI, Personalization & Progress)","Senior Software Engineer (Full Stack, Personalization & Prog"
+3905298784,3905301375,0.9869,Team Member,Team Member
+3905298784,3905883248,0.9842,Team Member,Team Member
+3905298784,3906222993,0.9861,Team Member,Team Member
+3905300174,3906248436,0.998,Embedded Software Engineer,Embedded Software Engineer
+3905301375,3905883248,0.9961,Team Member,Team Member
+3905301375,3906222993,0.9978,Team Member,Team Member
+3905303323,3906226725,0.9552,Merchandiser - Part Time / Seasonal,Merchandiser - part time
+3905305244,3905306177,0.9739,Community Mortgage Bank Sales Consultant,Community Mortgage Bank Sales Consultant (SAFE)
+3905307125,3905308094,1.0,Sr. Lead Information Security Analyst,Sr. Lead Information Security Analyst
+3905308112,3905882746,0.9924,"Analyst/Sr Analyst, Clearing","Analyst/Sr Analyst, Futures Clearing"
+3905325943,3906251435,1.0,Salesperson,Salesperson
+3905331320,3906252397,1.0,"Operations Engineer, Aladdin Engineering - Associate","Operations Engineer, Aladdin Engineering - Associate"
+3905335497,3906253669,0.9734,Patient Care Technician,Patient Care Technician
+3905336238,3905393714,0.9786,Behavior Technician,Registered Behavior Technician
+3905336238,3905397420,0.9988,Behavior Technician,Behavior Technician
+3905338575,3905341299,0.9922,Data Scientist,Data Scientist
+3905338575,3905887021,0.9553,Data Scientist,Data Scientist
+3905339070,3905339074,1.0,Supply Chain Senior Data Scientist,Supply Chain Senior Data Scientist
+3905341299,3905887021,0.9534,Data Scientist,Data Scientist
+3905345886,3905351194,0.9727,Lead Generative AI Engineer,Lead Generative AI Architect
+3905365450,3905370125,0.9765,Manufacturing Associate,Manufacturing Associate
+3905389995,3905684934,1.0,KFC Shift Manager,KFC Shift Manager
+3905390400,3905390556,0.9727,"Software Engineer, Data Streaming","Senior Software Engineer, Data Streaming"
+3905393714,3905397420,0.9777,Registered Behavior Technician,Behavior Technician
+3905654925,3905660378,0.9833,Geographic Information Systems Analyst I,Geographic Information Systems Analyst II
+3905677148,3905677149,1.0,Service Leader,Service Leader
+3905686992,3905693232,0.9824,Tier II Cyber Incident Response Analyst,Tier II Cyber Incident Response Analyst
+3905686992,3905694227,0.9589,Tier II Cyber Incident Response Analyst,Tier II Cyber Incident Response Analyst
+3905693232,3905694227,0.9709,Tier II Cyber Incident Response Analyst,Tier II Cyber Incident Response Analyst
+3905801894,3905805334,0.9519,Senior Lead Engineer - Generative AI Infrastructure (Remote-,Lead Engineer - Generative AI Product Engineering (Remote El
+3905815753,3905817370,0.9874,Data Science Manager,Data Science Manager
+3905857408,3905857438,0.9526,Cybersecurity Triage Analyst,Senior Cybersecurity Triage Analyst
+3905883248,3906222993,0.9955,Team Member,Team Member
+3906080450,3906084075,0.9967,Registered Nurse (RN) + $5000 Sign on Bonus!,"Registered Nurse (RN) +$5,000 Sign on Bonus!"
+3906092327,3906092467,0.9532,Principal Full Stack Engineer,Senior Full Stack Engineer
+3906223739,3906225629,0.9626,"Pricing Analyst, Principal (Government Contracting) - Remote","Pricing Analyst, Lead (Government Contracting) - Remote"
+3906223957,3906223998,1.0,Watch Engineer,Watch Engineer
+3906223957,3906225901,0.9999,Watch Engineer,Watch Engineer
+3906223957,3906226897,0.9637,Watch Engineer,Watch Engineer
+3906223957,3906227888,0.9999,Watch Engineer,Watch Engineer
+3906223998,3906225901,0.9999,Watch Engineer,Watch Engineer
+3906223998,3906226897,0.9637,Watch Engineer,Watch Engineer
+3906223998,3906227888,0.9999,Watch Engineer,Watch Engineer
+3906225901,3906226897,0.9639,Watch Engineer,Watch Engineer
+3906225901,3906227888,1.0,Watch Engineer,Watch Engineer
+3906226897,3906227888,0.9639,Watch Engineer,Watch Engineer
+3906246916,3906248545,0.9532,Board Certified Behavior Analyst (BCBA),Board Certified Behavior Analyst (BCBA)
+3906257097,3906258106,0.9506,Senior Manager AML Analytics and Insights,Senior Manager AML Advanced Analytics
+3906259367,3906260180,1.0,"Supervisor, Valet Operations","Supervisor, Valet Operations"
