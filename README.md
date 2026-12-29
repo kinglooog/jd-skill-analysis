@@ -11,7 +11,7 @@
 2. **抽取质量评测**：人工 gold 集 + 关键词基线，计算 P/R/F1 与幻觉率，做约束解码/few-shot/技能词表消融
 3. **向量数据库**：bge-small embedding + Chroma，做相似 JD 去重与相似岗位检索
 4. **业务分析**：技能需求榜、技能组合、薪资分布、城市差异
-5. **可视化看板 + 个性化查询**：输入城市/岗位/学历/年限/已有技能，输出需要掌握的技能、薪资参考、差距清单与相似真实 JD
+5. **可视化看板 + 个性化查询**：输入城市/岗位/学历/年限/已有技能，输出需要掌握的技能、薪资参考、差距清单与相似真实 JD，并附一段 0.8B 基于检索 JD 生成的 RAG 建议
 
 ## 环境要求
 
@@ -47,11 +47,26 @@ python scripts\setup\bench_llm.py --n 48 --np 8 --concurrency 8
 
 ## 数据
 
-数据集：LinkedIn Job Postings（Kaggle）。下载脚本见 `scripts/ingest/`（待补充），原始数据放在 `data/raw/`，不入库。
+数据集：LinkedIn Job Postings (2023 - 2024)（Kaggle，作者 arshkon）：https://www.kaggle.com/datasets/arshkon/linkedin-job-postings
+
+下载 zip 放到 `data/raw/`（原始数据不入库），流水线会自动解压。
 
 ## 运行
 
-（待补充：抽取、评测、分析、看板的运行命令）
+```powershell
+# 小样本端到端冒烟（隔离目录 data/processed/smoke500、outputs/smoke500，约 9 分钟）
+python scripts\run_pipeline.py --sample 500
+
+# 全量：清洗 → 分层抽样 1 万 → 向量去重 → LLM 抽取（GPU 约 2–3 小时，可断点续跑）
+python scripts\run_pipeline.py --stage clean
+python scripts\run_pipeline.py --stage sample
+python scripts\run_pipeline.py --stage dedupe
+python scripts\run_pipeline.py --stage extract
+```
+
+各阶段也可单独通过 `python -m src.ingest.run_ingest`、`python -m src.embed.run_embed`、`python -m src.extract.run_extract` 调用。
+
+评测、分析与看板命令将在对应模块完成后补充。
 
 ## 目录结构
 

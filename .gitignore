@@ -9,6 +9,9 @@ __pycache__/
 data/raw/
 data/processed/
 data/vectorstore/
+data/eval/smoke*/
+data/vectorstore_smoke*/
+outputs/smoke*/
 models/
 runtime/
 logs/

@@ -113,47 +113,58 @@ def main():
     results: list[dict] = []
     lock = threading.Lock()
     t_start = time.time()
-
-    server = LlamaServer(cfg, n_parallel=args.np, use_gpu=False if args.cpu else None)
     out_path = abspath(args.out)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with server as base_url, VramSampler() as vram:
-        client = ExtractClient(base_url, thinking=args.thinking, few_shot=args.few_shot, use_schema=not args.no_schema,
-                               skills_mode=args.skills_mode, max_tokens=int(cfg["llm"]["max_tokens"]),
-                               max_retries=int(cfg["llm"]["max_retries"]))
-        with open(out_path, "a", encoding="utf-8") as fh, ThreadPoolExecutor(max_workers=args.concurrency) as ex:
-            futs = {ex.submit(client.extract, job): job for job in todo}
-            for i, fut in enumerate(as_completed(futs), 1):
-                job = futs[fut]
-                rec = fut.result()
-                final = finalize_record(rec, job)
-                with lock:
-                    fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                    fh.flush()
-                    results.append(final)
-                if i % 20 == 0 or i == len(todo):
-                    el = time.time() - t_start
-                    log.info("进度 %d/%d  %.2f 条/s  预计剩余 %.1f 分钟", i, len(todo), i / max(el, 1e-6), (len(todo) - i) / max(i / el, 1e-6) / 60)
+    vram_samples: list[int] = []
 
-    # 已完成的旧记录也读回来，保证汇总/宽表完整
-    if not args.synthetic and os.path.exists(out_path):
-        old = []
-        with open(out_path, encoding="utf-8") as fh:
-            for line in fh:
-                try:
-                    r = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                if r.get("ok") and r not in ():
-                    old.append(r)
-        by_id = {r["job_id"]: r for r in old}
-        for r in results:
-            by_id[r["job_id"]] = r
+    if todo:
+        server = LlamaServer(cfg, n_parallel=args.np, use_gpu=False if args.cpu else None)
+        with server as base_url, VramSampler() as vram:
+            client = ExtractClient(base_url, thinking=args.thinking, few_shot=args.few_shot, use_schema=not args.no_schema,
+                                   skills_mode=args.skills_mode, max_tokens=int(cfg["llm"]["max_tokens"]),
+                                   max_retries=int(cfg["llm"]["max_retries"]))
+            with open(out_path, "a", encoding="utf-8") as fh, ThreadPoolExecutor(max_workers=args.concurrency) as ex:
+                futs = {ex.submit(client.extract, job): job for job in todo}
+                for i, fut in enumerate(as_completed(futs), 1):
+                    job = futs[fut]
+                    rec = fut.result()
+                    with lock:
+                        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                        fh.flush()
+                        if args.synthetic:
+                            results.append(finalize_record(rec, job))
+                    if i % 20 == 0 or i == len(todo):
+                        el = time.time() - t_start
+                        log.info("进度 %d/%d  %.2f 条/s  预计剩余 %.1f 分钟", i, len(todo), i / max(el, 1e-6), (len(todo) - i) / max(i / el, 1e-6) / 60)
+            vram_samples = vram.samples
+
+    # 统一从 JSONL 原始记录重建结果（只后处理一次）；同一 job_id 保留最后一条 ok 记录
+    if not args.synthetic:
+        raw_by_id: dict[str, dict] = {}
+        if os.path.exists(out_path):
+            with open(out_path, encoding="utf-8") as fh:
+                for line in fh:
+                    try:
+                        r = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    if r.get("ok"):
+                        raw_by_id[str(r["job_id"])] = r
         job_by_id = {str(j["job_id"]): j for j in jobs}
-        results = [finalize_record(r, job_by_id.get(str(r["job_id"]), {})) for r in by_id.values() if str(r["job_id"]) in job_by_id]
+        results = [finalize_record(r, job_by_id.get(jid, {})) for jid, r in raw_by_id.items() if jid in job_by_id]
 
     rows = records_to_rows(results)
     df = pd.DataFrame(rows)
+    if len(df) and not args.synthetic and args.input:
+        # 合并岗位元数据（标题、岗位族规则、薪资、抽样权重等），方便后续分析与看板
+        meta = pd.read_parquet(abspath(args.input))
+        cols = [c for c in ["job_id", "title", "company_name", "location", "city_raw", "state_or_country",
+                            "role_family_rule", "seniority_title", "formatted_work_type", "remote_allowed",
+                            "min_salary", "med_salary", "max_salary", "pay_period", "normalized_salary",
+                            "posting_date", "sample_weight", "desc_len", "skills_desc"] if c in meta.columns]
+        meta = meta[cols].copy()
+        meta["job_id"] = meta["job_id"].astype(str)
+        df = df.merge(meta, on="job_id", how="left")
     total_min = (time.time() - t_start) / 60
     ok_rate = (df["ok"].mean() * 100) if len(df) else 0
     print(f"\n==== 抽取汇总 ====")
@@ -162,8 +173,8 @@ def main():
         print(f"平均耗时/条: {df['latency_ms'].mean() / 1000:.2f}s  p50: {df['latency_ms'].median() / 1000:.2f}s  "
               f"平均 token: prompt {df['prompt_tokens'].mean():.0f} / completion {df['completion_tokens'].mean():.0f}")
         print(f"无依据技能率: {df['unsupported_skills'].str.len().gt(0).mean() * 100:.1f}%（按条计）")
-    if vram.samples:
-        print(f"显存峰值: {max(vram.samples)} MiB")
+    if vram_samples:
+        print(f"显存峰值: {max(vram_samples)} MiB")
     cost_path = abspath(args.cost)
     df.drop(columns=["evidence"], errors="ignore").to_csv(cost_path, index=False, encoding="utf-8-sig")
     if args.parquet_out:
