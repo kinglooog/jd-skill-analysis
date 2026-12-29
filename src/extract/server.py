@@ -12,15 +12,16 @@ log = get_logger(__name__)
 class LlamaServer:
     """按配置启动 llama-server；若端口上已有一个健康的实例则直接复用。"""
 
-    def __init__(self, cfg: dict | None = None, n_parallel: int | None = None, use_gpu: bool | None = None):
+    def __init__(self, cfg: dict | None = None, n_parallel: int | None = None, use_gpu: bool | None = None,
+                 port: int | None = None, ctx_size: int | None = None):
         self.cfg = cfg or load_config()
         llm = self.cfg["llm"]
         self.server_exe = abspath(self.cfg["paths"]["llama_server"])
         self.gguf = abspath(llm["gguf"])
         self.host = llm["host"]
-        self.port = int(llm["port"])
+        self.port = int(port or llm["port"])
         self.np = int(n_parallel or llm["n_parallel"])
-        self.ctx_per_slot = int(llm["ctx_size"])
+        self.ctx_per_slot = int(ctx_size or llm["ctx_size"])
         if use_gpu is None:
             runtime_dir = os.path.dirname(self.server_exe)
             has_cuda = any(f.lower().startswith(("cublas", "cudart", "cudnn")) for f in os.listdir(runtime_dir)) if os.path.isdir(runtime_dir) else False

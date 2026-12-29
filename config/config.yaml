@@ -13,6 +13,7 @@ llm:
   gguf: models/Qwen3.5-0.8B-GGUF/Qwen3.5-0.8B-Q8_0.gguf
   host: 127.0.0.1
   port: 8080
+  rag_port: 8081          # RAG 个性化建议用的独立 llama-server 端口（避免与抽取冲突）
   n_gpu_layers: 99
   ctx_size: 2048          # 每个并行槽位的上下文；启动 llama-server 时传 -c = ctx_size * n_parallel（-c 是总上下文，会被槽位平分）
   n_parallel: 8           # llama-server 槽位数
