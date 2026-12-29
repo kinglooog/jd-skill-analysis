@@ -1,0 +1,11 @@
+{
+  "n_profiles": 50,
+  "rag_success": 39,
+  "fallback_rate": 0.22,
+  "rag_fact_consistent_rate": 0.78,
+  "rag_citation_valid_rate": 0.78,
+  "rag_avg_latency_s": 2.59,
+  "naive_fact_consistent_rate": 0.26,
+  "naive_fact_error_total": 78,
+  "rag_fact_error_total": 18
+}
