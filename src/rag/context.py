@@ -31,6 +31,10 @@ def build_context(profile: dict, stats: dict, similar_jds: list[dict]) -> dict:
     user_skills = list(profile.get("user_skills") or [])
     prof.append("已有技能=" + (", ".join(user_skills) if user_skills else "无"))
     lines.append("【用户画像】" + "；".join(prof))
+    if user_skills:
+        lines.append(f"注意：用户目前仅掌握这些技能：{', '.join(user_skills)}。CONTEXT 中出现的其他技能（市场高频技能、技能缺口、相似岗位要求等）用户尚未掌握，不能描述为已具备。")
+    else:
+        lines.append("注意：用户未填写已有技能，不能假设用户掌握任何技能。")
 
     n = stats.get("n_jobs", 0)
     lines.append(f"【市场统计（基于 {n} 条匹配岗位）】")
@@ -77,4 +81,4 @@ def build_context(profile: dict, stats: dict, similar_jds: list[dict]) -> dict:
             allowed_skills.append(s)
 
     return {"context": "\n".join(lines), "citations": cited_allowed, "allowed_skills": allowed_skills,
-            "salary_values": salary_values, "n_jobs": n}
+            "user_skills": user_skills, "salary_values": salary_values, "n_jobs": n}

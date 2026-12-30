@@ -39,6 +39,18 @@ def validate_advice(obj: dict, info: dict) -> tuple[bool, list[str]]:
         outside = sorted(mentioned - allowed_skills)
         if outside:
             errors.append(f"skills in advice outside context: {outside}")
+    # 不能把用户画像里没有的技能说成用户“已具备/已掌握/已有”
+    user_skills = set(info.get("user_skills") or [])
+    claim_re = re.compile(r"(?:您|你)(?:已经|已|目前)?(?:具备|掌握|拥有|会|精通|熟悉)|已具备|已有|已掌握|现有技能|现有的")
+    for sent in re.split(r"[。！？!?；;，,\n]", advice):
+        if not sent.strip() or not claim_re.search(sent):
+            continue
+        mentioned = keyword_hits(sent)
+        if not mentioned:
+            continue
+        outside = sorted(mentioned - user_skills)
+        if outside:
+            errors.append(f"claims user already has skills not in profile: {outside}")
     # 薪资数字必须与上下文的统计值一致（允许 2% 误差）
     sal_vals = info.get("salary_values") or []
     for num, unit in _SALARY_RE.findall(advice):
