@@ -1,111 +1,110 @@
 ﻿role_family,skill,n_yes,n_no,median_yes,median_no,premium,premium_pct
-Other,Finance,60,997,115000,67600,47400,70.1
+Other,Finance,60,977,115000,69430,45570,65.6
+Other,Project Management,73,964,105000,67600,37400,55.3
 Marketing / Sales / Finance,Finance,55,213,119246,77500,41746,53.9
 Marketing / Sales / Finance,Risk Management,68,200,111640,78000,33640,43.1
-Other,Project Management,77,980,95000,67415,27585,40.9
-Other,Leadership,244,813,90000,64000,26000,40.6
+Other,Leadership,241,796,90563,65000,25563,39.3
 Marketing / Sales / Finance,Accounting,66,202,106250,78520,27730,35.3
-Software Engineering,Go,31,551,165000,125000,40000,32.0
-Other,Risk Management,261,796,84800,65732,19068,29.0
+Software Engineering,Go,31,544,165000,125000,40000,32.0
 Marketing / Sales / Finance,Leadership,74,194,100000,77500,22500,29.0
-Data Analytics / BI,Leadership,141,482,113250,89440,23810,26.6
-Data Engineering,Leadership,38,149,173625,137500,36125,26.3
-Data Analytics / BI,Cybersecurity,41,582,120000,95000,25000,26.3
-Data Analytics / BI,Oracle,32,591,119800,95000,24800,26.1
-Other,Marketing,79,978,85000,67600,17400,25.7
-Data Analytics / BI,SQL,139,484,110000,90240,19760,21.9
-Software Engineering,React,45,537,150800,124866,25934,20.8
-Software Engineering,Docker,49,533,150000,125000,25000,20.0
-Software Engineering,Terraform,34,548,149646,125000,24646,19.7
-Software Engineering,GCP,30,552,148720,125000,23720,19.0
-Data Analytics / BI,Agile,76,547,110075,92500,17575,19.0
-Data Science / ML,Machine Learning,166,45,171525,145000,26525,18.3
-Software Engineering,TypeScript,30,552,147800,125000,22800,18.2
-Software Engineering,Linux,50,532,147380,125000,22380,17.9
-Software Engineering,Bash,38,544,147380,125000,22380,17.9
-Data Engineering,Machine Learning,35,152,163550,138800,24750,17.8
-Software Engineering,Kubernetes,49,533,146640,125000,21640,17.3
-Data Analytics / BI,Tableau,61,562,110000,94674,15326,16.2
-Software Engineering,C++,43,539,144708,125000,19708,15.8
-Data Analytics / BI,Software Testing,48,575,108680,95000,13680,14.4
-Data Analytics / BI,Python,66,557,108632,95000,13632,14.3
-Data Analytics / BI,R,37,586,107400,95000,12400,13.1
-Software Engineering,AWS,91,491,139500,123850,15650,12.6
-Software Engineering,Microservices,35,547,140400,125000,15400,12.3
-Data Analytics / BI,Data Visualization,80,543,105310,94250,11060,11.7
-Software Engineering,Azure,70,512,137344,125000,12344,9.9
-Data Science / ML,LLM,64,147,180950,165000,15950,9.7
-Data Science / ML,PyTorch,44,167,180025,165000,15025,9.1
-Other,Supply Chain,85,972,75000,69018,5982,8.7
-Software Engineering,Leadership,101,481,135500,124800,10700,8.6
-Software Engineering,Python,123,459,135200,124800,10400,8.3
-Software Engineering,Java,74,508,135200,125000,10200,8.2
-Software Engineering,CI/CD,63,519,135000,125000,10000,8.0
-Data Analytics / BI,Power BI,69,554,102500,95000,7500,7.9
-Software Engineering,C#,47,535,135000,125299,9701,7.7
-Software Engineering,JavaScript,68,514,133912,125000,8912,7.1
-Data Engineering,Snowflake,33,154,150000,140000,10000,7.1
-Data Science / ML,Leadership,71,140,178125,166550,11575,6.9
-Software Engineering,Network Engineering,36,546,133028,125000,8028,6.4
-Data Engineering,Data Modeling,58,129,145600,137500,8100,5.9
-Data Analytics / BI,Statistics,61,562,100000,95000,5000,5.3
-Data Science / ML,NLP,52,159,176150,167500,8650,5.2
-Data Analytics / BI,Project Management,102,521,99950,95000,4950,5.2
-Data Analytics / BI,Marketing,42,581,100232,96000,4232,4.4
-Data Engineering,AWS,62,125,144050,138800,5250,3.8
-Data Engineering,Azure,52,135,145300,140000,5300,3.8
-Data Science / ML,Deep Learning,48,163,173825,167818,6007,3.6
-Software Engineering,Git,60,522,129538,125150,4389,3.5
-Software Engineering,Sales,43,539,129000,125299,3701,3.0
-Data Analytics / BI,Sales,64,559,98700,96544,2156,2.2
-Data Analytics / BI,Risk Management,175,448,97682,96272,1410,1.5
-Data Engineering,Communication,59,128,141750,140200,1550,1.1
-Data Science / ML,TensorFlow,40,171,170000,168500,1500,0.9
-Data Engineering,Spark,45,142,140400,140200,200,0.1
-Data Science / ML,AWS,32,179,170000,170000,0,0.0
-Other,CRM,39,1018,70000,70000,0,0.0
-Other,Problem Solving,115,942,70000,70000,0,0.0
+Other,Risk Management,257,780,85000,66825,18175,27.2
+Data Analytics / BI,Oracle,31,585,120000,95305,24695,25.9
+Data Analytics / BI,Leadership,141,475,113250,90000,23250,25.8
+Data Analytics / BI,Cybersecurity,41,575,120000,95680,24320,25.4
+Data Engineering,Leadership,38,146,173625,138525,35100,25.3
+Other,Marketing,79,958,85000,69566,15434,22.2
+Software Engineering,React,44,531,151650,125000,26650,21.3
+Data Analytics / BI,SQL,138,478,110000,90860,19140,21.1
+Software Engineering,Terraform,33,542,150800,125000,25800,20.6
+Software Engineering,Docker,49,526,150000,125000,25000,20.0
+Software Engineering,Bash,37,538,149760,125000,24760,19.8
+Software Engineering,GCP,30,545,148720,125000,23720,19.0
+Software Engineering,Kubernetes,48,527,148200,125000,23200,18.6
+Software Engineering,Linux,50,525,147380,125000,22380,17.9
+Software Engineering,TypeScript,30,545,147800,125750,22050,17.5
+Data Analytics / BI,Agile,75,541,110150,94250,15900,16.9
+Data Engineering,Machine Learning,35,149,163550,140000,23550,16.8
+Data Analytics / BI,Tableau,61,555,110000,95000,15000,15.8
+Software Engineering,C++,43,532,144708,125000,19708,15.8
+Data Analytics / BI,Python,65,551,109104,95000,14104,14.8
+Data Analytics / BI,Software Testing,48,568,108680,95000,13680,14.4
+Data Science / ML,Machine Learning,166,44,171525,150250,21275,14.2
+Software Engineering,AWS,89,486,140400,124800,15600,12.5
+Software Engineering,Microservices,34,541,141138,125750,15388,12.2
+Data Analytics / BI,R,37,579,107400,96000,11400,11.9
+Data Analytics / BI,Data Visualization,80,536,105310,95000,10310,10.9
+Software Engineering,Azure,70,505,137344,125000,12344,9.9
+Other,Supply Chain,84,953,76825,70000,6825,9.8
+Data Science / ML,LLM,64,146,180950,165700,15250,9.2
+Data Engineering,Snowflake,32,152,153000,140200,12800,9.1
+Software Engineering,CI/CD,62,513,136050,125000,11050,8.8
+Data Science / ML,PyTorch,44,166,180025,165500,14525,8.8
+Software Engineering,Leadership,100,475,135750,124866,10884,8.7
+Software Engineering,Python,122,453,135394,124800,10594,8.5
+Software Engineering,Java,73,502,135200,125000,10200,8.2
+Data Analytics / BI,Power BI,69,547,102500,95305,7195,7.5
+Software Engineering,JavaScript,68,507,133912,125000,8912,7.1
+Data Science / ML,Leadership,71,139,178125,166700,11425,6.9
+Software Engineering,C#,47,528,135000,127500,7500,5.9
+Data Analytics / BI,Project Management,102,514,99950,95152,4798,5.0
+Data Analytics / BI,Statistics,60,556,100232,95492,4740,5.0
+Software Engineering,Network Engineering,36,539,133028,126880,6148,4.8
+Data Science / ML,NLP,52,158,176150,168400,7750,4.6
+Data Engineering,Data Modeling,58,126,145600,139400,6200,4.4
+Data Engineering,AWS,61,123,145600,140000,5600,4.0
+Data Analytics / BI,Marketing,41,575,100464,96720,3744,3.9
+Data Engineering,Azure,51,133,145600,140400,5200,3.7
+Data Science / ML,Deep Learning,48,162,173825,168159,5666,3.4
+Software Engineering,Git,59,516,130000,127190,2810,2.2
+Data Analytics / BI,Sales,64,552,98700,97286,1414,1.5
+Data Engineering,Spark,43,141,142500,140400,2100,1.5
+Software Engineering,Sales,43,532,129000,127500,1500,1.2
+Data Analytics / BI,Risk Management,174,442,97866,96896,970,1.0
+Data Engineering,Communication,59,125,141750,140400,1350,1.0
+Data Science / ML,TensorFlow,40,170,170000,169250,750,0.4
+Other,CRM,39,998,70000,70000,0,0.0
+Other,Problem Solving,113,924,70000,70000,0,0.0
+Data Science / ML,AWS,32,178,170000,170000,0,0.0
 Marketing / Sales / Finance,CRM,44,224,82250,82500,-250,-0.3
-Data Engineering,Databricks,30,157,140000,140400,-400,-0.3
-Data Engineering,ETL,102,85,139275,140400,-1125,-0.8
+Other,Communication,439,598,70000,70803,-803,-1.1
 Marketing / Sales / Finance,Marketing,90,178,81600,82500,-900,-1.1
-Data Engineering,Data Warehousing,55,132,138500,140400,-1900,-1.4
+Data Engineering,ETL,100,84,140000,142150,-2150,-1.5
 Marketing / Sales / Finance,Excel,48,220,81250,82500,-1250,-1.5
-Data Analytics / BI,Healthcare,148,475,95840,97500,-1660,-1.7
-Data Science / ML,Statistics,82,129,167100,170000,-2900,-1.7
-Software Engineering,.NET,30,552,125000,127500,-2500,-2.0
-Software Engineering,Healthcare,118,464,125000,127500,-2500,-2.0
-Software Engineering,Risk Management,106,476,124933,127500,-2567,-2.0
-Software Engineering,HTML/CSS,43,539,124800,127500,-2700,-2.1
-Software Engineering,Agile,91,491,124800,127500,-2700,-2.1
-Software Engineering,SQL,88,494,124800,127500,-2700,-2.1
-Data Science / ML,R,51,160,166400,170450,-4050,-2.4
-Data Analytics / BI,Communication,273,350,95000,97286,-2286,-2.4
-Data Science / ML,Communication,74,137,166400,170900,-4500,-2.6
-Data Analytics / BI,Finance,113,510,94348,97286,-2939,-3.0
-Data Engineering,Agile,36,151,135738,140400,-4662,-3.3
-Data Science / ML,Healthcare,42,169,164300,170000,-5700,-3.4
-Other,Communication,451,606,67600,70125,-2525,-3.6
-Data Engineering,Python,94,93,139400,145600,-6200,-4.3
-Data Science / ML,Python,115,96,167500,176280,-8780,-5.0
-Other,Accounting,90,967,66298,70000,-3702,-5.3
-Data Analytics / BI,SAP,49,574,91500,96720,-5220,-5.4
+Data Analytics / BI,Healthcare,148,468,95840,97500,-1660,-1.7
+Software Engineering,.NET,30,545,125000,127500,-2500,-2.0
+Data Science / ML,Statistics,82,128,167100,170450,-3350,-2.0
+Software Engineering,Risk Management,105,470,125000,127710,-2710,-2.1
+Software Engineering,SQL,87,488,124800,127525,-2725,-2.1
+Software Engineering,Agile,91,484,124800,127500,-2700,-2.1
+Software Engineering,HTML/CSS,43,532,124800,127500,-2700,-2.1
+Data Engineering,Data Warehousing,55,129,138500,141750,-3250,-2.3
+Data Science / ML,R,50,160,166550,170450,-3900,-2.3
+Data Analytics / BI,Communication,271,345,95305,97500,-2195,-2.3
+Software Engineering,Healthcare,118,457,125000,127920,-2920,-2.3
+Data Science / ML,Communication,74,136,166400,170900,-4500,-2.6
+Data Analytics / BI,Finance,111,505,95000,97682,-2682,-2.7
+Data Analytics / BI,SAP,48,568,94286,97500,-3214,-3.3
+Data Science / ML,Healthcare,42,168,164300,170000,-5700,-3.4
+Data Engineering,Python,93,91,140000,145600,-5600,-3.8
+Data Engineering,Agile,36,148,135738,141075,-5338,-3.8
+Other,Excel,138,899,67600,70720,-3120,-4.4
+Data Science / ML,Python,114,96,167975,176280,-8305,-4.7
+Other,Accounting,89,948,66650,70000,-3350,-4.8
+Data Science / ML,SQL,45,165,162200,170900,-8700,-5.1
+Other,Sales,151,886,67000,70720,-3720,-5.3
 Marketing / Sales / Finance,Communication,130,138,80000,84775,-4775,-5.6
-Other,Sales,153,904,66000,70000,-4000,-5.7
-Other,Excel,142,915,65722,70000,-4278,-6.1
-Data Engineering,SQL,111,76,138800,148750,-9950,-6.7
-Data Science / ML,SQL,46,165,158600,170900,-12300,-7.2
+Data Engineering,SQL,108,76,140000,148750,-8750,-5.9
 Marketing / Sales / Finance,Healthcare,69,199,78000,84500,-6500,-7.7
-Data Analytics / BI,Problem Solving,103,520,90000,97500,-7500,-7.7
-Data Analytics / BI,Accounting,90,533,89375,97500,-8125,-8.3
-Data Analytics / BI,Supply Chain,46,577,87994,96720,-8726,-9.0
-Other,Healthcare,436,621,65000,72000,-7000,-9.7
-Software Engineering,Test Automation,41,541,115000,127500,-12500,-9.8
-Data Analytics / BI,Excel,192,431,88975,100000,-11025,-11.0
-Software Engineering,Problem Solving,115,467,113800,129076,-15276,-11.8
-Software Engineering,Communication,225,357,114550,131500,-16950,-12.9
-Software Engineering,Project Management,45,537,110250,127500,-17250,-13.5
-Software Engineering,Software Testing,67,515,107120,128960,-21840,-16.9
-Other,Product Management,73,984,56469,70000,-13531,-19.3
+Data Analytics / BI,Problem Solving,101,515,90000,97760,-7760,-7.9
+Data Analytics / BI,Accounting,89,527,90000,97975,-7975,-8.1
+Other,Healthcare,427,610,66500,72775,-6275,-8.6
+Data Analytics / BI,Supply Chain,46,570,87994,97500,-9506,-9.7
+Software Engineering,Test Automation,41,534,115000,127525,-12525,-9.8
+Data Analytics / BI,Excel,190,426,89320,100100,-10780,-10.8
+Software Engineering,Problem Solving,114,461,114100,130000,-15900,-12.2
+Software Engineering,Project Management,44,531,110875,127550,-16675,-13.1
+Software Engineering,Communication,220,355,115000,132450,-17450,-13.2
+Software Engineering,Software Testing,66,509,108129,129000,-20871,-16.2
+Other,Product Management,71,966,56469,70803,-14334,-20.2
 Marketing / Sales / Finance,Sales,160,108,76238,96000,-19762,-20.6
-Software Engineering,Excel,43,539,90000,129000,-39000,-30.2
+Software Engineering,Excel,41,534,91000,129500,-38500,-29.7

@@ -18,7 +18,12 @@ def load_extracted(cfg: dict, path: str | None = None) -> pd.DataFrame:
     df["role_family_rule"] = df["role_family_rule"].fillna("Other")
     df["sample_weight"] = pd.to_numeric(df.get("sample_weight"), errors="coerce").fillna(1.0)
     df["skills_list"] = df["skills"].fillna("").map(lambda s: [x.strip() for x in str(s).split(";") if x.strip()])
-    df["salary"] = pd.to_numeric(df.get("normalized_salary"), errors="coerce")
+    # 薪资清洗：normalized_salary 是数据集按年薪折算的字段，但存在明显脏数据：
+    #  1 条 47,179,392（时薪误乘），39 条把时薪（如 80）当成 "YEARLY" 存进 normalized_salary
+    # 只保留 10,000–1,000,000 美元/年的记录参与薪资分析
+    salary_raw = pd.to_numeric(df.get("normalized_salary"), errors="coerce")
+    df["salary"] = salary_raw.where((salary_raw >= 10_000) & (salary_raw <= 1_000_000))
+    df["salary_raw"] = salary_raw
     df["city_clean"] = df["city_raw"].fillna("").astype(str).str.strip()
     bad_city = df["city_clean"].str.lower().isin({"united states", "us", "usa", "u.s.", "remote", "anywhere", "n/a", "nationwide"})
     df.loc[bad_city, "city_clean"] = ""

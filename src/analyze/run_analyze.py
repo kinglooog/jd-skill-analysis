@@ -30,10 +30,12 @@ def write_summary(df, tables, cfg) -> str:
     out_dir = os.path.join(abspath(cfg["paths"]["outputs"]), "tables")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "analysis_summary.md")
+    raw_n = int(df["salary_raw"].notna().sum()) if "salary_raw" in df else 0
+    dropped_n = raw_n - int(df["salary"].notna().sum())
     lines = ["# 分析结果摘要", "", f"- 生成时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
              f"- 岗位数：{len(df)}（抽取成功 {int(df['ok'].sum()) if 'ok' in df else len(df)}）",
              f"- 平均每条技能数：{df['n_skills'].mean():.2f}" if "n_skills" in df else "",
-             f"- 薪资覆盖率（normalized_salary）：{df['salary'].notna().mean():.1%}", "",
+             f"- 薪资覆盖率（清洗后）：{df['salary'].notna().mean():.1%}（原始 {raw_n} 条 → 清洗后 {int(df['salary'].notna().sum())} 条，剔除异常 {dropped_n} 条：<1 万或 >100 万美元/年）", "",
              "## 岗位族分布（规则映射）", "", "| 岗位族 | 岗位数 | 占比 |", "|---|---|---|"]
     vc = df["role_family_rule"].value_counts()
     for r, n in vc.items():
