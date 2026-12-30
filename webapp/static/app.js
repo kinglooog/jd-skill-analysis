@@ -95,8 +95,22 @@ function barTrace(labels, values, opts) {
     hovertemplate: (opts && opts.hover) || '%{y}<br>%{x}<extra></extra>',
   }, opts && opts.extra ? opts.extra : {});
 }
+function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function hexToRgba(h, a) { const [r, g, b] = hexToRgb(h); return `rgba(${r},${g},${b},${a})`; }
+function mixColor(a, b, t) {
+  const A = hexToRgb(a), B = hexToRgb(b);
+  const c = A.map((v, i) => Math.round(v + (B[i] - v) * t));
+  return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+}
+function valueColors(values, light = '#C7DFD6', deep = '#0B5D4B') {
+  const mn = Math.min(...values), mx = Math.max(...values);
+  return values.map((v) => mixColor(light, deep, mx === mn ? 0.75 : (v - mn) / (mx - mn)));
+}
+function tagList(items, max = 8, goldFirst = false) {
+  return (items || []).slice(0, max).map((s, i) => `<span class="tag${goldFirst && i === 0 ? ' tag-gold' : ''}">${esc(s)}</span>`).join('') || '<span class="sub">—</span>';
+}
 function metricBand(items) {
-  return '<div class="metric-band">' + items.map(([label, value, sub]) =>
+  return `<div class="metric-band cols-${items.length}">` + items.map(([label, value, sub]) =>
     `<div class="stat"><div class="stat-label">${esc(label)}</div><div class="stat-value">${esc(value)}</div>` +
     (sub ? `<div class="stat-sub">${esc(sub)}</div>` : '') + '</div>').join('') + '</div>';
 }
@@ -104,7 +118,7 @@ function tableFromRows(rows, maxRows) {
   if (!rows || !rows.length) return '<p class="caption">暂无数据</p>';
   const shown = maxRows ? rows.slice(0, maxRows) : rows;
   const keys = Object.keys(shown[0]);
-  return '<div class="table-scroll"><table><thead><tr>' + keys.map((k) => `<th>${esc(k)}</th>`).join('') +
+  return '<div class="table-scroll"><table class="data-table"><thead><tr>' + keys.map((k) => `<th>${esc(k)}</th>`).join('') +
     '</tr></thead><tbody>' + shown.map((r) => '<tr>' + keys.map((k) => `<td>${esc(r[k] ?? '')}</td>`).join('') + '</tr>').join('') +
     '</tbody></table></div>';
 }
@@ -306,8 +320,11 @@ function renderResult(res) {
   html += `<section class="panel span-4">
     <div class="panel-head"><h3>常见技能组合</h3><span class="panel-meta">同时出现比例</span></div>`;
   if (combos.length) {
+    const maxSup = Math.max(...combos.map((c) => c.support)) || 1;
     html += '<table class="data-table"><thead><tr><th>技能组合</th><th style="text-align:right">同时出现</th><th style="text-align:right">岗位数</th></tr></thead><tbody>' +
-      combos.map((c) => `<tr><td>${esc(c.skill_a)} + ${esc(c.skill_b)}</td><td class="num" style="text-align:right">${(c.support * 100).toFixed(1)}%</td><td class="num" style="text-align:right">${fmtInt(c.jd_count)}</td></tr>`).join('') +
+      combos.map((c) => `<tr><td><span class="cell-title">${esc(c.skill_a)}</span> <span class="sub">+</span> ${esc(c.skill_b)}</td>` +
+        `<td class="num"><div class="tbar"><span class="tbar-track"><span class="tbar-fill" style="width:${Math.round(c.support / maxSup * 100)}%"></span></span><span>${(c.support * 100).toFixed(1)}%</span></div></td>` +
+        `<td class="num" style="text-align:right">${fmtInt(c.jd_count)}</td></tr>`).join('') +
       '</tbody></table><p class="caption">两技能被同一岗位同时要求的比例（≥ 5% 才显示），可作为学习组合参考。</p>';
   } else {
     html += '<p class="gap-hint">样本较少，未发现明显技能组合（同时出现比例 ≥ 5%）。</p>';
@@ -318,9 +335,10 @@ function renderResult(res) {
     <div class="panel-head"><h3>相似真实岗位</h3><span class="panel-meta">bge-small + Chroma 向量检索 Top-5</span></div>`;
   if (similar.length) {
     html += '<table class="data-table"><thead><tr><th>职位</th><th>公司</th><th>城市</th><th>要求技能</th><th style="text-align:right">相似度</th></tr></thead><tbody>' +
-      similar.map((s) => `<tr><td>${esc(s.title)}</td><td class="sub">${esc(s.company || '—')}</td><td class="sub">${esc(s.city || '—')}</td>` +
-        `<td class="skills-cell">${esc((s.skills || []).slice(0, 6).join(', ') || '—')}</td>` +
-        `<td><div class="sim-cell"><span class="sim-meter"><i style="width:${Math.round(s.similarity * 100)}%"></i></span><span class="sim-num">${Number(s.similarity).toFixed(2)}</span></div></td></tr>`).join('') +
+      similar.map((s) => `<tr><td><span class="cell-title">${esc(s.title)}</span></td><td class="sub" style="white-space:nowrap">${esc(s.company || '—')}</td>` +
+        `<td class="sub" style="white-space:nowrap">${esc(s.city || '—')}</td>` +
+        `<td class="skills-cell">${tagList(s.skills, 6)}</td>` +
+        `<td style="text-align:right"><div class="sim-cell" style="justify-content:flex-end"><span class="sim-meter"><i style="width:${Math.round(s.similarity * 100)}%"></i></span><span class="sim-num">${Number(s.similarity).toFixed(2)}</span></div></td></tr>`).join('') +
       '</tbody></table><p class="caption">在 1 万条 JD 中按余弦相似度检索；相似度越高越贴近你的画像。</p>';
   } else {
     html += '<p class="gap-hint">未检索到相似岗位。</p>';
@@ -347,12 +365,13 @@ function renderResult(res) {
     Plotly.newPlot('chart-result-skills', [{
       type: 'bar', orientation: 'h', y: top.map((x) => x.skill), x: vals,
       text: vals.map((v) => v.toFixed(1) + '%'), textposition: 'outside', cliponaxis: false,
-      marker: { color: COLORS.forest },
+      marker: { color: valueColors(vals) },
       textfont: { size: 11, color: COLORS.muted },
       hovertemplate: '%{y}　岗位占比 %{x:.1f}%<extra></extra>',
     }], baseLayout({
+      barcornerradius: 5,
       height: 360, margin: { l: Math.min(190, Math.max(...top.map((x) => x.skill.length)) * 11 + 18), r: 48, t: 6, b: 26 },
-      xaxis: { range: [0, Math.max(...vals) * 1.22], title: { text: '岗位占比（%）', font: { size: 11, color: COLORS.muted } }, gridcolor: '#E4E8E4', zeroline: false },
+      xaxis: { range: [0, Math.max(...vals) * 1.22], title: { text: '岗位占比（%）', font: { size: 11, color: COLORS.muted } }, gridcolor: '#EDF1ED', zeroline: false },
       yaxis: { gridcolor: 'transparent', tickfont: { size: 12, color: COLORS.ink } },
     }), PLOT_CFG);
   }
@@ -455,6 +474,8 @@ async function loadDashboard(page) {
   }
 }
 
+const ROLE_COLORS = ['#0B5D4B', '#1B7360', '#3B8C78', '#63A594', '#8BBFAF', '#A9822E', '#7D8E6E', '#5E6E65'];
+
 function renderOverview(d) {
   const s = d.summary;
   let html = metricBand([
@@ -465,9 +486,21 @@ function renderOverview(d) {
     ['远程标记', (s.remote_coverage * 100).toFixed(1) + '%', '原文明确写出 remote / hybrid / onsite 的比例'],
   ]);
   html += '<div class="guide">数据为<b>全行业</b>招聘 JD（含医疗、销售、行政等），技术 / 数据岗约占 10%。抽样采用<b>不等比例分层</b>：Data Engineering、Data Science / ML 全取，Software Engineering、Data Analytics / BI 各 2,000 条，其余按人口比例分配，并带 <code>sample_weight</code> 还原市场占比。岗位族为标题规则映射的 8 类。</div>';
-  html += `<div class="figure-block"><h2>岗位族分布</h2><div class="figure-meta">标题规则映射 · 共 ${fmtInt(s.n_jobs)} 个岗位</div><div id="chart-dash" class="chart" style="height:340px"></div>` +
-    '<p class="caption">8 类：Software Engineering / Data Engineering / Data Science / ML / Data Analytics / BI / Product / Project / Design / Marketing / Sales / Finance / Other。0.8B 模型判岗位族准确率仅 0.325，分析统一使用标题规则映射（0.650）。</p></div>';
-  html += '<details class="audit"><summary>数据清洗、抽样与去重审计</summary>';
+  if (d.pipeline && d.pipeline.length) {
+    const maxN = Math.max(...d.pipeline.map((p) => p.n));
+    html += '<div class="figure-block"><h2>数据管道</h2><div class="figure-meta">从原始 JD 到结构化结果的五个阶段 · 条形按对数比例，右侧为各阶段记录数</div><div class="pipeline">' +
+      d.pipeline.map((p, i) => {
+        const w = 14 + 86 * Math.log10(Math.max(p.n, 10)) / Math.log10(Math.max(maxN, 10));
+        const prev = i ? d.pipeline[i - 1].n : null;
+        const delta = prev ? `保留 ${(p.n / prev * 100).toFixed(1)}%` : '原始数据';
+        return `<div class="pipe-row"><div class="pipe-stage">${esc(p.stage)}</div>` +
+          `<div class="pipe-bar-wrap"><div class="pipe-bar" style="width:${w.toFixed(1)}%"></div></div>` +
+          `<div class="pipe-num">${fmtInt(p.n)}</div><div class="pipe-note">${esc(p.note)} · ${delta}</div></div>`;
+      }).join('') + '</div></div>';
+  }
+  html += `<div class="figure-block"><h2>岗位族分布</h2><div class="figure-meta">标题规则映射 · 共 ${fmtInt(s.n_jobs)} 个岗位</div><div id="chart-dash" class="chart" style="height:380px"></div>` +
+    '<p class="caption">0.8B 模型判岗位族准确率仅 0.325，分析统一使用标题规则映射（0.650）；岗位族为 8 类：Software Engineering / Data Engineering / Data Science / ML / Data Analytics / BI / Product / Project / Design / Marketing / Sales / Finance / Other。</p></div>';
+  html += '<div class="figure-block"><details class="audit" style="margin:0;border:0;padding:0"><summary>数据清洗、抽样与去重审计</summary>';
   const audits = d.audits || {};
   const blocks = [
     ['清洗审计', '123,849 条原始 JD 清洗到 110,571 条；完全重复（10.3%）是最主要删除项', audits.cleaning],
@@ -477,17 +510,22 @@ function renderOverview(d) {
   blocks.forEach(([title, desc, rows]) => {
     html += `<h4>${title} — ${desc}</h4>` + tableFromRows(rows);
   });
-  html += '</details>';
+  html += '</details></div>';
   $('dash-body').innerHTML = html;
+
+  const roles = (d.role_counts || []).slice().sort((a, b) => b.count - a.count);
+  const rev = roles.slice().reverse();
+  const vals = rev.map((r) => r.count);
   Plotly.newPlot('chart-dash', [{
-    type: 'bar', x: d.role_counts.map((r) => r.role), y: d.role_counts.map((r) => r.count),
-    text: d.role_counts.map((r) => fmtInt(r.count)), textposition: 'outside', cliponaxis: false,
-    marker: { color: COLORS.forest }, textfont: { size: 11, color: COLORS.muted },
-    hovertemplate: '%{x}<br>岗位数 %{y:,}<extra></extra>',
+    type: 'bar', orientation: 'h', y: rev.map((r) => r.role), x: vals,
+    text: rev.map((r) => `${fmtInt(r.count)}（${r.share}%）`), textposition: 'outside', cliponaxis: false,
+    marker: { color: valueColors(vals) }, textfont: { size: 11, color: COLORS.muted },
+    hovertemplate: '%{y}<br>岗位数 %{x:,}<extra></extra>',
   }], baseLayout({
-    height: 340, margin: { l: 8, r: 16, t: 8, b: 76 },
-    xaxis: { tickangle: -18, gridcolor: 'transparent' },
-    yaxis: { range: [0, Math.max(...d.role_counts.map((r) => r.count)) * 1.15], gridcolor: '#E4E8E4' },
+    barcornerradius: 5, height: 380,
+    margin: { l: Math.min(230, Math.max(...roles.map((r) => r.role.length)) * 8.4 + 18), r: 96, t: 6, b: 26 },
+    xaxis: { range: [0, Math.max(...vals) * 1.38], title: { text: '岗位数', font: { size: 11, color: COLORS.muted } }, gridcolor: '#EDF1ED', zeroline: false },
+    yaxis: { gridcolor: 'transparent', tickfont: { size: 12, color: COLORS.ink } },
   }), PLOT_CFG);
 }
 
@@ -497,40 +535,59 @@ function renderSkills(d) {
     return;
   }
   const top = d.top || [];
-  let html = '';
-  html += '<div class="figure-block"><h2>技能需求 Top 20</h2><div class="figure-meta">基于当前筛选的 ' + fmtInt(d.n) + ' 个岗位 · 未加权岗位占比</div><div id="chart-dash" class="chart" style="height:' + Math.max(380, top.length * 26 + 40) + 'px"></div>' +
+  const sm = d.summary || {};
+  let html = metricBand([
+    ['筛选岗位', fmtInt(d.n), '满足当前筛选条件的岗位数'],
+    ['平均技能 / 条', Number(sm.avg_skills || 0).toFixed(2), '每条 JD 抽出的规范技能数'],
+    ['最高频技能', sm.top_skill ? sm.top_skill.skill : '—', sm.top_skill ? `${sm.top_skill.share.toFixed(1)}% 的岗位要求` : ''],
+    ['出现过的技能', fmtInt(sm.n_skills_covered), '至少被 1 个岗位要求'],
+  ]);
+  html += '<div class="figure-block"><h2>技能需求 Top 20</h2><div class="figure-meta">基于当前筛选的 ' + fmtInt(d.n) + ' 个岗位 · 未加权岗位占比</div><div id="chart-dash" class="chart" style="height:' + Math.max(400, top.length * 27 + 40) + 'px"></div>' +
     '<p class="caption">百分比越高表示该技能在该条件下越通用。</p></div>';
   if (d.heatmap && d.heatmap.roles && d.heatmap.roles.length) {
-    html += '<div class="figure-block"><h2>技能 × 岗位族 渗透率</h2><div class="figure-meta">单位：%；仅展示岗位数 ≥ 30 的岗位族</div><div id="chart-heatmap" class="chart" style="height:' + Math.max(380, 110 + d.heatmap.roles.length * 42) + 'px"></div>' +
+    html += '<div class="figure-block"><h2>技能 × 岗位族 渗透率</h2><div class="figure-meta">单位：%；仅展示岗位数 ≥ 30 的岗位族</div><div id="chart-heatmap" class="chart" style="height:' + Math.max(400, 120 + d.heatmap.roles.length * 44) + 'px"></div>' +
       '<p class="caption">颜色越深、数字越大，表示该岗位族越常要求该技能。</p></div>';
   } else {
     html += '<div class="empty-state"><strong>岗位族样本不足</strong>当前筛选下没有岗位数 ≥ 30 的岗位族，无法绘制热力图。</div>';
   }
-  html += '<details class="audit"><summary>查看完整 Top 20 数据表</summary>' + tableFromRows(top) + '</details>';
+  if (top.length) {
+    const maxShare = Math.max(...top.map((x) => x.share)) || 1;
+    html += '<div class="figure-block"><details class="audit" style="margin:0;border:0;padding:0"><summary>查看完整 Top 20 数据表</summary>' +
+      '<table class="data-table" style="margin-top:12px"><thead><tr><th>排名</th><th>技能</th><th>类别</th><th style="text-align:right">岗位占比</th><th style="text-align:right">岗位数</th></tr></thead><tbody>' +
+      top.map((x, i) => `<tr><td class="num sub">${String(i + 1).padStart(2, '0')}</td><td><span class="cell-title">${esc(x.skill)}</span></td>` +
+        `<td><span class="tag">${esc(x.category || '')}</span></td>` +
+        `<td class="num"><div class="tbar"><span class="tbar-track"><span class="tbar-fill" style="width:${Math.round(x.share / maxShare * 100)}%"></span></span><span>${x.share.toFixed(1)}%</span></div></td>` +
+        `<td class="num" style="text-align:right">${fmtInt(x.jd_count)}</td></tr>`).join('') +
+      '</tbody></table></details></div>';
+  }
   $('dash-body').innerHTML = html;
+
   const rev = top.slice().reverse();
+  const vals = rev.map((x) => x.share);
   Plotly.newPlot('chart-dash', [{
-    type: 'bar', orientation: 'h', y: rev.map((x) => x.skill), x: rev.map((x) => x.share),
+    type: 'bar', orientation: 'h', y: rev.map((x) => x.skill), x: vals,
     text: rev.map((x) => x.share.toFixed(1) + '%'), textposition: 'outside', cliponaxis: false,
-    marker: { color: COLORS.forest }, textfont: { size: 11, color: COLORS.muted },
+    marker: { color: valueColors(vals) }, textfont: { size: 11, color: COLORS.muted },
     hovertemplate: '%{y}　岗位占比 %{x:.1f}%<extra></extra>',
   }], baseLayout({
-    height: Math.max(380, top.length * 26 + 40), margin: { l: Math.min(190, Math.max(...top.map((x) => x.skill.length)) * 11 + 18), r: 50, t: 6, b: 26 },
-    xaxis: { range: [0, Math.max(...top.map((x) => x.share)) * 1.2], title: { text: '岗位占比（%）', font: { size: 11, color: COLORS.muted } } },
+    barcornerradius: 5, height: Math.max(400, top.length * 27 + 40),
+    margin: { l: Math.min(190, Math.max(...top.map((x) => x.skill.length)) * 11 + 18), r: 52, t: 6, b: 26 },
+    xaxis: { range: [0, Math.max(...top.map((x) => x.share)) * 1.22], title: { text: '岗位占比（%）', font: { size: 11, color: COLORS.muted } }, gridcolor: '#EDF1ED', zeroline: false },
     yaxis: { gridcolor: 'transparent', tickfont: { size: 12, color: COLORS.ink } },
   }), PLOT_CFG);
+
   if (d.heatmap && d.heatmap.roles && d.heatmap.roles.length) {
     const hm = d.heatmap;
     Plotly.newPlot('chart-heatmap', [{
       type: 'heatmap', z: hm.values, x: hm.roles, y: hm.skills,
-      texttemplate: '%{z:.0f}', textfont: { size: 11 },
-      colorscale: [[0, '#F1F3EF'], [0.22, '#DCE9E2'], [0.55, '#8DB7A7'], [0.82, '#2C7E68'], [1, '#0B5D4B']],
-      colorbar: { thickness: 10, outlinewidth: 0, tickfont: { size: 10, color: COLORS.muted } },
+      texttemplate: '%{z:.0f}', textfont: { size: 11, color: '#10251E' }, xgap: 2, ygap: 2,
+      colorscale: [[0, '#F7F9F6'], [0.25, '#E2EFEA'], [0.5, '#BFDDD3'], [0.75, '#8CBFAF'], [1, '#4E9B86']],
+      colorbar: { thickness: 8, outlinewidth: 0, tickfont: { size: 10, color: COLORS.muted } },
       hovertemplate: '%{y} · %{x}<br>渗透率 %{z:.1f}%<extra></extra>',
     }], baseLayout({
-      height: Math.max(380, 110 + hm.roles.length * 42), margin: { l: 8, r: 16, t: 6, b: 90 },
-      xaxis: { tickangle: -22, gridcolor: 'transparent' },
-      yaxis: { autorange: 'reversed', gridcolor: 'transparent', tickfont: { size: 11, color: COLORS.ink } },
+      height: Math.max(400, 120 + hm.roles.length * 44), margin: { l: 8, r: 16, t: 6, b: 96 },
+      xaxis: { tickangle: -22, gridcolor: 'transparent', tickfont: { size: 11, color: COLORS.ink2 } },
+      yaxis: { autorange: 'reversed', gridcolor: 'transparent', tickfont: { size: 11.5, color: COLORS.ink } },
     }), PLOT_CFG);
   }
 }
@@ -541,25 +598,61 @@ function renderCooccur(d) {
     return;
   }
   let html = '';
-  html += '<div class="figure-block"><h2>技能对 Top 30</h2><div class="figure-meta">按 lift 降序 · 基于当前筛选的 ' + fmtInt(d.n) + ' 个岗位</div>';
   if (d.pairs && d.pairs.length) {
-    html += '<div class="table-scroll"><table><thead><tr><th>技能 A</th><th>技能 B</th><th style="text-align:right">支持度 %</th><th style="text-align:right">lift</th><th style="text-align:right">岗位数</th></tr></thead><tbody>' +
-      d.pairs.map((r) => `<tr><td>${esc(r.a)}</td><td>${esc(r.b)}</td><td class="num" style="text-align:right">${r.support.toFixed(2)}</td><td class="num" style="text-align:right">${r.lift.toFixed(2)}</td><td class="num" style="text-align:right">${fmtInt(r.count)}</td></tr>`).join('') +
-      '</tbody></table></div><p class="caption">lift 越高，说明两技能越倾向于被同一岗位同时要求；支持度 = 同时出现的岗位比例。</p>';
+    html += '<div class="figure-block"><h2>技能对关系图</h2><div class="figure-meta">横轴：支持度（同时出现比例）· 纵轴：lift（提升度）· 气泡大小：岗位数 · 基于当前筛选的 ' + fmtInt(d.n) + ' 个岗位</div>' +
+      '<div id="chart-bubble" class="chart" style="height:380px"></div><p class="caption">越靠右上，两技能越常一起出现且关联越强；图中标注了 lift 最高的 8 个组合。</p></div>';
+  }
+  html += '<div class="figure-block"><h2>技能对 Top 30</h2><div class="figure-meta">按 lift 降序 · 支持度与 lift 用条形长度对比</div>';
+  if (d.pairs && d.pairs.length) {
+    const maxSup = Math.max(...d.pairs.map((r) => r.support)) || 1;
+    const maxLift = Math.max(...d.pairs.map((r) => r.lift)) || 1;
+    html += '<table class="data-table"><thead><tr><th>技能组合</th><th style="text-align:right">支持度</th><th style="text-align:right">lift</th><th style="text-align:right">岗位数</th></tr></thead><tbody>' +
+      d.pairs.map((r) => `<tr><td><span class="cell-title">${esc(r.a)}</span> <span class="sub">+</span> ${esc(r.b)}</td>` +
+        `<td class="num"><div class="tbar"><span class="tbar-track"><span class="tbar-fill" style="width:${Math.max(3, Math.round(r.support / maxSup * 100))}%"></span></span><span>${r.support.toFixed(2)}%</span></div></td>` +
+        `<td class="num"><div class="tbar"><span class="tbar-track"><span class="tbar-fill alt" style="width:${Math.max(3, Math.round(r.lift / maxLift * 100))}%"></span></span><span>${r.lift.toFixed(2)}</span></div></td>` +
+        `<td class="num" style="text-align:right">${fmtInt(r.count)}</td></tr>`).join('') +
+      '</tbody></table><p class="caption">lift 越高，说明两技能越倾向于被同一岗位同时要求；支持度 = 同时出现的岗位比例。</p>';
   } else {
     html += '<p class="caption">当前筛选下没有满足条件的技能对（支持度 ≥ 1%）。</p>';
   }
   html += '</div>';
+
   html += '<div class="figure-block"><h2>技能三元组 Top 15</h2><div class="figure-meta">按支持度降序 · 仅在前 25 个高频技能中搜索</div>';
   if (d.triples && d.triples.length) {
-    html += '<div class="table-scroll"><table><thead><tr><th>技能 A</th><th>技能 B</th><th>技能 C</th><th style="text-align:right">支持度 %</th><th style="text-align:right">lift</th><th style="text-align:right">岗位数</th></tr></thead><tbody>' +
-      d.triples.map((r) => `<tr><td>${esc(r.a)}</td><td>${esc(r.b)}</td><td>${esc(r.c)}</td><td class="num" style="text-align:right">${r.support.toFixed(2)}</td><td class="num" style="text-align:right">${r.lift.toFixed(2)}</td><td class="num" style="text-align:right">${fmtInt(r.count)}</td></tr>`).join('') +
-      '</tbody></table></div><p class="caption">三个技能同时出现在同一岗位的比例。</p>';
+    const maxSup = Math.max(...d.triples.map((r) => r.support)) || 1;
+    html += '<table class="data-table"><thead><tr><th>技能组合</th><th style="text-align:right">支持度</th><th style="text-align:right">lift</th><th style="text-align:right">岗位数</th></tr></thead><tbody>' +
+      d.triples.map((r) => `<tr><td>${tagList([r.a, r.b, r.c], 3, true)}</td>` +
+        `<td class="num"><div class="tbar"><span class="tbar-track"><span class="tbar-fill" style="width:${Math.max(3, Math.round(r.support / maxSup * 100))}%"></span></span><span>${r.support.toFixed(2)}%</span></div></td>` +
+        `<td class="num" style="text-align:right">${r.lift.toFixed(2)}</td><td class="num" style="text-align:right">${fmtInt(r.count)}</td></tr>`).join('') +
+      '</tbody></table><p class="caption">三个技能同时出现在同一岗位的比例。</p>';
   } else {
     html += '<p class="caption">当前筛选下没有满足条件的三元组。</p>';
   }
   html += '</div>';
   $('dash-body').innerHTML = html;
+
+  if (d.pairs && d.pairs.length) {
+    const pairs = d.pairs.slice();
+    const topLift = new Set(pairs.slice().sort((a, b) => b.lift - a.lift).slice(0, 8).map((p) => p.a + ' + ' + p.b));
+    const maxCount = Math.max(...pairs.map((p) => p.count)) || 1;
+    const yVals = pairs.map((p) => p.lift);
+    Plotly.newPlot('chart-bubble', [{
+      type: 'scatter', mode: 'markers+text',
+      x: pairs.map((p) => p.support), y: yVals,
+      text: pairs.map((p) => (topLift.has(p.a + ' + ' + p.b) ? p.a + ' + ' + p.b : '')),
+      textposition: 'top center', textfont: { size: 10.5, color: COLORS.ink2 },
+      marker: {
+        size: pairs.map((p) => 8 + 22 * Math.sqrt(p.count / maxCount)),
+        color: valueColors(yVals, '#C7DFD6', '#0B5D4B'), opacity: 0.86, line: { color: '#FCFDFB', width: 1.2 },
+      },
+      customdata: pairs.map((p) => [p.a, p.b, p.count]),
+      hovertemplate: '%{customdata[0]} + %{customdata[1]}<br>支持度 %{x:.2f}% · lift %{y:.2f} · 岗位数 %{customdata[2]}<extra></extra>',
+    }], baseLayout({
+      height: 380, margin: { l: 58, r: 26, t: 26, b: 44 },
+      xaxis: { title: { text: '支持度（%）', font: { size: 11, color: COLORS.muted } }, gridcolor: '#EDF1ED', zeroline: false },
+      yaxis: { title: { text: 'lift（提升度）', font: { size: 11, color: COLORS.muted } }, gridcolor: '#EDF1ED', zeroline: false },
+    }), PLOT_CFG);
+  }
 }
 
 function renderSalary(d) {
@@ -567,17 +660,29 @@ function renderSalary(d) {
     $('dash-body').innerHTML = '<div class="empty-state"><strong>当前筛选下没有薪资样本</strong>请放宽筛选条件后再看。</div>';
     return;
   }
-  let html = '';
-  html += '<div class="figure-block"><h2>薪资分布</h2><div class="figure-meta">按岗位族 · 仅含公开薪资岗位 · 已隐藏离群点</div><div id="chart-dash" class="chart" style="height:400px"></div>' +
+  const su = d.summary || {};
+  let html = metricBand([
+    ['有薪资样本', fmtInt(d.n_sal), `覆盖当前筛选的 ${(d.coverage * 100).toFixed(1)}%`],
+    ['薪资中位数', fmtMoney(su.median), '年薪（USD）'],
+    ['P25', fmtMoney(su.p25), '中间 50% 岗位下界'],
+    ['P75', fmtMoney(su.p75), '中间 50% 岗位上界'],
+    ['剔除异常值', fmtInt(d.dropped), '小于 1 万或大于 100 万美元/年'],
+  ]);
+  html += '<div class="figure-block"><h2>薪资分布</h2><div class="figure-meta">按岗位族 · 仅含公开薪资岗位 · 已隐藏离群点</div><div id="chart-dash" class="chart" style="height:420px"></div>' +
     '<p class="caption">箱体为 P25–P75，中间横线为中位数；纵轴按 99.5 分位截断；岗位族按中位数从高到低排序。</p></div>';
-  const c1 = '<div class="figure-block"><h2>城市薪资中位数</h2><div class="figure-meta">Top 12 · 薪资样本 ≥ 20</div><div id="chart-city" class="chart" style="height:340px"></div><p class="caption">悬停可查看样本量。</p></div>';
-  const c2 = '<div class="figure-block"><h2>经验年限与薪资</h2><div class="figure-meta">按抽取的最低经验年限分组</div><div id="chart-exp" class="chart" style="height:340px"></div><p class="caption">仅统计带公开薪资的岗位；未写明经验的岗位不计入。</p></div>';
-  html += `<div class="report-grid">${c1.replace('figure-block', 'figure-block span-5')}${c2.replace('figure-block', 'figure-block span-7')}</div>`;
-  html += '<div class="figure-block"><h2>技能薪资溢价</h2><div class="figure-meta">同一岗位族内 · 两组各 ≥ 30 条有薪资记录</div>';
+  const c1 = '<div class="figure-block span-7"><h2>城市薪资中位数</h2><div class="figure-meta">Top 12 · 薪资样本 ≥ 20</div><div id="chart-city" class="chart" style="height:360px"></div><p class="caption">悬停可查看样本量。</p></div>';
+  const c2 = '<div class="figure-block span-5"><h2>经验年限与薪资</h2><div class="figure-meta">按抽取的最低经验年限分组</div><div id="chart-exp" class="chart" style="height:360px"></div><p class="caption">仅统计带公开薪资的岗位；未写明经验的岗位不计入。</p></div>';
+  html += `<div class="report-grid">${c1}${c2}</div>`;
+
+  html += '<div class="figure-block" style="margin-top:22px"><h2>技能薪资溢价</h2><div class="figure-meta">同一岗位族内 · 两组各 ≥ 30 条有薪资记录 · 按溢价 % 从高到低</div>';
   if (d.premium && d.premium.length) {
-    html += '<div class="table-scroll"><table><thead><tr><th>岗位族</th><th>技能</th><th style="text-align:right">有技能</th><th style="text-align:right">无技能</th><th style="text-align:right">有技能中位数</th><th style="text-align:right">无技能中位数</th><th style="text-align:right">溢价（美元）</th><th style="text-align:right">溢价 %</th></tr></thead><tbody>' +
-      d.premium.map((r) => `<tr><td>${esc(r.role)}</td><td>${esc(r.skill)}</td><td class="num" style="text-align:right">${fmtInt(r.n_yes)}</td><td class="num" style="text-align:right">${fmtInt(r.n_no)}</td><td class="num" style="text-align:right">${fmtMoney(r.median_yes)}</td><td class="num" style="text-align:right">${fmtMoney(r.median_no)}</td><td class="num" style="text-align:right">${fmtMoney(r.premium)}</td><td class="num" style="text-align:right">${r.premium_pct}%</td></tr>`).join('') +
-      '</tbody></table></div><p class="caption">溢价为正表示该技能在该岗位族与更高薪资相关，但不等于因果。</p>';
+    html += '<table class="data-table"><thead><tr><th>岗位族</th><th>技能</th><th style="text-align:right">有技能 / 无技能</th><th style="text-align:right">中位数（有 / 无）</th><th style="text-align:right">溢价（美元）</th><th style="text-align:right">溢价 %</th></tr></thead><tbody>' +
+      d.premium.slice(0, 20).map((r) => `<tr><td class="sub" style="white-space:nowrap">${esc(r.role)}</td><td>${tagList([r.skill], 1, true)}</td>` +
+        `<td class="num" style="text-align:right">${fmtInt(r.n_yes)} / ${fmtInt(r.n_no)}</td>` +
+        `<td class="num" style="text-align:right">${fmtMoney(r.median_yes)} / ${fmtMoney(r.median_no)}</td>` +
+        `<td class="num" style="text-align:right">${fmtMoney(r.premium)}</td>` +
+        `<td class="num" style="text-align:right"><span class="${r.premium_pct >= 0 ? 'pos' : 'neg'}">${r.premium_pct >= 0 ? '+' : ''}${r.premium_pct}%</span></td></tr>`).join('') +
+      '</tbody></table><p class="caption">溢价为正表示该技能在该岗位族与更高薪资相关，但不等于因果；仅显示前 20 项。</p>';
   } else {
     html += '<p class="caption">当前筛选下没有同时满足两组样本量要求的技能-岗位族组合。</p>';
   }
@@ -585,42 +690,48 @@ function renderSalary(d) {
   $('dash-body').innerHTML = html;
 
   // box plot
-  const traces = d.box.map((g) => ({
-    type: 'box', name: g.role, y: g.values, boxpoints: false, boxmean: false,
-    marker: { color: COLORS.forest }, line: { color: COLORS.forest, width: 1.2 },
-    fillcolor: 'rgba(11,93,75,.16)', hovertemplate: `${esc(g.role)}<br>%{y:$,.0f}<extra></extra>`,
-  }));
+  const traces = d.box.map((g, i) => {
+    const c = ROLE_COLORS[i % ROLE_COLORS.length];
+    return {
+      type: 'box', name: g.role, y: g.values, boxpoints: false, boxmean: false,
+      marker: { color: c }, line: { color: c, width: 1.5 }, fillcolor: hexToRgba(c, 0.16),
+      hovertemplate: `<b>${esc(g.role)}</b><br>%{y:$,.0f}<extra></extra>`,
+    };
+  });
   const allVals = d.box.flatMap((g) => g.values).sort((a, b) => a - b);
   const q995 = allVals[Math.floor(0.995 * (allVals.length - 1))];
   Plotly.newPlot('chart-dash', traces, baseLayout({
-    height: 400, margin: { l: 76, r: 16, t: 8, b: 96 }, boxmode: 'group',
-    xaxis: { tickangle: -18, gridcolor: 'transparent', automargin: true },
-    yaxis: { automargin: true, range: [0, Math.min(q995 * 1.08, 420000)], tickprefix: '$', tickformat: ',.0f', title: { text: '年薪（USD）', font: { size: 11, color: COLORS.muted } } },
+    height: 420, margin: { l: 76, r: 16, t: 8, b: 100 }, boxmode: 'group',
+    xaxis: { tickangle: -16, gridcolor: 'transparent', automargin: true, tickfont: { size: 11.5, color: COLORS.ink2 } },
+    yaxis: { automargin: true, range: [0, Math.min(q995 * 1.08, 420000)], tickprefix: '$', tickformat: ',.0f', gridcolor: '#EDF1ED', title: { text: '年薪（USD）', font: { size: 11, color: COLORS.muted } } },
   }), PLOT_CFG);
 
   // city bar
   const cm = d.city_med.slice().reverse();
+  const cvals = cm.map((x) => x.median);
   Plotly.newPlot('chart-city', [{
-    type: 'bar', orientation: 'h', y: cm.map((x) => x.city), x: cm.map((x) => x.median),
+    type: 'bar', orientation: 'h', y: cm.map((x) => x.city), x: cvals,
     text: cm.map((x) => fmtK(x.median)), textposition: 'outside', cliponaxis: false,
-    marker: { color: COLORS.forest }, textfont: { size: 10.5, color: COLORS.muted },
+    marker: { color: valueColors(cvals) }, textfont: { size: 10.5, color: COLORS.muted },
     customdata: cm.map((x) => x.count), hovertemplate: '%{y}<br>中位数 %{x:$,.0f}<br>样本 %{customdata}<extra></extra>',
   }], baseLayout({
-    height: 340, margin: { l: Math.min(160, Math.max(...cm.map((x) => x.city.length)) * 9 + 22), r: 54, t: 6, b: 26 },
-    xaxis: { tickprefix: '$', tickformat: ',.0f', title: { text: '中位年薪（USD）', font: { size: 11, color: COLORS.muted } } },
+    barcornerradius: 5, height: 360,
+    margin: { l: Math.min(160, Math.max(...cm.map((x) => x.city.length)) * 9 + 22), r: 56, t: 6, b: 26 },
+    xaxis: { tickprefix: '$', tickformat: ',.0f', gridcolor: '#EDF1ED', title: { text: '中位年薪（USD）', font: { size: 11, color: COLORS.muted } } },
     yaxis: { gridcolor: 'transparent', tickfont: { size: 11, color: COLORS.ink } },
   }), PLOT_CFG);
 
   // exp bar
+  const evals = d.exp.map((x) => x.median);
   Plotly.newPlot('chart-exp', [{
-    type: 'bar', x: d.exp.map((x) => x.label), y: d.exp.map((x) => x.median),
+    type: 'bar', x: d.exp.map((x) => x.label), y: evals,
     text: d.exp.map((x) => fmtK(x.median)), textposition: 'outside', cliponaxis: false,
-    marker: { color: COLORS.ink }, textfont: { size: 10.5, color: COLORS.muted },
+    marker: { color: valueColors(evals) }, textfont: { size: 10.5, color: COLORS.muted },
     customdata: d.exp.map((x) => x.n), hovertemplate: '%{x}<br>中位数 %{y:$,.0f}<br>样本 %{customdata}<extra></extra>',
   }], baseLayout({
-    height: 340, margin: { l: 72, r: 16, t: 8, b: 26 },
-    xaxis: { gridcolor: 'transparent', automargin: true },
-    yaxis: { automargin: true, tickprefix: '$', tickformat: ',.0f', range: [0, Math.max(...d.exp.map((x) => x.median)) * 1.2], title: { text: '中位年薪（USD）', font: { size: 11, color: COLORS.muted } } },
+    barcornerradius: 6, height: 360, bargap: 0.42, margin: { l: 70, r: 16, t: 10, b: 26 },
+    xaxis: { gridcolor: 'transparent', automargin: true, tickfont: { size: 11.5, color: COLORS.ink2 } },
+    yaxis: { automargin: true, tickprefix: '$', tickformat: ',.0f', gridcolor: '#EDF1ED', range: [0, Math.max(...evals) * 1.22], title: { text: '中位年薪（USD）', font: { size: 11, color: COLORS.muted } } },
   }), PLOT_CFG);
 }
 
@@ -629,20 +740,23 @@ function renderCity(d) {
     $('dash-body').innerHTML = '<div class="empty-state"><strong>当前筛选没有带城市信息的岗位</strong>请放宽筛选条件后再看。</div>';
     return;
   }
-  let html = '<div class="figure-block"><h2>岗位数 Top 20 城市</h2><div class="figure-meta">基于当前筛选的 ' + fmtInt(d.n) + ' 个带城市信息岗位</div><div id="chart-dash" class="chart" style="height:360px"></div></div>';
+  let html = '<div class="figure-block"><h2>岗位数 Top 20 城市</h2><div class="figure-meta">基于当前筛选的 ' + fmtInt(d.n) + ' 个带城市信息岗位</div><div id="chart-dash" class="chart" style="height:' + Math.max(420, d.cities.length * 25 + 40) + 'px"></div></div>';
   html += '<div class="figure-block"><div class="panel-head"><h2 style="margin:0">城市详情</h2><select id="city-detail-select" aria-label="选择城市"></select></div>' +
     '<div id="city-detail"></div></div>';
   $('dash-body').innerHTML = html;
 
+  const rev = d.cities.slice().reverse();
+  const vals = rev.map((c) => c.job_n);
   Plotly.newPlot('chart-dash', [{
-    type: 'bar', x: d.cities.map((c) => c.city), y: d.cities.map((c) => c.job_n),
-    text: d.cities.map((c) => fmtInt(c.job_n)), textposition: 'outside', cliponaxis: false,
-    marker: { color: COLORS.forest }, textfont: { size: 10.5, color: COLORS.muted },
-    hovertemplate: '%{x}<br>岗位数 %{y:,}<extra></extra>',
+    type: 'bar', orientation: 'h', y: rev.map((c) => c.city), x: vals,
+    text: rev.map((c) => fmtInt(c.job_n)), textposition: 'outside', cliponaxis: false,
+    marker: { color: valueColors(vals) }, textfont: { size: 10.5, color: COLORS.muted },
+    hovertemplate: '%{y}<br>岗位数 %{x:,}<extra></extra>',
   }], baseLayout({
-    height: 360, margin: { l: 8, r: 16, t: 8, b: 76 },
-    xaxis: { tickangle: -18, gridcolor: 'transparent' },
-    yaxis: { range: [0, Math.max(...d.cities.map((c) => c.job_n)) * 1.16], gridcolor: '#E4E8E4' },
+    barcornerradius: 5, height: Math.max(420, d.cities.length * 25 + 40),
+    margin: { l: Math.min(180, Math.max(...d.cities.map((c) => c.city.length)) * 9.2 + 22), r: 54, t: 6, b: 26 },
+    xaxis: { range: [0, Math.max(...vals) * 1.2], title: { text: '岗位数', font: { size: 11, color: COLORS.muted } }, gridcolor: '#EDF1ED', zeroline: false },
+    yaxis: { gridcolor: 'transparent', tickfont: { size: 11, color: COLORS.ink } },
   }), PLOT_CFG);
 
   const sel = $('city-detail-select');
@@ -659,17 +773,18 @@ function renderCity(d) {
     ]);
     dh += '<div id="chart-city-detail" class="chart" style="height:360px"></div><p class="caption">该城市当前筛选下最常要求的技能（岗位占比 %）。</p>';
     box.innerHTML = dh;
-    const rev = skills.slice().reverse();
-    if (rev.length) {
-      const vals = rev.map((x) => x.share);
+    const rev2 = skills.slice().reverse();
+    if (rev2.length) {
+      const v2 = rev2.map((x) => x.share);
       Plotly.newPlot('chart-city-detail', [{
-        type: 'bar', orientation: 'h', y: rev.map((x) => x.skill), x: vals,
-        text: vals.map((v) => v.toFixed(1) + '%'), textposition: 'outside', cliponaxis: false,
-        marker: { color: COLORS.forest }, textfont: { size: 10.5, color: COLORS.muted },
+        type: 'bar', orientation: 'h', y: rev2.map((x) => x.skill), x: v2,
+        text: v2.map((v) => v.toFixed(1) + '%'), textposition: 'outside', cliponaxis: false,
+        marker: { color: valueColors(v2) }, textfont: { size: 10.5, color: COLORS.muted },
         hovertemplate: '%{y}　%{x:.1f}%<extra></extra>',
       }], baseLayout({
-        height: 360, margin: { l: Math.min(190, Math.max(...rev.map((x) => x.skill.length)) * 11 + 18), r: 48, t: 6, b: 26 },
-        xaxis: { range: [0, Math.max(...vals) * 1.25], gridcolor: '#E4E8E4' },
+        barcornerradius: 5, height: 360,
+        margin: { l: Math.min(190, Math.max(...rev2.map((x) => x.skill.length)) * 11 + 18), r: 48, t: 6, b: 26 },
+        xaxis: { range: [0, Math.max(...v2) * 1.25], gridcolor: '#EDF1ED', zeroline: false },
         yaxis: { gridcolor: 'transparent', tickfont: { size: 11.5, color: COLORS.ink } },
       }), PLOT_CFG);
     }
@@ -679,25 +794,106 @@ function renderCity(d) {
 }
 
 function renderQuality(d) {
-  const s = d.summary;
-  let html = metricBand([
-    ['平均延迟 / 条', (s.avg_latency != null ? s.avg_latency.toFixed(2) + 's' : '—'), '8 路并行下每条请求平均等待时间'],
-    ['中位延迟', (s.median_latency != null ? s.median_latency.toFixed(2) + 's' : '—'), '全量 9,644 条耗时 113.3 分钟，1.42 条/秒'],
-    ['平均 prompt tokens', fmtInt(s.avg_prompt), '每条 JD 提示词平均 token 数'],
-    ['平均 completion tokens', fmtInt(s.avg_completion), '每条抽取结果平均 token 数'],
-    ['JSON 成功率', (s.ok_rate * 100).toFixed(1) + '%', '约束解码 + 校验通过率'],
-  ]);
-  html += '<div class="figure-block"><h2>抽取延迟分布</h2><div class="figure-meta">8 路并行 · 全量 9,644 条 · 显存峰值 2971 MiB</div><div id="chart-dash" class="chart" style="height:300px"></div></div>';
-  html += '<div class="figure-block"><h2>评测与消融报告</h2><div class="figure-meta">outputs/evaluation_report.md</div><div class="report-md">' + mdToHtml(d.report_md) + '</div></div>';
+  const s = d.summary || {}, m = d.llm || {}, b = d.baseline || {};
+  const pct = (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%');
+  const f3 = (v) => (v == null ? '—' : Number(v).toFixed(3));
+  let html = '<div class="scorecard">' +
+    `<div class="score accent"><div class="k">技能抽取 F1</div><div class="v">${f3(m.skill_F1)}</div><div class="s">精确率 ${f3(m.skill_P)} · 召回率 ${f3(m.skill_R)}</div></div>` +
+    `<div class="score"><div class="k">学历准确率</div><div class="v">${pct(m.education_acc)}</div><div class="s">关键词基线 ${pct(b.education_acc)}</div></div>` +
+    `<div class="score"><div class="k">城市准确率</div><div class="v">${pct(m.city_acc)}</div><div class="s">关键词基线 ${pct(b.city_acc)}</div></div>` +
+    `<div class="score"><div class="k">经验年限准确率</div><div class="v">${pct(m.min_experience_years_acc)}</div><div class="s">关键词基线 ${pct(b.min_experience_years_acc)}</div></div>` +
+    '</div>';
+
+  html += '<div class="figure-block"><h2>LLM 抽取 vs 关键词基线</h2><div class="figure-meta">200 条 gold 集 · 技能为集合级微平均，字段为准确率 · 数值越高越好</div><div id="chart-compare" class="chart" style="height:360px"></div>' +
+    '<p class="caption">LLM 在学历、城市、远程、年限上明显优于基线；技能 F1 与基线接近（0.791 vs 0.812）且精确率更高（0.807 vs 0.779）。</p></div>';
+
+  const ABL = { full: '默认配置', no_schema: '关闭约束解码', no_few_shot: '去掉 few-shot', thinking: '开启思考', full_skill_dict: '完整词典开放列举', extractor_full_run: '全量抽取（默认）' };
+  if (d.ablation && d.ablation.length) {
+    html += '<div class="figure-block"><h2>消融实验</h2><div class="figure-meta">同一 200 条 gold 集上改变抽取配置后的技能 F1（%）；0 表示 200 条全部未通过 JSON 校验</div>' +
+      '<div id="chart-ablation" class="chart" style="height:300px"></div>' +
+      '<p class="caption">约束解码与关闭思考缺一不可（关闭后 0/200 成功）；去掉 few-shot 后技能 F1 略降（0.769）但学历 / 远程准确率骤降至 0；完整词典开放列举仅 104/200 成功。</p>' +
+      '<details class="audit" style="margin-top:8px"><summary>查看消融明细表</summary>' +
+      '<table class="data-table" style="margin-top:10px"><thead><tr><th>条件</th><th style="text-align:right">技能 P</th><th style="text-align:right">技能 R</th><th style="text-align:right">技能 F1</th><th style="text-align:right">学历准确率</th><th style="text-align:right">城市准确率</th><th style="text-align:right">年限准确率</th></tr></thead><tbody>' +
+      d.ablation.map((a) => {
+        const mm = a.metrics || {};
+        return `<tr><td><span class="cell-title">${esc(ABL[a.name] || a.name)}</span><div class="sub">${esc(a.desc || '')}</div></td>` +
+          `<td class="num" style="text-align:right">${f3(mm.skill_P)}</td><td class="num" style="text-align:right">${f3(mm.skill_R)}</td>` +
+          `<td class="num" style="text-align:right"><span class="cell-title">${f3(mm.skill_F1)}</span></td>` +
+          `<td class="num" style="text-align:right">${pct(mm.education_acc)}</td><td class="num" style="text-align:right">${pct(mm.city_acc)}</td><td class="num" style="text-align:right">${pct(mm.min_experience_years_acc)}</td></tr>`;
+      }).join('') + '</tbody></table></details></div>';
+  }
+
+  if ((d.missed_top && d.missed_top.length) || (d.extra_top && d.extra_top.length)) {
+    const errCol = (title, items, color) => {
+      if (!items || !items.length) return `<div class="err-col"><h3>${title}</h3><p class="caption">无</p></div>`;
+      const mx = Math.max(...items.map((x) => x[1])) || 1;
+      return `<div class="err-col"><h3>${title}</h3><div class="gap-list">` + items.slice(0, 10).map(([name, count]) =>
+        `<div class="gap-row"><div class="gap-line"><span class="gap-skill">${esc(name)}</span><span class="gap-pct">${count}</span></div>` +
+        `<div class="gap-track"><div class="gap-fill" style="width:${Math.max(4, Math.round(count / mx * 100))}%;opacity:1;background:${color}"></div></div></div>`).join('') + '</div></div>';
+    };
+    html += '<div class="figure-block"><h2>错误分析</h2><div class="figure-meta">200 条 gold 集上最常漏抽与最常多抽的技能（出现次数）</div>' +
+      '<div class="err-cols">' + errCol('最常漏抽', d.missed_top, '#A9822E') + errCol('最常多抽', d.extra_top, COLORS.forest) + '</div></div>';
+  }
+
+  const lat = s.avg_latency != null ? `平均延迟 ${s.avg_latency.toFixed(2)}s · 中位 ${s.median_latency.toFixed(2)}s（8 路并行） · 全量 9,644 条 113.3 分钟 · 显存峰值 2971 MiB` : '';
+  html += '<div class="figure-block"><h2>抽取延迟分布</h2><div class="figure-meta">' + lat + '</div><div id="chart-dash" class="chart" style="height:300px"></div>' +
+    `<p class="caption">平均每条 prompt ${fmtInt(s.avg_prompt)} tokens / completion ${fmtInt(s.avg_completion)} tokens · JSON 成功率 ${(Number(s.ok_rate) * 100).toFixed(1)}%。</p></div>`;
+
+  html += '<div class="figure-block"><details class="audit" style="margin:0;border:0;padding:0"><summary>查看完整评测报告原文</summary><div class="report-md" style="margin-top:14px">' + mdToHtml(d.report_md) + '</div></details></div>';
   $('dash-body').innerHTML = html;
-  if (d.latency_hist && d.latency_hist.length) {
-    Plotly.newPlot('chart-dash', [{
-      type: 'bar', x: d.latency_hist.map((h) => h.x), y: d.latency_hist.map((h) => h.count),
-      marker: { color: COLORS.forest }, hovertemplate: '延迟约 %{x:.2f}s<br>岗位数 %{y}<extra></extra>',
+
+  // comparison chart
+  const cats = ['技能 F1', '技能精确率', '技能召回率', '学历准确率', '城市准确率', '远程准确率', '年限准确率'];
+  const llm = [m.skill_F1, m.skill_P, m.skill_R, m.education_acc, m.city_acc, m.remote_acc, m.min_experience_years_acc].map((v) => (v == null ? 0 : v));
+  const traces = [{
+    type: 'bar', orientation: 'h', name: 'LLM 抽取', y: cats, x: llm,
+    marker: { color: COLORS.forest }, text: llm.map((v) => v.toFixed(2)), textposition: 'outside', cliponaxis: false,
+    textfont: { size: 10.5, color: COLORS.muted }, hovertemplate: '%{y}<br>LLM %{x:.3f}<extra></extra>',
+  }];
+  if (d.baseline) {
+    const base = [b.skill_F1, b.skill_P, b.skill_R, b.education_acc, b.city_acc, b.remote_acc, b.min_experience_years_acc].map((v) => (v == null ? 0 : v));
+    traces.push({
+      type: 'bar', orientation: 'h', name: '关键词+正则基线', y: cats, x: base,
+      marker: { color: '#C9B27C' }, text: base.map((v) => v.toFixed(2)), textposition: 'outside', cliponaxis: false,
+      textfont: { size: 10.5, color: COLORS.muted }, hovertemplate: '%{y}<br>基线 %{x:.3f}<extra></extra>',
+    });
+  }
+  Plotly.newPlot('chart-compare', traces, baseLayout({
+    barmode: 'group', bargap: 0.34, height: 360, showlegend: true,
+    legend: { orientation: 'h', x: 0, y: 1.12, font: { size: 11, color: COLORS.muted } },
+    margin: { l: 104, r: 44, t: 30, b: 26 },
+    xaxis: { range: [0, 1.14], gridcolor: '#EDF1ED', zeroline: false },
+    yaxis: { autorange: 'reversed', gridcolor: 'transparent', tickfont: { size: 12, color: COLORS.ink } },
+  }), PLOT_CFG);
+
+  if (d.ablation && d.ablation.length) {
+    const order = ['full', 'no_schema', 'no_few_shot', 'thinking', 'full_skill_dict', 'extractor_full_run'];
+    const items = d.ablation.slice().sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+    const rev = items.slice().reverse();
+    const vals = rev.map((a) => +(((a.metrics || {}).skill_F1 || 0) * 100).toFixed(1));
+    const colors = rev.map((a) => (a.name === 'full' ? COLORS.forest : ((a.metrics || {}).skill_F1 > 0 ? '#6FAE9C' : '#D9DFDA')));
+    Plotly.newPlot('chart-ablation', [{
+      type: 'bar', orientation: 'h', y: rev.map((a) => ABL[a.name] || a.name), x: vals,
+      text: vals.map((v) => v.toFixed(1) + '%'), textposition: 'outside', cliponaxis: false,
+      marker: { color: colors }, textfont: { size: 10.5, color: COLORS.muted },
+      hovertemplate: '%{y}<br>技能 F1 %{x:.1f}%<extra></extra>',
     }], baseLayout({
-      height: 300, margin: { l: 8, r: 16, t: 8, b: 30 },
-      xaxis: { title: { text: '单条延迟（秒）', font: { size: 11, color: COLORS.muted } }, gridcolor: '#E4E8E4' },
-      yaxis: { title: { text: '岗位数', font: { size: 11, color: COLORS.muted } }, gridcolor: '#E4E8E4' },
+      barcornerradius: 5, height: 300,
+      margin: { l: Math.min(170, Math.max(...items.map((a) => (ABL[a.name] || a.name).length)) * 12 + 18), r: 56, t: 6, b: 30 },
+      xaxis: { range: [0, 106], ticksuffix: '%', gridcolor: '#EDF1ED', zeroline: false },
+      yaxis: { gridcolor: 'transparent', tickfont: { size: 11.5, color: COLORS.ink } },
+    }), PLOT_CFG);
+  }
+
+  if (d.latency_hist && d.latency_hist.length) {
+    const counts = d.latency_hist.map((h) => h.count);
+    Plotly.newPlot('chart-dash', [{
+      type: 'bar', x: d.latency_hist.map((h) => h.x), y: counts,
+      marker: { color: valueColors(counts, '#D9E9E3', '#0B5D4B') }, hovertemplate: '延迟约 %{x:.2f}s<br>岗位数 %{y}<extra></extra>',
+    }], baseLayout({
+      barcornerradius: 2, height: 300, margin: { l: 8, r: 16, t: 8, b: 32 },
+      xaxis: { title: { text: '单条延迟（秒）', font: { size: 11, color: COLORS.muted } }, gridcolor: 'transparent', zeroline: false },
+      yaxis: { title: { text: '岗位数', font: { size: 11, color: COLORS.muted } }, gridcolor: '#EDF1ED', zeroline: false },
     }), PLOT_CFG);
   }
 }

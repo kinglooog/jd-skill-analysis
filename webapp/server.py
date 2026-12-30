@@ -28,7 +28,7 @@ from src.analyze.salary import salary_tables  # noqa: E402
 from src.common import abspath, load_config  # noqa: E402
 from src.embed.encoder import get_model  # noqa: E402
 from src.embed.store import get_collection  # noqa: E402
-from src.extract.skills_dict import SKILL_NAMES  # noqa: E402
+from src.extract.skills_dict import SKILLS, SKILL_NAMES  # noqa: E402
 from src.rag.generate import generate_advice  # noqa: E402
 
 app = Flask(__name__, template_folder=os.path.join(os.path.dirname(__file__), "templates"),
@@ -118,7 +118,8 @@ def api_meta():
         "remote_coverage": float(DF["remote"].notna().mean()) if "remote" in DF else 0.0,
         "salary_dropped": int(salary_raw_n - DF["salary"].notna().sum()),
     }
-    return j({"roles": roles, "cities": cities, "skills": sorted(SKILL_NAMES), "summary": summary})
+    return j({"roles": roles, "cities": cities, "skills": sorted(SKILL_NAMES), "summary": summary,
+              "skill_categories": {name: s.category for name, s in SKILLS.items()}})
 
 
 @app.route("/api/query", methods=["POST"])
@@ -170,6 +171,59 @@ def _read_csv(name):
     return pd.read_csv(p, encoding="utf-8-sig").to_dict("records")
 
 
+_QUALITY_CACHE = None
+
+
+def _quality_payload():
+    """结构化评测数据（首次请求时计算并缓存）。"""
+    global _QUALITY_CACHE
+    if _QUALITY_CACHE is not None:
+        return _QUALITY_CACHE
+    from src.evaluate.baseline import baseline_predictions
+    from src.evaluate.gold import load_gold
+    from src.evaluate.metrics import evaluate, load_predictions
+
+    gold = load_gold(CFG)
+    preds = load_predictions(abspath(os.path.join(CFG["paths"]["processed"], "jobs_extracted.parquet")))
+    res_llm = evaluate(gold, preds)
+    m_llm = res_llm.summary()
+    m_base = None
+    jobs_p = abspath(os.path.join(CFG["paths"]["eval"], "jobs_eval.parquet"))
+    if os.path.exists(jobs_p):
+        jobs = pd.read_parquet(jobs_p)
+        jobs["job_id"] = jobs["job_id"].astype(str)
+        jobs = jobs[jobs["job_id"].isin(gold.keys())]
+        if len(jobs):
+            m_base = evaluate(gold, baseline_predictions(jobs)).summary()
+    ablation = []
+    abl_p = os.path.join(OUT_DIR, "ablation_results.json")
+    if os.path.exists(abl_p):
+        import json as _json
+        ablation = _json.load(open(abl_p, encoding="utf-8"))
+    report_path = os.path.join(OUT_DIR, "evaluation_report.md")
+    report_md = open(report_path, encoding="utf-8").read() if os.path.exists(report_path) else ""
+    lat = DF["latency_ms"].astype(float) / 1000 if "latency_ms" in DF else pd.Series(dtype=float)
+    hist = []
+    if len(lat):
+        clipped = lat.clip(upper=lat.quantile(0.99))
+        counts, edges = np.histogram(clipped, bins=40)
+        hist = [{"x": round(float((edges[i] + edges[i + 1]) / 2), 2), "count": int(counts[i])} for i in range(len(counts))]
+    payload = {
+        "summary": {
+            "n_jobs": int(len(DF)), "ok_rate": float(DF["ok"].mean()),
+            "avg_latency": round(float(lat.mean()), 2) if len(lat) else None,
+            "median_latency": round(float(lat.median()), 2) if len(lat) else None,
+            "avg_prompt": round(float(DF["prompt_tokens"].mean()), 0) if "prompt_tokens" in DF else None,
+            "avg_completion": round(float(DF["completion_tokens"].mean()), 0) if "completion_tokens" in DF else None,
+        },
+        "llm": m_llm, "baseline": m_base, "ablation": ablation,
+        "missed_top": res_llm.missed.most_common(15), "extra_top": res_llm.extra.most_common(15),
+        "report_md": report_md, "latency_hist": hist,
+    }
+    _QUALITY_CACHE = payload
+    return payload
+
+
 @app.route("/api/dashboard")
 def api_dashboard():
     page = request.args.get("page", "overview")
@@ -180,6 +234,24 @@ def api_dashboard():
 
     if page == "overview":
         vc = DF["role_family_rule"].value_counts()
+        audits = {
+            "cleaning": _read_csv("cleaning_audit.csv"),
+            "sampling": _read_csv("sampling_summary.csv"),
+            "dedupe": _read_csv("dedupe_audit.csv"),
+        }
+        # 数据处理管道各阶段规模
+        raw_n = int(audits["cleaning"][0]["input_rows"]) if audits["cleaning"] else len(DF)
+        clean_n = int(sum(r["sample_rows"] for r in audits["sampling"])) if audits["sampling"] else len(DF)
+        clean_total = int(audits["cleaning"][-1]["input_rows"] - audits["cleaning"][-1]["removed_rows"]) if audits["cleaning"] else len(DF)
+        sample_n = int(sum(r["sample_rows"] for r in audits["sampling"])) if audits["sampling"] else len(DF)
+        dedupe_n = int(audits["dedupe"][0]["clusters"]) if audits["dedupe"] else len(DF)
+        pipeline = [
+            {"stage": "原始 JD", "n": raw_n, "note": "Kaggle LinkedIn Job Postings"},
+            {"stage": "清洗过滤", "n": clean_total, "note": "去空值 / 短文本 / 完全重复"},
+            {"stage": "分层抽样", "n": sample_n, "note": "1 万条，按岗位族不等比例 + 权重"},
+            {"stage": "向量去重", "n": dedupe_n, "note": "bge-small + 0.95 阈值 + 标题闸门"},
+            {"stage": "结构化抽取", "n": int(len(DF)), "note": "本地 0.8B，100% 成功"},
+        ]
         return j({
             "summary": {
                 "n_jobs": int(len(DF)),
@@ -188,12 +260,9 @@ def api_dashboard():
                 "salary_coverage": float(DF["salary"].notna().mean()),
                 "remote_coverage": float(DF["remote"].notna().mean()),
             },
-            "role_counts": [{"role": r, "count": int(n)} for r, n in vc.items()],
-            "audits": {
-                "cleaning": _read_csv("cleaning_audit.csv"),
-                "sampling": _read_csv("sampling_summary.csv"),
-                "dedupe": _read_csv("dedupe_audit.csv"),
-            },
+            "role_counts": [{"role": r, "count": int(n), "share": round(float(n / max(len(DF), 1)) * 100, 1)} for r, n in vc.items()],
+            "pipeline": pipeline,
+            "audits": audits,
         })
 
     d = apply_filters(DF, roles, cities, remote, exp)
@@ -204,14 +273,20 @@ def api_dashboard():
             return j({**base, "top": [], "heatmap": {"skills": [], "roles": [], "values": []}})
         X = skill_matrix(d)
         share = X.mean(axis=0).sort_values(ascending=False)
-        top = [{"skill": s, "share": round(float(v) * 100, 1), "jd_count": int(X[s].sum())} for s, v in share.head(20).items()]
+        top = [{"skill": s, "share": round(float(v) * 100, 1), "jd_count": int(X[s].sum()),
+                "category": SKILLS[s].category if s in SKILLS else "其他"} for s, v in share.head(20).items()]
         skills15 = share.head(15).index.tolist()
-        roles_list = [r for r, g in d.groupby("role_family_rule") if len(g) >= 30]
+        roles_list = [r for r, g in sorted(d.groupby("role_family_rule"), key=lambda kv: -len(kv[1])) if len(g) >= 30]
         values = []
         for role in roles_list:
             g = d[d["role_family_rule"] == role]
             values.append([round(float(v) * 100, 1) for v in X.loc[g.index, skills15].mean(axis=0).values])
-        return j({**base, "top": top, "heatmap": {"skills": skills15, "roles": roles_list, "values": values}})
+        summary = {
+            "n": int(len(d)), "avg_skills": round(float(d["n_skills"].mean()) if "n_skills" in d else 0, 2),
+            "top_skill": top[0] if top else None, "n_skills_covered": int((share > 0).sum()),
+            "top10_concentration": round(float(share.head(10).sum()) / max(float(share.sum()), 1e-9), 3),
+        }
+        return j({**base, "top": top, "summary": summary, "heatmap": {"skills": skills15, "roles": roles_list, "values": values}})
 
     if page == "cooccur":
         if len(d) < 30:
@@ -230,7 +305,9 @@ def api_dashboard():
                 triples_out.append({"a": r["skill_a"], "b": r["skill_b"], "c": r["skill_c"],
                                     "support": round(float(r["support"]) * 100, 2), "lift": round(float(r["lift"]), 2),
                                     "count": int(r["jd_count"])})
-        return j({**base, "pairs": pairs_out, "triples": triples_out})
+        return j({**base, "pairs": pairs_out, "triples": triples_out,
+                  "summary": {"n_pairs": len(pairs_out), "n_triples": len(triples_out),
+                              "top_pair": pairs_out[0] if pairs_out else None}})
 
     if page == "salary":
         ds = d[d["salary"].notna()]
@@ -239,10 +316,15 @@ def api_dashboard():
             return j({**base, "n_sal": 0, "coverage": 0.0, "dropped": raw_n})
         order = ds.groupby("role_family_rule")["salary"].median().sort_values(ascending=False).index.tolist()
         box = []
+        role_stats = []
         for role in order:
             vals = ds.loc[ds["role_family_rule"] == role, "salary"].dropna().astype(float).tolist()
             if len(vals) >= 5:
                 box.append({"role": role, "values": [round(v, 0) for v in vals], "n": len(vals)})
+                arr = np.array(vals)
+                role_stats.append({"role": role, "n": len(vals), "median": round(float(np.median(arr))),
+                                   "p25": round(float(np.percentile(arr, 25))), "p75": round(float(np.percentile(arr, 75))),
+                                   "mean": round(float(arr.mean()))})
         g = ds[ds["city_clean"] != ""].groupby("city_clean")["salary"].agg(["count", "median"]).reset_index()
         g = g[g["count"] >= 20].sort_values("median", ascending=False).head(12)
         city_med = [{"city": r["city_clean"], "median": round(float(r["median"])), "count": int(r["count"])} for _, r in g.iterrows()]
@@ -260,9 +342,17 @@ def api_dashboard():
                 prem_out.append({"role": r["role_family"], "skill": r["skill"], "n_yes": int(r["n_yes"]), "n_no": int(r["n_no"]),
                                  "median_yes": round(float(r["median_yes"])), "median_no": round(float(r["median_no"])),
                                  "premium": round(float(r["premium"])), "premium_pct": float(r["premium_pct"] or 0)})
+        hist = []
+        counts, edges = np.histogram(ds["salary"].clip(upper=300000), bins=30)
+        hist = [{"x": round(float((edges[i] + edges[i + 1]) / 2), 0), "count": int(counts[i])} for i in range(len(counts))]
+        sal_summary = {
+            "median": round(float(ds["salary"].median())), "p25": round(float(ds["salary"].quantile(0.25))),
+            "p75": round(float(ds["salary"].quantile(0.75))), "mean": round(float(ds["salary"].mean())),
+            "salary_n": int(len(ds)), "coverage": round(len(ds) / max(len(d), 1), 4),
+        }
         return j({**base, "n_sal": int(len(ds)), "coverage": round(len(ds) / max(len(d), 1), 4),
-                  "dropped": int(raw_n - len(ds)), "box": box, "city_med": city_med,
-                  "exp": exp_rows, "premium": prem_out})
+                  "dropped": int(raw_n - len(ds)), "box": box, "role_stats": role_stats, "hist": hist,
+                  "summary": sal_summary, "city_med": city_med, "exp": exp_rows, "premium": prem_out})
 
     if page == "city":
         dc = d[d["city_clean"] != ""]
@@ -285,25 +375,7 @@ def api_dashboard():
         return j({**base, "cities": top20, "top_skills": top_skills})
 
     if page == "quality":
-        report_path = os.path.join(ROOT, "outputs", "evaluation_report.md")
-        report_md = open(report_path, encoding="utf-8").read() if os.path.exists(report_path) else ""
-        lat = DF["latency_ms"].astype(float) / 1000 if "latency_ms" in DF else pd.Series(dtype=float)
-        hist = []
-        if len(lat):
-            clipped = lat.clip(upper=lat.quantile(0.99))
-            counts, edges = np.histogram(clipped, bins=40)
-            hist = [{"x": round(float((edges[i] + edges[i + 1]) / 2), 2), "count": int(counts[i])} for i in range(len(counts))]
-        return j({
-            "summary": {
-                "n_jobs": int(len(DF)), "ok_rate": float(DF["ok"].mean()),
-                "avg_latency": round(float(lat.mean()), 2) if len(lat) else None,
-                "median_latency": round(float(lat.median()), 2) if len(lat) else None,
-                "avg_prompt": round(float(DF["prompt_tokens"].mean()), 0) if "prompt_tokens" in DF else None,
-                "avg_completion": round(float(DF["completion_tokens"].mean()), 0) if "completion_tokens" in DF else None,
-            },
-            "report_md": report_md,
-            "latency_hist": hist,
-        })
+        return j(_quality_payload())
 
     return j({"error": "unknown page"}), 404
 
