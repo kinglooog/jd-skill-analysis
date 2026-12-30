@@ -15,3 +15,5 @@ modelscope
 kagglehub
 pyyaml
 tqdm
+
+flask
