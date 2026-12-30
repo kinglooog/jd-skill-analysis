@@ -545,7 +545,7 @@ function renderSkills(d) {
   html += '<div class="figure-block"><h2>技能需求 Top 20</h2><div class="figure-meta">基于当前筛选的 ' + fmtInt(d.n) + ' 个岗位 · 未加权岗位占比</div><div id="chart-dash" class="chart" style="height:' + Math.max(400, top.length * 27 + 40) + 'px"></div>' +
     '<p class="caption">百分比越高表示该技能在该条件下越通用。</p></div>';
   if (d.heatmap && d.heatmap.roles && d.heatmap.roles.length) {
-    html += '<div class="figure-block"><h2>技能 × 岗位族 渗透率</h2><div class="figure-meta">单位：%；仅展示岗位数 ≥ 30 的岗位族</div><div id="chart-heatmap" class="chart" style="height:' + Math.max(400, 120 + d.heatmap.roles.length * 44) + 'px"></div>' +
+    html += '<div class="figure-block"><h2>技能 × 岗位族 渗透率</h2><div class="figure-meta">单位：%；行是技能、列是岗位族，仅展示岗位数 ≥ 30 的岗位族</div><div id="chart-heatmap" class="chart" style="height:' + Math.max(420, 120 + d.heatmap.skills.length * 34) + 'px"></div>' +
       '<p class="caption">颜色越深、数字越大，表示该岗位族越常要求该技能。</p></div>';
   } else {
     html += '<div class="empty-state"><strong>岗位族样本不足</strong>当前筛选下没有岗位数 ≥ 30 的岗位族，无法绘制热力图。</div>';
@@ -578,16 +578,17 @@ function renderSkills(d) {
 
   if (d.heatmap && d.heatmap.roles && d.heatmap.roles.length) {
     const hm = d.heatmap;
+    const zMat = hm.skills.map((_, si) => hm.roles.map((_, ri) => hm.values[ri][si]));
     Plotly.newPlot('chart-heatmap', [{
-      type: 'heatmap', z: hm.values, x: hm.roles, y: hm.skills,
+      type: 'heatmap', z: zMat, x: hm.roles, y: hm.skills,
       texttemplate: '%{z:.0f}', textfont: { size: 11, color: '#10251E' }, xgap: 2, ygap: 2,
       colorscale: [[0, '#F7F9F6'], [0.25, '#E2EFEA'], [0.5, '#BFDDD3'], [0.75, '#8CBFAF'], [1, '#4E9B86']],
       colorbar: { thickness: 8, outlinewidth: 0, tickfont: { size: 10, color: COLORS.muted } },
       hovertemplate: '%{y} · %{x}<br>渗透率 %{z:.1f}%<extra></extra>',
     }], baseLayout({
-      height: Math.max(400, 120 + hm.roles.length * 44), margin: { l: 8, r: 16, t: 6, b: 96 },
-      xaxis: { tickangle: -22, gridcolor: 'transparent', tickfont: { size: 11, color: COLORS.ink2 } },
-      yaxis: { autorange: 'reversed', gridcolor: 'transparent', tickfont: { size: 11.5, color: COLORS.ink } },
+      height: Math.max(420, 120 + hm.skills.length * 34), margin: { l: 8, r: 16, t: 6, b: 96 },
+      xaxis: { tickangle: -22, gridcolor: 'transparent', automargin: true, tickfont: { size: 11, color: COLORS.ink2 } },
+      yaxis: { autorange: 'reversed', gridcolor: 'transparent', automargin: true, tickfont: { size: 11.5, color: COLORS.ink } },
     }), PLOT_CFG);
   }
 }
