@@ -141,10 +141,8 @@ function suggestSkills(q) {
       const sb = b.toLowerCase().startsWith(query) ? 0 : 1;
       return sa - sb || a.localeCompare(b);
     });
-  } else {
-    list = list.slice(0, 12);
   }
-  return list.slice(0, 12);
+  return list.slice(0, 200);
 }
 function renderSuggest(q) {
   const box = $('skill-suggest');
