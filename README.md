@@ -70,12 +70,22 @@ python scripts\run_eval.py --import-annotated outputs\annotation_ai_draft.csv
 python scripts\run_eval.py --report
 python scripts\run_eval.py --ablations
 
-# 看板 + 个性化查询（含 RAG 建议按钮，浏览器打开 http://localhost:8501）
+# 看板 + 个性化查询（含 RAG 建议按钮）
+# 方式 A：已激活 .venv 时
 streamlit run app\dashboard.py
+# 方式 B：不激活虚拟环境，直接用项目内解释器
+.venv\Scripts\python.exe -m streamlit run app\dashboard.py
+# 浏览器打开 http://localhost:8501（端口被占用可加 --server.port 8502）
 
 # RAG 建议评测（50 个模拟画像 + 有/无上下文消融）
 python scripts\run_rag_eval.py
 ```
+
+**看板说明**：
+- 左侧 7 个页面：概览 / 技能需求 / 技能组合 / 薪资 / 城市 / 抽取质量与成本 / 个性化查询；技能需求、技能组合、薪资、城市页左侧有筛选器（岗位族/城市/办公形式/经验档位），图表随筛选联动
+- 个性化查询页：选择岗位族（必填）、城市、学历、年限、已有技能 → 点「查询」= 确定性统计输出（Top10 技能、技能组合、薪资中位数/P25/P75、差距清单、Top-5 相似真实 JD，<2 秒）；再点「生成个性化建议（RAG，约 3–5 秒）」= 自动在 8081 端口启动本地 0.8B 模型，基于统计与检索到的 JD 生成一段带 `[J1]` 引用的中文建议（校验失败自动重试/回退模板）
+- 看板依赖 `data/processed/jobs_extracted.parquet`（抽取结果）、`data/vectorstore/`（Chroma，用于相似 JD 检索）与 `outputs/tables|figures/`（分析结果）；缺少分析结果时先运行 `python scripts\run_pipeline.py --stage analyze`
+- RAG 按钮需要 GPU 空闲（若正在跑全量抽取，请等其结束再点，或页面会回退到模板版本）；关闭看板在终端按 `Ctrl+C`
 
 各阶段也可单独通过 `python -m src.ingest.run_ingest`、`python -m src.embed.run_embed`、`python -m src.extract.run_extract`、`python -m src.analyze.run_analyze` 调用。
 
